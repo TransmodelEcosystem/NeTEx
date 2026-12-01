@@ -168,7 +168,7 @@ Rail transport, Roads and Road transport
 			</xsd:element>
 			<xsd:element name="containedStopPlaces" type="stopPlaceRefs_RelStructure" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>regular stop places contained within flexible stop place</xsd:documentation>
+					<xsd:documentation>Regular STOP PLACEs contained within FLEXIBLE STOP PLACE.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 		</xsd:sequence>
