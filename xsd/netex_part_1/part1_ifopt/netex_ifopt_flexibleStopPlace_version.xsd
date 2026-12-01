@@ -166,6 +166,11 @@ Rail transport, Roads and Road transport
 					<xsd:documentation>Lines for FLEXIBLE STOP PLACE.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
+			<xsd:element name="containedStopPlaces" type="stopPlaceRefs_RelStructure" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Regular STOP PLACEs contained within FLEXIBLE STOP PLACE.</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
 		</xsd:sequence>
 	</xsd:group>
 	<xsd:group name="FlexibleAreasGroup">
@@ -395,7 +400,12 @@ Rail transport, Roads and Road transport
 		<xsd:sequence>
 			<xsd:element name="destinations" type="destinationDisplayViews_RelStructure" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Destination headings for FLEXIBLE AREa.</xsd:documentation>
+					<xsd:documentation>Destination headings for FLEXIBLE AREA.</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="containedStopPlaces" type="stopPlaceRefs_RelStructure" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Regular STOP PLACEs contained within FLEXIBLE STOP AREA.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 		</xsd:sequence>
