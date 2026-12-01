@@ -112,7 +112,7 @@ Rail transport, Roads and Road transport
 						</xsd:sequence>
 						<xsd:sequence>
 							<xsd:group ref="GroupOfPointsGroup"/>
-						</xsd:sequence>						
+						</xsd:sequence>
 						<xsd:sequence>
 							<xsd:group ref="ZoneGroup"/>
 						</xsd:sequence>
@@ -127,7 +127,6 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="FlexibleStopPlaceGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					
 					<xsd:attribute name="id" type="FlexibleStopPlaceIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of ENTITY.</xsd:documentation>
@@ -161,7 +160,7 @@ Rail transport, Roads and Road transport
 		</xsd:annotation>
 		<xsd:sequence>
 			<xsd:group ref="StopIdentifierGroup"/>
-			<xsd:group ref="FlexibleAreasGroup"/>			
+			<xsd:group ref="FlexibleAreasGroup"/>
 			<xsd:element name="lines" type="lineRefs_RelStructure" minOccurs="0">
 				<xsd:annotation>
 					<xsd:documentation>Lines for FLEXIBLE STOP PLACE.</xsd:documentation>
