@@ -70,7 +70,7 @@ Capping is applied on several levels
 					</organisations>
 				</ResourceFrame>
 				<ServiceFrame id="de:vrn:ServiceFrame:vrn" version="1">
-					<TypeOfFrameRef ref="efp:EU_FP_FARE_NETWORK" versionRef="efp:v1.0"/>
+					<TypeOfFrameRef ref="efp:EU_FP_NETWORK" versionRef="efp:v1.0"/>
 					<lines>
 						<Line id="de:vrn:Line:vrn:1" version="1">
 							<Name>1</Name>
@@ -89,8 +89,11 @@ Capping is applied on several levels
 								<!-- many hundred more lines... -->
 							</members>
 						</GroupOfLines>
-					</groupsOfLines>
-					<tariffZones>
+					</groupsOfLines>					
+				</ServiceFrame>
+				<FareFrame id="de:vrn:FareFrame:vrn:STRAIGHT_LINE@network" version="1">
+					<TypeOfFrameRef ref="efp:EU_FP_FARE_NETWORK" versionRef="efp:v1.0"/>
+					<fareZones>
 						<FareZone id="de:vrn:FareZone:800" version="1">
 							<PrivateCode>800</PrivateCode>
 						</FareZone>
@@ -104,8 +107,8 @@ Capping is applied on several levels
 							<PrivateCode>827</PrivateCode>
 						</FareZone>
 						<!-- several hundred more zones, see https://www.vrn.de/mam/liniennetz/wabenplan/dokumente/2026-wabenplan.pdf -->
-					</tariffZones>
-				</ServiceFrame>
+					</fareZones>
+				</FareFrame>
 				<FareFrame id="de:vrn:FareFrame:vrn:STRAIGHT_LINE@products" version="1">
 					<Name>Luftlinientarif (Straight Line Products)</Name>
 					<TypeOfFrameRef ref="efp:EU_FP_FARE_PRODUCT" versionRef="efp:v1.0"/>					
