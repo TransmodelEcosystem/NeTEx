@@ -89,7 +89,7 @@ Capping is applied on several levels
 								<!-- many hundred more lines... -->
 							</members>
 						</GroupOfLines>
-					</groupsOfLines>					
+					</groupsOfLines>
 				</ServiceFrame>
 				<FareFrame id="de:vrn:FareFrame:vrn:STRAIGHT_LINE@network" version="1">
 					<TypeOfFrameRef ref="efp:EU_FP_FARE_NETWORK" versionRef="efp:v1.0"/>
@@ -111,7 +111,7 @@ Capping is applied on several levels
 				</FareFrame>
 				<FareFrame id="de:vrn:FareFrame:vrn:STRAIGHT_LINE@products" version="1">
 					<Name>Luftlinientarif (Straight Line Products)</Name>
-					<TypeOfFrameRef ref="efp:EU_FP_FARE_PRODUCT" versionRef="efp:v1.0"/>					
+					<TypeOfFrameRef ref="efp:EU_FP_FARE_PRODUCT" versionRef="efp:v1.0"/>
 					<geographicalUnits>
 						<!--- ====Geographical Unit======== -->
 						<GeographicalUnit id="de:vrn:GeographicalUnit:km" version="1">
@@ -152,7 +152,7 @@ Capping is applied on several levels
 								<FareStructureElement id="de:vrn:FareStructureElement:1@eligibility@child" version="1">
 									<Name>Kinder und Jugendliche</Name>
 									<TypeOfFareStructureElementRef ref="efp:eligibility" versionRef="efp:v1.0"/>
-									<GenericParameterAssignment  id="de:vrn:GenericParameterAssignment:1@eligibility@child" version="1">
+									<GenericParameterAssignment id="de:vrn:GenericParameterAssignment:1@eligibility@child" version="1">
 										<TypeOfAccessRightAssignmentRef versionRef="efp:v1.0" ref="efp:eligible"/>
 										<LimitationGroupingType>XOR</LimitationGroupingType>
 										<limitations>
@@ -191,7 +191,7 @@ Capping is applied on several levels
 									<Description>Valid for travel from the moment of check-in by myVRN app. Change of vehicles and interruption of the journey are permitted, round and return trips are not permitted. Same maximum duration of trip as the applicable regular single ticket</Description>
 									<TypeOfFareStructureElementRef ref="efp:travel_conditions" versionRef="efp:v1.0"/>
 									<GenericParameterAssignment id="de:vrn:GenericParameterAssignment:1@conditions_of_use" version="1">
-										<TypeOfAccessRightAssignmentRef ref="efp:condition_of_use" versionRef="efp:v1.0" />
+										<TypeOfAccessRightAssignmentRef ref="efp:condition_of_use" versionRef="efp:v1.0"/>
 										<LimitationGroupingType>AND</LimitationGroupingType>
 										<limitations>
 											<RoundTrip id="de:vrn:1@conditions_of_travel@round_trip" version="1">
@@ -275,7 +275,6 @@ Capping is applied on several levels
 							</accessRightsInProduct>
 							<ProductType>singleTrip</ProductType>
 						</PreassignedFareProduct>
-						
 					</fareProducts>
 					<salesOfferPackages>
 						<!-- mobile app -->
@@ -344,7 +343,7 @@ Capping is applied on several levels
 					<TypeOfFrameRef ref="efp:EU_FP_FARE_PRICE" versionRef="efp:v1.0"/>
 					<FrameDefaults>
 						<DefaultCurrency>EUR</DefaultCurrency>
-					</FrameDefaults>										
+					</FrameDefaults>
 					<fareProducts>
 						<!-- no real fare products here, we need "fareProducts" only as container for capping rules -->
 						<!-- the EFIP profile recommends that capping rules go to the pricing frame -->
@@ -433,7 +432,7 @@ Capping is applied on several levels
 									<Amount>0.31</Amount>
 									<GeographicalUnitRef ref="de:vrn:GeographicalUnit:km" version="1"/>
 								</GeographicalUnitPrice>
-							</prices>														
+							</prices>
 						</FareTable>
 						<FareTable id="de:vrn:FareTable:straight_child" version="1">
 							<Name>Prices straight line tickets for children</Name>
