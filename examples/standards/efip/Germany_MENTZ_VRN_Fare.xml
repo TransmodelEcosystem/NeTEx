@@ -275,70 +275,7 @@ Capping is applied on several levels
 							</accessRightsInProduct>
 							<ProductType>singleTrip</ProductType>
 						</PreassignedFareProduct>
-						<CappedDiscountRight id="de:vrn:CappedDiscountRight:straight_adult" version="1">
-							<cappingRules>
-								<!-- capping rule for one trip -->
-								<CappingRule id="de:vrn:CappingRule:trip@adult" version="1">
-									<CappingPeriod>none</CappingPeriod>
-									<!-- we need an additional enum value "single trip" -->
-									<!-- a single trip never costs more than the applicable single ticket for the zones crossed -->
-									<PreassignedFareProductRef ref="de:vrn:PreassignedFareProduct:single_adult" version="1"/>
-								</CappingRule>
-								<CappingRule id="de:vrn:CappingRule:day@adult" version="1">
-									<CappingPeriod>day</CappingPeriod>
-									<!-- all trips of the day never cost more  than one fifth of the applicable 5 day pass -->
-									<PreassignedFareProductRef ref="de:vrn:PreassignedFareProduct:5days_adult" version="1"/>
-									<prices>
-										<CappingRulePrice id="de:vrn:CappingRulePrice:5days_adult" version="1">
-											<DiscountingRule id="de:vrn:DiscountingRule:adult" version="1">
-												<Factor>0.2</Factor>
-											</DiscountingRule>
-										</CappingRulePrice>
-									</prices>
-								</CappingRule>
-								<CappingRule id="de:vrn:CappingRule:month@adult" version="1">
-									<CappingPeriod>month</CappingPeriod>
-									<!-- cost per month is limited to 68 Euro -->
-									<prices>
-										<CappingRulePrice id="de:vrn:CappingRulePrice:month_adult" version="1">
-											<Amount>68</Amount>
-										</CappingRulePrice>
-									</prices>
-								</CappingRule>
-							</cappingRules>
-						</CappedDiscountRight>
-						<CappedDiscountRight id="de:vrn:CappedDiscountRight:straight_child" version="1">
-							<cappingRules>
-								<!-- capping rule for one trip -->
-								<CappingRule id="de:vrn:CappingRule:trip@child" version="1">
-									<CappingPeriod>none</CappingPeriod>
-									<!-- we need an additional enum value "single trip" -->
-									<!-- a single trip never costs more than the applicable single ticket for the zones crossed -->
-									<PreassignedFareProductRef ref="de:vrn:PreassignedFareProduct:single_child" version="1"/>
-								</CappingRule>
-								<CappingRule id="de:vrn:CappingRule:day@child" version="1">
-									<CappingPeriod>day</CappingPeriod>
-									<!-- all trips of the day never cost more  than one fifth of the applicable 5 day pass -->
-									<PreassignedFareProductRef ref="de:vrn:PreassignedFareProduct:5days_child" version="1"/>
-									<prices>
-										<CappingRulePrice id="de:vrn:CappingRulePrice:5days_child" version="1">
-											<DiscountingRule id="de:vrn:DiscountingRule:child" version="1">
-												<Factor>0.2</Factor>
-											</DiscountingRule>
-										</CappingRulePrice>
-									</prices>
-								</CappingRule>
-								<CappingRule id="de:vrn:CappingRule:month@child" version="1">
-									<CappingPeriod>month</CappingPeriod>
-									<!-- cost per month is limited to 68 Euro (same for children and adults) -->
-									<prices>
-										<CappingRulePrice id="de:vrn:CappingRulePrice:month_child" version="1">
-											<Amount>68</Amount>
-										</CappingRulePrice>
-									</prices>
-								</CappingRule>
-							</cappingRules>
-						</CappedDiscountRight>
+						
 					</fareProducts>
 					<salesOfferPackages>
 						<!-- mobile app -->
@@ -407,7 +344,75 @@ Capping is applied on several levels
 					<TypeOfFrameRef ref="efp:EU_FP_FARE_PRICE" versionRef="efp:v1.0"/>
 					<FrameDefaults>
 						<DefaultCurrency>EUR</DefaultCurrency>
-					</FrameDefaults>
+					</FrameDefaults>										
+					<fareProducts>
+						<!-- no real fare products here, we need "fareProducts" only as container for capping rules -->
+						<!-- the EFIP profile recommends that capping rules go to the pricing frame -->
+						<CappedDiscountRight id="de:vrn:CappedDiscountRight:straight_adult" version="1">
+							<cappingRules>
+								<!-- capping rule for one trip -->
+								<CappingRule id="de:vrn:CappingRule:trip@adult" version="1">
+									<CappingPeriod>none</CappingPeriod>
+									<!-- we need an additional enum value "single trip" -->
+									<!-- a single trip never costs more than the applicable single ticket for the zones crossed -->
+									<PreassignedFareProductRef ref="de:vrn:PreassignedFareProduct:single_adult" version="1"/>
+								</CappingRule>
+								<CappingRule id="de:vrn:CappingRule:day@adult" version="1">
+									<CappingPeriod>day</CappingPeriod>
+									<!-- all trips of the day never cost more  than one fifth of the applicable 5 day pass -->
+									<PreassignedFareProductRef ref="de:vrn:PreassignedFareProduct:5days_adult" version="1"/>
+									<prices>
+										<CappingRulePrice id="de:vrn:CappingRulePrice:5days_adult" version="1">
+											<DiscountingRule id="de:vrn:DiscountingRule:adult" version="1">
+												<Factor>0.2</Factor>
+											</DiscountingRule>
+										</CappingRulePrice>
+									</prices>
+								</CappingRule>
+								<CappingRule id="de:vrn:CappingRule:month@adult" version="1">
+									<CappingPeriod>month</CappingPeriod>
+									<!-- cost per month is limited to 68 Euro -->
+									<prices>
+										<CappingRulePrice id="de:vrn:CappingRulePrice:month_adult" version="1">
+											<Amount>68</Amount>
+										</CappingRulePrice>
+									</prices>
+								</CappingRule>
+							</cappingRules>
+						</CappedDiscountRight>
+						<CappedDiscountRight id="de:vrn:CappedDiscountRight:straight_child" version="1">
+							<cappingRules>
+								<!-- capping rule for one trip -->
+								<CappingRule id="de:vrn:CappingRule:trip@child" version="1">
+									<CappingPeriod>none</CappingPeriod>
+									<!-- we need an additional enum value "single trip" -->
+									<!-- a single trip never costs more than the applicable single ticket for the zones crossed -->
+									<PreassignedFareProductRef ref="de:vrn:PreassignedFareProduct:single_child" version="1"/>
+								</CappingRule>
+								<CappingRule id="de:vrn:CappingRule:day@child" version="1">
+									<CappingPeriod>day</CappingPeriod>
+									<!-- all trips of the day never cost more  than one fifth of the applicable 5 day pass -->
+									<PreassignedFareProductRef ref="de:vrn:PreassignedFareProduct:5days_child" version="1"/>
+									<prices>
+										<CappingRulePrice id="de:vrn:CappingRulePrice:5days_child" version="1">
+											<DiscountingRule id="de:vrn:DiscountingRule:child" version="1">
+												<Factor>0.2</Factor>
+											</DiscountingRule>
+										</CappingRulePrice>
+									</prices>
+								</CappingRule>
+								<CappingRule id="de:vrn:CappingRule:month@child" version="1">
+									<CappingPeriod>month</CappingPeriod>
+									<!-- cost per month is limited to 68 Euro (same for children and adults) -->
+									<prices>
+										<CappingRulePrice id="de:vrn:CappingRulePrice:month_child" version="1">
+											<Amount>68</Amount>
+										</CappingRulePrice>
+									</prices>
+								</CappingRule>
+							</cappingRules>
+						</CappedDiscountRight>
+					</fareProducts>
 					<fareTables>
 						<FareTable id="de:vrn:FareTable:straight_adult" version="1">
 							<Name>Prices straight line tickets for adults</Name>
