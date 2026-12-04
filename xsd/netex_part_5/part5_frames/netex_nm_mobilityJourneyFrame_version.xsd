@@ -85,6 +85,27 @@ Rail transport, Roads and Road transport
 		<xsd:simpleContent>
 			<xsd:restriction base="VersionFrameRefStructure">
 				<xsd:attribute name="ref" type="MobilityJourneyFrameIdType" use="required"/>
+				<xsd:attribute name="nameOfRefClass" type="NameOfClassMobilityJourneyFrameRefStructureType" default="MobilityJourneyFrame">
+					<xsd:annotation>
+						<xsd:documentation>Automatic reference class for MobilityJourneyFrameRefStructure</xsd:documentation>
+					</xsd:annotation>
+				</xsd:attribute>
+				<xsd:attribute name="modification" type="ModificationEnumeration" use="optional">
+					<xsd:annotation>
+						<xsd:documentation>Nature of last modification: new, revise, delete, unchanged.</xsd:documentation>
+					</xsd:annotation>
+				</xsd:attribute>
+				<xsd:attribute name="versionRef" type="VersionIdType" use="optional">
+					<xsd:annotation>
+						<xsd:documentation>Identifier of version of referenced entity. For use when reference is External and a specific version is required. Mutually exclusive with version</xsd:documentation>
+					</xsd:annotation>
+				</xsd:attribute>
+				<xsd:attribute name="uri" type="xsd:anyURI" use="optional">
+					<xsd:annotation>
+						<xsd:documentation>Location of the external entity. +v2.0</xsd:documentation>
+					</xsd:annotation>
+				</xsd:attribute>
+				<xsd:attributeGroup ref="ReferenceModificationDetailsGroup"/>
 			</xsd:restriction>
 		</xsd:simpleContent>
 	</xsd:complexType>
@@ -110,7 +131,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="MobilityJourneyFrameGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="MobilityJourneyFrameIdType"/>
+					<xsd:attribute name="id" type="MobilityJourneyFrameIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -146,7 +167,7 @@ Rail transport, Roads and Road transport
 		<xsd:sequence>
 			<xsd:element name="singleJourneyPaths" type="singleJourneyPaths_RelStructure" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>SINGLE JOURNEY PATHss in frame.</xsd:documentation>
+					<xsd:documentation>SINGLE JOURNEY PATHs in frame.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element name="groupsOfSingleJourneys" type="groupsOfSingleJourneys_RelStructure" minOccurs="0">

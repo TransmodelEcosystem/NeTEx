@@ -63,7 +63,7 @@ Rail transport, Roads and Road transport
 		<xsd:restriction base="xsd:NMTOKEN">
 			<xsd:enumeration value="all">
 				<xsd:annotation>
-					<xsd:documentation>This incldues definitions of one ore more new entities.</xsd:documentation>
+					<xsd:documentation>This includes definitions of one or more new entities.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:enumeration>
 			<xsd:enumeration value="changesOnly">
@@ -103,6 +103,27 @@ Rail transport, Roads and Road transport
 						<xsd:documentation>Identifier of a TYPE OF VALUE.</xsd:documentation>
 					</xsd:annotation>
 				</xsd:attribute>
+				<xsd:attribute name="nameOfRefClass" type="NameOfClassTypeOfValueRefStructureType">
+					<xsd:annotation>
+						<xsd:documentation>Automatic reference class for TypeOfValueRefStructure</xsd:documentation>
+					</xsd:annotation>
+				</xsd:attribute>
+				<xsd:attribute name="modification" type="ModificationEnumeration" use="optional">
+					<xsd:annotation>
+						<xsd:documentation>Nature of last modification: new, revise, delete, unchanged.</xsd:documentation>
+					</xsd:annotation>
+				</xsd:attribute>
+				<xsd:attribute name="versionRef" type="VersionIdType" use="optional">
+					<xsd:annotation>
+						<xsd:documentation>Identifier of version of referenced entity. For use when reference is External and a specific version is required. Mutually exclusive with version</xsd:documentation>
+					</xsd:annotation>
+				</xsd:attribute>
+				<xsd:attribute name="uri" type="xsd:anyURI" use="optional">
+					<xsd:annotation>
+						<xsd:documentation>Location of the external entity. +v2.0</xsd:documentation>
+					</xsd:annotation>
+				</xsd:attribute>
+				<xsd:attributeGroup ref="ReferenceModificationDetailsGroup"/>
 			</xsd:restriction>
 		</xsd:simpleContent>
 	</xsd:complexType>
@@ -125,9 +146,9 @@ Rail transport, Roads and Road transport
 		</xsd:annotation>
 	</xsd:element>
 	<!-- =====Metamodel references================================================ -->
-	<xsd:simpleType name="RelationshipId">
+	<xsd:simpleType name="RelationshipNameOfClass">
 		<xsd:annotation>
-			<xsd:documentation>Type for Identifier of a relationship.</xsd:documentation>
+			<xsd:documentation>Type for name of class of a relationship.</xsd:documentation>
 		</xsd:annotation>
 		<xsd:restriction base="NameOfClass"/>
 	</xsd:simpleType>
@@ -142,7 +163,7 @@ Rail transport, Roads and Road transport
 		</xsd:annotation>
 		<xsd:simpleContent>
 			<xsd:extension base="xsd:string">
-				<xsd:attribute name="nameOfClass" type="RelationshipId" use="required">
+				<xsd:attribute name="nameOfClass" type="RelationshipNameOfClass" use="required">
 					<xsd:annotation>
 						<xsd:documentation>Name of referenced Class.</xsd:documentation>
 					</xsd:annotation>
@@ -174,9 +195,9 @@ Rail transport, Roads and Road transport
 		<xsd:annotation>
 			<xsd:documentation>Abstract Type for a serialisation of a NeTEx relationship.</xsd:documentation>
 		</xsd:annotation>
-		<xsd:attribute name="id" type="RelationshipId">
+		<xsd:attribute name="nameOfClass" type="RelationshipNameOfClass">
 			<xsd:annotation>
-				<xsd:documentation>Identifier of the relationship.</xsd:documentation>
+				<xsd:documentation>Name of class of the relationship.</xsd:documentation>
 			</xsd:annotation>
 		</xsd:attribute>
 	</xsd:complexType>

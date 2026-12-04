@@ -5823,7 +5823,7 @@
 							<AccessibilityAssessment id="ch:1:AccessibilityAssessment:8509000:P1" version="any">
 								<MobilityImpairedAccess>true</MobilityImpairedAccess>
 								<limitations>
-									<AccessibilityLimitation>
+									<AccessibilityLimitation id="ch:1:AccessibilityAssessment:8509000:P1" version="any">
 										<WheelchairAccess>true</WheelchairAccess>
 										<StepFreeAccess>true</StepFreeAccess>
 										<EscalatorFreeAccess>true</EscalatorFreeAccess>

@@ -455,26 +455,26 @@ The Calendar is shown coded as
 						<TimingLink version="any" id="mybus:SSP_001+SSP_001_t1">
 							<Name>After Alpha   t1</Name>
 							<FromPointRef version="any" nameOfRefClass="ScheduledStopPoint" ref="mybus:SSP_001"/>
-							<ToPointRef version="any" nameOfRefClass="TimingPointRef" ref="mybus:SSP_001_t1"/>
+							<ToPointRef version="any" nameOfRefClass="TimingPoint" ref="mybus:SSP_001_t1"/>
 						</TimingLink>
 						<TimingLink version="any" id="mybus:SSP_001_t1+SSP_001_t2">
 							<Name>After Alpha   t1 to After Alpha  t2</Name>
-							<FromPointRef version="any" nameOfRefClass="TimingPointRef" ref="mybus:SSP_001_t1"/>
-							<ToPointRef version="any" nameOfRefClass="TimingPointRef" ref="mybus:SSP_002_t3"/>
+							<FromPointRef version="any" nameOfRefClass="TimingPoint" ref="mybus:SSP_001_t1"/>
+							<ToPointRef version="any" nameOfRefClass="TimingPoint" ref="mybus:SSP_002_t3"/>
 						</TimingLink>
 						<TimingLink version="any" id="mybus:SSP_001_t2+SSP_002">
 							<Name>After Alpha  t2 to Bravo</Name>
-							<FromPointRef version="any" nameOfRefClass="TimingPointRef" ref="mybus:SSP_001_t2"/>
+							<FromPointRef version="any" nameOfRefClass="TimingPoint" ref="mybus:SSP_001_t2"/>
 							<ToPointRef version="any" nameOfRefClass="ScheduledStopPoint" ref="mybus:SSP_002"/>
 						</TimingLink>
 						<TimingLink version="any" id="mybus:SSP_002+SSP_002_t3">
 							<Name>Bravo to After Bravo t1</Name>
 							<FromPointRef version="any" nameOfRefClass="ScheduledStopPoint" ref="mybus:SSP_002"/>
-							<ToPointRef version="any" nameOfRefClass="TimingPointRef" ref="mybus:SSP_002_t3"/>
+							<ToPointRef version="any" nameOfRefClass="TimingPoint" ref="mybus:SSP_002_t3"/>
 						</TimingLink>
 						<TimingLink version="any" id="mybus:SSP_002_t3+SSP_077">
 							<Name>After Bravo t1 to Charley</Name>
-							<FromPointRef version="any" nameOfRefClass="TimingPointRef" ref="mybus:SSP_002_t3"/>
+							<FromPointRef version="any" nameOfRefClass="TimingPoint" ref="mybus:SSP_002_t3"/>
 							<ToPointRef version="any" nameOfRefClass="ScheduledStopPoint" ref="mybus:SSP_077"/>
 						</TimingLink>
 					</timingLinks>
@@ -705,7 +705,7 @@ The Calendar is shown coded as
 									</Departure>
 								</Call>
 							</calls>
-							<FlexibleServiceProperties version="1" id="hde:FlexibleServiceProperties:sj_24o@02">
+							<FlexibleServiceProperties version="1" id="hde:FlexibleServiceProperties:sj_24o@01">
 								<TypeOfFlexibleServiceRef ref="myfs" version="any"/>
 								<BookingMethods>online callOffice</BookingMethods>
 								<BookingAccess>public</BookingAccess>

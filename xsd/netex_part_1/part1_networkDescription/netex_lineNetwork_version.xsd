@@ -64,7 +64,7 @@ Rail transport, Roads and Road transport
 		<xsd:documentation>NeTEx: LINE NETWORK Elements.</xsd:documentation>
 	</xsd:annotation>
 	<!-- ======================================================================= -->
-	<!-- ===ENTIITY IN VERSION IN FRAME====(Used in SERVICE FRAME)=================================================== -->
+	<!-- ===ENTITY IN VERSION IN FRAME====(Used in SERVICE FRAME)=================================================== -->
 	<xsd:group name="LineNetworkInFrameGroup">
 		<xsd:annotation>
 			<xsd:documentation>LINE NETWORK related elements in frame.</xsd:documentation>
@@ -112,7 +112,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="LineNetworkGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="LineNetworkIdType"/>
+					<xsd:attribute name="id" type="LineNetworkIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -168,7 +168,7 @@ Rail transport, Roads and Road transport
 			</xsd:extension>
 		</xsd:complexContent>
 	</xsd:complexType>
-	<xsd:element name="LineSection" substitutionGroup="Section_">
+	<xsd:element name="LineSection" substitutionGroup="Section_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A section of a LINE NETWORK comprising an edge between two nodes. Not directional.</xsd:documentation>
 		</xsd:annotation>
@@ -192,7 +192,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="LineSectionGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="LineSectionIdType"/>
+					<xsd:attribute name="id" type="LineSectionIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -222,7 +222,7 @@ Rail transport, Roads and Road transport
 				</xsd:element>
 				<xsd:element name="members" type="commonSectionPointMembers_RelStructure">
 					<xsd:annotation>
-						<xsd:documentation>[DEPRECATED: renamed to PointsOnSection - included for backwards comaptibilty - use PointsOnSection instead Ordered collection of POINTS used in the COMMON SECTION.</xsd:documentation>
+						<xsd:documentation>[DEPRECATED: renamed to PointsOnSection - included for backwards compatibility - use PointsOnSection instead Ordered collection of POINTS used in the COMMON SECTION.</xsd:documentation>
 					</xsd:annotation>
 				</xsd:element>
 			</xsd:choice>
@@ -260,7 +260,7 @@ Rail transport, Roads and Road transport
 			</xsd:extension>
 		</xsd:complexContent>
 	</xsd:complexType>
-	<xsd:element name="PointOnLineSection" substitutionGroup="PointOnSection_">
+	<xsd:element name="PointOnLineSection" substitutionGroup="PointOnSection_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>Inclusion of a POINT on a LINE SECTION. +v1.1</xsd:documentation>
 		</xsd:annotation>
@@ -301,7 +301,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="PointOnLineSectionGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="PointOnLineSectionIdType" use="optional">
+					<xsd:attribute name="id" type="PointOnLineSectionIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of ENTITY.</xsd:documentation>
 						</xsd:annotation>

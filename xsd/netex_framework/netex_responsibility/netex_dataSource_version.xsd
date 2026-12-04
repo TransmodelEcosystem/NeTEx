@@ -117,7 +117,7 @@ References to a DATA SOURCE are useful in an interoperated computer system.</xsd
 							</xsd:element>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="DataSourceIdType">
+					<xsd:attribute name="id" type="DataSourceIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of DATA SOURCE.</xsd:documentation>
 						</xsd:annotation>
@@ -153,7 +153,7 @@ References to a DATA SOURCE are useful in an interoperated computer system.</xsd
 			</xsd:element>
 			<xsd:element name="DataLicenceUrl" type="xsd:anyURI" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation> URL fto Data Licence +v1.2.2</xsd:documentation>
+					<xsd:documentation> URL for Data Licence +v1.2.2</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 		</xsd:sequence>
@@ -179,16 +179,12 @@ References to a DATA SOURCE are useful in an interoperated computer system.</xsd
 						<xsd:sequence>
 							<xsd:element name="Presentation" type="PresentationStructure" minOccurs="0">
 								<xsd:annotation>
-									<xsd:documentation>Preferred presentation values assoicated with BRANDING. +v1.1</xsd:documentation>
+									<xsd:documentation>Preferred presentation values associated with BRANDING. +v1.1</xsd:documentation>
 								</xsd:annotation>
 							</xsd:element>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="derivedFromObjectRef" type="BrandingIdType" use="optional">
-						<xsd:annotation>
-							<xsd:documentation>Identity of object from which this object of ENTITY was derived. Normally the same.</xsd:documentation>
-						</xsd:annotation>
-					</xsd:attribute>
+					<xsd:attribute name="id" type="BrandingIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>

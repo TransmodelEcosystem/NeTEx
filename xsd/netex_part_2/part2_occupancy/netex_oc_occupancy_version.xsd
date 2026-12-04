@@ -7,7 +7,6 @@
 	<xsd:include schemaLocation="../../netex_framework/netex_reusableComponents/netex_trainElement_version.xsd"/>
 	<xsd:include schemaLocation="../../netex_framework/netex_reusableComponents/netex_dayType_support.xsd"/>
 	<xsd:include schemaLocation="../../netex_framework/netex_reusableComponents/netex_dayType_version.xsd"/>
-	<xsd:import namespace="http://www.siri.org.uk/siri" schemaLocation="../../siri/siri_base-v2.0.xsd"/>
 	<xsd:group name="OccupancyScopeFilterGroup">
 		<xsd:annotation>
 			<xsd:documentation>The intersection of supplied elements describes the extent that the Occupancy values applies to. (since SIRI 2.1)
@@ -20,7 +19,7 @@ Only vehicle-centric filter (measurement in a part or at an entrance of a TRAIN)
 					<xsd:documentation>Fare class in VEHICLE for which occupancy or capacities are specified.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
-			<xsd:element name="PassengerCategory" type="siri:NaturalLanguageStringStructure" minOccurs="0">
+			<xsd:element name="PassengerCategory" type="MultilingualString" minOccurs="0">
 				<xsd:annotation>
 					<xsd:documentation>Adult, child, wheelchair etc.</xsd:documentation>
 				</xsd:annotation>
@@ -90,7 +89,7 @@ More accurate data can be provided by the individual occupancies or capacities b
 			<xsd:documentation>Used to specify that a travel group has booked a section of the vehicle for a part of the journey, and if so under what name. (since SIRI 2.1)</xsd:documentation>
 		</xsd:annotation>
 		<xsd:sequence>
-			<xsd:element name="NameOfGroup" type="siri:NaturalLanguageStringStructure">
+			<xsd:element name="NameOfGroup" type="MultilingualString">
 				<xsd:annotation>
 					<xsd:documentation>Name for which the travel group has made the reservation.</xsd:documentation>
 				</xsd:annotation>
@@ -202,6 +201,27 @@ More accurate data can be provided by the individual occupancies or capacities b
 						<xsd:documentation>Identifier of referenced entity.</xsd:documentation>
 					</xsd:annotation>
 				</xsd:attribute>
+				<xsd:attribute name="nameOfRefClass" type="NameOfClassOccupancyViewRefStructureType" default="OccupancyView">
+					<xsd:annotation>
+						<xsd:documentation>Automatic reference class for OccupancyViewRefStructure</xsd:documentation>
+					</xsd:annotation>
+				</xsd:attribute>
+				<xsd:attribute name="modification" type="ModificationEnumeration" use="optional">
+					<xsd:annotation>
+						<xsd:documentation>Nature of last modification: new, revise, delete, unchanged.</xsd:documentation>
+					</xsd:annotation>
+				</xsd:attribute>
+				<xsd:attribute name="versionRef" type="VersionIdType" use="optional">
+					<xsd:annotation>
+						<xsd:documentation>Identifier of version of referenced entity. For use when reference is External and a specific version is required. Mutually exclusive with version</xsd:documentation>
+					</xsd:annotation>
+				</xsd:attribute>
+				<xsd:attribute name="uri" type="xsd:anyURI" use="optional">
+					<xsd:annotation>
+						<xsd:documentation>Location of the external entity. +v2.0</xsd:documentation>
+					</xsd:annotation>
+				</xsd:attribute>
+				<xsd:attributeGroup ref="ReferenceModificationDetailsGroup"/>
 			</xsd:restriction>
 		</xsd:simpleContent>
 	</xsd:complexType>

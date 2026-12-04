@@ -652,7 +652,7 @@ The train reverse in  the station and departs, oriented backwards to the right
 							<Name> 4 carriage sleeper train  with 2  Motorrail </Name>
 							<Description>[Vehicles2] [Velicles1] [Sleeper3] [Buffet1] [Sleeper1] [Sleeper1]  [Engine]</Description>
 							<SelfPropelled> true</SelfPropelled>
-							<PropulsionType>electric</PropulsionType>
+							<PropulsionTypes>electric</PropulsionTypes>
 							<capacities>
 								<PassengerCapacity version="any" id="rco:PC-rst_rail_sleeper_train_1@passenger_capacity">
 									<!-- seated 62 x 3 carriages-->
@@ -850,8 +850,8 @@ The train reverse in  the station and departs, oriented backwards to the right
 											<deckEntrances>
 												<!-- external doors to  carriage -->
 												<PassengerEntrance version="any" id="rc:PE-slw_deck_1@forward_external_left">
-													<Label>FL</Label>
 													<Name>Left Front Door</Name>
+													<Label>FL</Label>
 													<Width>1.00</Width>
 													<Height>1.90</Height>
 													<actualVehicleEquipments>
@@ -882,8 +882,8 @@ The train reverse in  the station and departs, oriented backwards to the right
 													</sensorsInEntrance>
 												</PassengerEntrance>
 												<PassengerEntrance version="any" id="rc:PE-slw_deck_1@forward_external_right">
-													<Label>FR</Label>
 													<Name>Front Right  External  Door</Name>
+													<Label>FR</Label>
 													<Width>1.00</Width>
 													<Height>1.90</Height>
 													<actualVehicleEquipments>
@@ -911,8 +911,8 @@ The train reverse in  the station and departs, oriented backwards to the right
 													</sensorsInEntrance>
 												</PassengerEntrance>
 												<PassengerEntrance version="any" id="rc:PE-slw_deck_1@rear_external_left">
-													<Label>RL</Label>
 													<Name>Rear External Door</Name>
+													<Label>RL</Label>
 													<Width>0.95</Width>
 													<Height>1.90</Height>
 													<actualVehicleEquipments>
@@ -942,8 +942,8 @@ The train reverse in  the station and departs, oriented backwards to the right
 													</sensorsInEntrance>
 												</PassengerEntrance>
 												<PassengerEntrance version="any" id="rc:PE-slw_deck_1@rear_external_right">
-													<Label>RR</Label>
 													<Name>Rear Right External Door</Name>
+													<Label>RR</Label>
 													<Width>0.95</Width>
 													<Height>1.90</Height>
 													<actualVehicleEquipments>
@@ -971,8 +971,8 @@ The train reverse in  the station and departs, oriented backwards to the right
 												</PassengerEntrance>
 												<!-- end doors to next carriage -->
 												<PassengerEntrance version="any" id="rc:PE-slw_deck_1@front_end_connecting">
-													<Label>FE</Label>
 													<Name>Rear end door connecting to next carriage</Name>
+													<Label>FE</Label>
 													<Width>0.80</Width>
 													<Height>1.90</Height>
 													<actualVehicleEquipments>
@@ -993,8 +993,8 @@ The train reverse in  the station and departs, oriented backwards to the right
 													</sensorsInEntrance>
 												</PassengerEntrance>
 												<PassengerEntrance version="any" id="rc:PE-slw_deck_1@back_end_connecting">
-													<Label>RE</Label>
 													<Name>Rear end door connecting to next carriage</Name>
+													<Label>RE</Label>
 													<Width>0.80</Width>
 													<Height>1.90</Height>
 													<actualVehicleEquipments>
@@ -1033,8 +1033,8 @@ The train reverse in  the station and departs, oriented backwards to the right
 												</PassengerEntrance>
 												<!--Compartment doors internal to carriage -->
 												<PassengerEntrance version="any" id="rc:PE-slw_deck_1@corridor@compartment_1">
-													<Label>C1</Label>
 													<Name>Compartment 1 door</Name>
+													<Label>C1</Label>
 													<Width>0.80</Width>
 													<Height>1.80</Height>
 													<actualVehicleEquipments>
@@ -1047,36 +1047,36 @@ The train reverse in  the station and departs, oriented backwards to the right
 													<IsAutomatic>false</IsAutomatic>
 												</PassengerEntrance>
 												<PassengerEntrance version="any" id="rc:PE-slw_deck_1@corridor@compartment_2">
-													<Label>C2</Label>
 													<Name>Compartment 2 door</Name>
+													<Label>C2</Label>
 													<DeckEntranceType>internal</DeckEntranceType>
 													<HasDoor>true</HasDoor>
 													<IsAutomatic>false</IsAutomatic>
 												</PassengerEntrance>
 												<PassengerEntrance version="any" id="rc:PE-slw_deck_1@corridor@compartment_3">
-													<Label>C3</Label>
 													<Name>Compartment 3 door</Name>
+													<Label>C3</Label>
 													<DeckEntranceType>internal</DeckEntranceType>
 													<HasDoor>true</HasDoor>
 													<IsAutomatic>false</IsAutomatic>
 												</PassengerEntrance>
 												<PassengerEntrance version="any" id="rc:PE-slw_deck_1@corridor@compartment_4">
-													<Label>C4</Label>
 													<Name>Compartment 4 door</Name>
+													<Label>C4</Label>
 													<DeckEntranceType>internal</DeckEntranceType>
 													<HasDoor>true</HasDoor>
 													<IsAutomatic>false</IsAutomatic>
 												</PassengerEntrance>
 												<PassengerEntrance version="any" id="rc:PE-slw_deck_1@corridor@compartment_5">
-													<Label>C5</Label>
 													<Name>Compartment 5 door</Name>
+													<Label>C5</Label>
 													<DeckEntranceType>internal</DeckEntranceType>
 													<HasDoor>true</HasDoor>
 													<IsAutomatic>false</IsAutomatic>
 												</PassengerEntrance>
 												<PassengerEntrance version="any" id="rc:PE-slw_deck_1@corridor@compartment_6">
-													<Label>C6</Label>
 													<Name>Compartment 6 door</Name>
+													<Label>C6</Label>
 													<DeckEntranceType>internal</DeckEntranceType>
 													<HasDoor>true</HasDoor>
 													<IsAutomatic>false</IsAutomatic>
@@ -1171,12 +1171,12 @@ The train reverse in  the station and departs, oriented backwards to the right
 											<SmokingAllowed>false</SmokingAllowed>
 											<deckEntrances>
 												<PassengerEntrance version="any" id="rc:PE-slw_deck_1@toilet">
-													<Label>WC</Label>
 													<Name>Toilet door   connecting to  corridor </Name>
+													<Label>WC</Label>
 													<Width>0.80</Width>
 													<Height>1.80</Height>
 													<actualVehicleEquipments>
-														<ActualVehicleEquipment version="any" id="rc:AVE-slw_deck_1@front_end_connecting@door">
+														<ActualVehicleEquipment version="any" id="rc:AVE-slw_deck_1@toilet@door">
 															<EntranceEquipmentRef version="any" ref="rc:EE-toilet_door"/>
 														</ActualVehicleEquipment>
 													</actualVehicleEquipments>
@@ -1203,16 +1203,16 @@ The train reverse in  the station and departs, oriented backwards to the right
 										</PassengerSpace>
 										<!-- == 1st class compartments == -->
 										<PassengerSpace version="any" id="rc:PS-slw_deck_1@compartment_1-1st_class">
-											<Label>C1&gt;</Label>
 											<Name>Compartment 1: Seats 01-02</Name>
 											<Description>First class compartment with two beds</Description>
+											<Label>C1&gt;</Label>
 											<ServiceFacilitySetRef version="any" ref="rc:SFS-slw_1st_class_facilities"/>
 											<PublicUse>true</PublicUse>
 											<FareClass>standardClass</FareClass>
 											<AccessibilityAssessment version="any" id="rc:AA-slw_deck_1@compartment_1">
 												<MobilityImpairedAccess>true</MobilityImpairedAccess>
 												<limitations>
-													<AccessibilityLimitation>
+													<AccessibilityLimitation id="rc:AA-slw_deck_1@compartment_1" version="any">
 														<WheelchairAccess>true</WheelchairAccess>
 														<StepFreeAccess>false</StepFreeAccess>
 														<AudibleSignalsAvailable>true</AudibleSignalsAvailable>
@@ -1223,8 +1223,8 @@ The train reverse in  the station and departs, oriented backwards to the right
 											<SmokingAllowed>false</SmokingAllowed>
 											<deckEntrances>
 												<PassengerEntrance version="any" id="rc:PE-slw_deck_1@compartment_1">
-													<Label>C1</Label>
 													<Name>Compartment 1 door   connecting to  corridor </Name>
+													<Label>C1</Label>
 													<Width>0.80</Width>
 													<Height>1.80</Height>
 													<actualVehicleEquipments>
@@ -1336,16 +1336,16 @@ The train reverse in  the station and departs, oriented backwards to the right
 											</passengerSpots>
 										</PassengerSpace>
 										<PassengerSpace version="any" id="rc:PS-slw_deck_1@compartment_2-1st_class">
-											<Label>C2&gt;</Label>
 											<Name>Compartment 2: Seats 02-03</Name>
 											<Description> Rirst class with two beds</Description>
+											<Label>C2&gt;</Label>
 											<ServiceFacilitySetRef version="any" ref="rc:SFS-slw_1st_class_facilities"/>
 											<PublicUse>true</PublicUse>
 											<FareClass>standardClass</FareClass>
 											<AccessibilityAssessment version="any" id="rc:AA-slw_deck_1@compartment_2">
 												<MobilityImpairedAccess>true</MobilityImpairedAccess>
 												<limitations>
-													<AccessibilityLimitation>
+													<AccessibilityLimitation id="rc:AA-slw_deck_1@compartment_2" version="any">
 														<WheelchairAccess>true</WheelchairAccess>
 														<StepFreeAccess>false</StepFreeAccess>
 														<AudibleSignalsAvailable>true</AudibleSignalsAvailable>
@@ -1356,8 +1356,8 @@ The train reverse in  the station and departs, oriented backwards to the right
 											<SmokingAllowed>false</SmokingAllowed>
 											<deckEntrances>
 												<PassengerEntrance version="any" id="rc:PE-slw_deck_1@compartment_2">
-													<Label>C1</Label>
 													<Name>Compartment 1 door   connecting to  corridor </Name>
+													<Label>C1</Label>
 													<Width>0.80</Width>
 													<Height>1.80</Height>
 													<actualVehicleEquipments>
@@ -1459,9 +1459,9 @@ The train reverse in  the station and departs, oriented backwards to the right
 										</PassengerSpace>
 										<!-- == 2nd class compartments == -->
 										<PassengerSpace version="any" id="rc:PS-slw_deck_1@compartment_3-2nd_class">
-											<Label>C3</Label>
 											<Name>Compartment 3 : Seats 05-12</Name>
 											<Description>2nd class configurable as 2 x 4 seats or 2 x 3 bunk berths</Description>
+											<Label>C3</Label>
 											<ServiceFacilitySetRef version="any" ref="rc:SFS-slw_2nd_class_facilities"/>
 											<PublicUse>true</PublicUse>
 											<FareClass>standardClass</FareClass>
@@ -1470,8 +1470,8 @@ The train reverse in  the station and departs, oriented backwards to the right
 											<deckEntrances>
 												<!--Compartment 3 door to corridor carriage -->
 												<PassengerEntrance version="any" id="rc:PE-slw_deck_1@compartment_3">
-													<Label>C1</Label>
 													<Name>Compartment 1 door   connecting to  corridor </Name>
+													<Label>C1</Label>
 													<Width>0.80</Width>
 													<Height>1.80</Height>
 													<actualVehicleEquipments>
@@ -1515,8 +1515,8 @@ The train reverse in  the station and departs, oriented backwards to the right
 											<passengerSpots>
 												<!-- Row 05 Facing Backwards -->
 												<PassengerSpot version="any" id="rc:PSp-slw_deck_1@compartment_3@row_05_col_A">
-													<Label>05</Label>
 													<Name>Seat 05 turns into bottom Bunk</Name>
+													<Label>05</Label>
 													<Orientation>backwards</Orientation>
 													<actualVehicleEquipments>
 														<ActualVehicleEquipment version="any" id="rc:AVE-slw_deck_1@compartment_3@row_05_col_A@seat">
@@ -1540,8 +1540,8 @@ The train reverse in  the station and departs, oriented backwards to the right
 													<IsByAisle>false</IsByAisle>
 												</PassengerSpot>
 												<PassengerSpot version="any" id="rc:PSp-slw_deck_1@compartment_3@row_05_col_B">
-													<Label>06</Label>
 													<Name>Seat 06 turns into middle Bunk</Name>
+													<Label>06</Label>
 													<Orientation>backwards</Orientation>
 													<actualVehicleEquipments>
 														<ActualVehicleEquipment version="any" id="rc:AVE-slw_deck_1@compartment_3@row_05_col_B@seat">
@@ -1564,8 +1564,8 @@ The train reverse in  the station and departs, oriented backwards to the right
 													<IsBetweenSeats>true</IsBetweenSeats>
 												</PassengerSpot>
 												<PassengerSpot version="any" id="rc:PSp-slw_deck_1@compartment_3@row_05_col_C">
-													<Label>07</Label>
 													<Name>Seat 06 turns into top Bunk</Name>
+													<Label>07</Label>
 													<Orientation>backwards</Orientation>
 													<actualVehicleEquipments>
 														<ActualVehicleEquipment version="any" id="rc:AVE-slw_deck_1@compartment_3@row_05_col_C@seat">
@@ -1588,8 +1588,8 @@ The train reverse in  the station and departs, oriented backwards to the right
 													<IsBetweenSeats>true</IsBetweenSeats>
 												</PassengerSpot>
 												<PassengerSpot version="any" id="rc:PSp-slw_deck_1@compartment_3@row_05_col_D">
-													<Label>08</Label>
 													<Description>Seat only available in daytime</Description>
+													<Label>08</Label>
 													<Orientation>backwards</Orientation>
 													<actualVehicleEquipments>
 														<ActualVehicleEquipment version="any" id="rc:AVE-slw_deck_1@compartment_3@row_05_col_D@seat">
@@ -1677,8 +1677,8 @@ The train reverse in  the station and departs, oriented backwards to the right
 													<IsBetweenSeats>true</IsBetweenSeats>
 												</PassengerSpot>
 												<PassengerSpot version="any" id="rc:PSp-slw_deck_1@compartment_3@row_06_col_D">
-													<Label>12</Label>
 													<Description>Seat only available in daytime</Description>
+													<Label>12</Label>
 													<Orientation>forwards</Orientation>
 													<actualVehicleEquipments>
 														<ActualVehicleEquipment version="any" id="rc:AVE-slw_deck_1@compartment_3@row_06_col_D@seat">
@@ -1697,9 +1697,9 @@ The train reverse in  the station and departs, oriented backwards to the right
 											</passengerSpots>
 										</PassengerSpace>
 										<PassengerSpace version="any" id="rc:PS-slw_deck_1@compartment_4-2nd_class">
-											<Label>C4&gt;</Label>
 											<Name>Compartment 4 : Seats 12-20</Name>
 											<Description>2nd class configurable as 2 x 4 seats or 2 x 3 bunk berths</Description>
+											<Label>C4&gt;</Label>
 											<ServiceFacilitySetRef version="any" ref="rc:SFS-slw_2nd_class_facilities"/>
 											<PublicUse>true</PublicUse>
 											<FareClass>standardClass</FareClass>
@@ -1822,8 +1822,8 @@ The train reverse in  the station and departs, oriented backwards to the right
 													<IsBetweenSeats>true</IsBetweenSeats>
 												</PassengerSpot>
 												<PassengerSpot version="any" id="rc:PSp-slw_deck_1@compartment_4@row_07_col_D">
-													<Label>16</Label>
 													<Description>Seat only available in daytime</Description>
+													<Label>16</Label>
 													<Orientation>backwards</Orientation>
 													<actualVehicleEquipments>
 														<ActualVehicleEquipment version="any" id="rc:AVE-slw_deck_1@compartment_4@row_07_col_D@seat">
@@ -1911,8 +1911,8 @@ The train reverse in  the station and departs, oriented backwards to the right
 													<IsBetweenSeats>true</IsBetweenSeats>
 												</PassengerSpot>
 												<PassengerSpot version="any" id="rc:PSp-slw_deck_1@compartment_4@row_08_col_D">
-													<Label>20</Label>
 													<Description>Seat only available in daytime</Description>
+													<Label>20</Label>
 													<Orientation>forwards</Orientation>
 													<actualVehicleEquipments>
 														<ActualVehicleEquipment version="any" id="rc:AVE-slw_deck_1@compartment_4@row_08_col_D@seat">
@@ -1931,9 +1931,9 @@ The train reverse in  the station and departs, oriented backwards to the right
 											</passengerSpots>
 										</PassengerSpace>
 										<PassengerSpace version="any" id="rc:PS-slw_deck_1@compartment_5-2nd_class">
-											<Label>C5&gt;</Label>
 											<Name>Compartment 5 : Seats 21-28</Name>
 											<Description>2nd class configurable as 2 x 4 seats or 2 x 3 bunk berths</Description>
+											<Label>C5&gt;</Label>
 											<ServiceFacilitySetRef version="any" ref="rc:SFS-slw_2nd_class_facilities"/>
 											<PublicUse>true</PublicUse>
 											<FareClass>standardClass</FareClass>
@@ -2056,8 +2056,8 @@ The train reverse in  the station and departs, oriented backwards to the right
 													<IsBetweenSeats>true</IsBetweenSeats>
 												</PassengerSpot>
 												<PassengerSpot version="any" id="rc:PSp-slw_deck_1@compartment_5@row_09_col_D">
-													<Label>24</Label>
 													<Description>Seat only available in daytime</Description>
+													<Label>24</Label>
 													<Orientation>backwards</Orientation>
 													<actualVehicleEquipments>
 														<ActualVehicleEquipment version="any" id="rc:AVE-slw_deck_1@compartment_5@row_09_col_D@seat">
@@ -2145,8 +2145,8 @@ The train reverse in  the station and departs, oriented backwards to the right
 													<IsBetweenSeats>true</IsBetweenSeats>
 												</PassengerSpot>
 												<PassengerSpot version="any" id="rc:PSp-slw_deck_1@compartment_5@row_10_col_D">
-													<Label>20</Label>
 													<Description>Seat only available in daytime</Description>
+													<Label>20</Label>
 													<Orientation>forwards</Orientation>
 													<actualVehicleEquipments>
 														<ActualVehicleEquipment version="any" id="rc:AVE-slw_deck_1@compartment_5@row_10_col_D@seat">
@@ -2165,9 +2165,9 @@ The train reverse in  the station and departs, oriented backwards to the right
 											</passengerSpots>
 										</PassengerSpace>
 										<PassengerSpace version="any" id="rc:PS-slw_deck_1@compartment_6-2nd_class">
-											<Label>C6</Label>
 											<Name>compartment 6 : Seats 21-28</Name>
 											<Description>2nd class configurable as 2 x 4 seats or 2 x 3 bunk berths</Description>
+											<Label>C6</Label>
 											<ServiceFacilitySetRef version="any" ref="rc:SFS-slw_2nd_class_facilities"/>
 											<PublicUse>true</PublicUse>
 											<FareClass>standardClass</FareClass>
@@ -2290,8 +2290,8 @@ The train reverse in  the station and departs, oriented backwards to the right
 													<IsBetweenSeats>true</IsBetweenSeats>
 												</PassengerSpot>
 												<PassengerSpot version="any" id="rc:PSp-slw_deck_1@compartment_6@row_11_col_D">
-													<Label>24</Label>
 													<Description>Seat only available in daytime</Description>
+													<Label>24</Label>
 													<Orientation>backwards</Orientation>
 													<actualVehicleEquipments>
 														<ActualVehicleEquipment version="any" id="rc:AVE-slw_deck_1@compartment_6@row_11_col_D@seat">
@@ -2379,8 +2379,8 @@ The train reverse in  the station and departs, oriented backwards to the right
 													<IsByAisle>true</IsByAisle>
 												</PassengerSpot>
 												<PassengerSpot version="any" id="rc:PSp-slw_deck_1@compartment_6@row_12_col_D">
-													<Label>28</Label>
 													<Description>Seat only available in daytime</Description>
+													<Label>28</Label>
 													<Orientation>forwards</Orientation>
 													<actualVehicleEquipments>
 														<ActualVehicleEquipment version="any" id="rc:AVE-slw_deck_1@compartment_6@row_12_col_D@seat">
@@ -2657,8 +2657,8 @@ The train reverse in  the station and departs, oriented backwards to the right
 											<deckEntrances>
 												<!-- external doors to  carriage -->
 												<PassengerEntrance version="any" id="rc:PE-ctw_deck_1@forward_external_left">
-													<Label>D1</Label>
 													<Name>Passenger access left Door</Name>
+													<Label>D1</Label>
 													<Width>1.00</Width>
 													<Height>1.90</Height>
 													<actualVehicleEquipments>
@@ -2676,8 +2676,8 @@ The train reverse in  the station and departs, oriented backwards to the right
 													<IsAutomatic>false</IsAutomatic>
 												</PassengerEntrance>
 												<PassengerEntrance version="any" id="rc:PE-ctw_deck_1@forward_external_right">
-													<Label>D2</Label>
 													<Name>&gt;Passenger access Right  External  Door</Name>
+													<Label>D2</Label>
 													<Width>1.00</Width>
 													<Height>1.90</Height>
 													<actualVehicleEquipments>
@@ -2895,8 +2895,8 @@ The train reverse in  the station and departs, oriented backwards to the right
 											<deckEntrances>
 												<!-- external doors to  carriage -->
 												<PassengerEntrance version="any" id="rc:PE-bfc_deck_1@seating_area@forward_external_left">
-													<Label>D1</Label>
 													<Name>Front Door</Name>
+													<Label>D1</Label>
 													<Width>1.00</Width>
 													<Height>1.90</Height>
 													<actualVehicleEquipments>
@@ -2927,8 +2927,8 @@ The train reverse in  the station and departs, oriented backwards to the right
 													</sensorsInEntrance>
 												</PassengerEntrance>
 												<PassengerEntrance version="any" id="rc:PE-bfc_deck_1@seating_area@forward_external_right">
-													<Label>D2</Label>
 													<Name>Front Right  External  Door</Name>
+													<Label>D2</Label>
 													<Width>1.00</Width>
 													<Height>1.90</Height>
 													<actualVehicleEquipments>
@@ -2956,8 +2956,8 @@ The train reverse in  the station and departs, oriented backwards to the right
 													</sensorsInEntrance>
 												</PassengerEntrance>
 												<PassengerEntrance version="any" id="rc:PE-bfc_deck_1@seating_area@rear_external_left">
-													<Label>D2</Label>
 													<Name>Rear External Door</Name>
+													<Label>D2</Label>
 													<Width>0.95</Width>
 													<Height>1.90</Height>
 													<actualVehicleEquipments>
@@ -2987,8 +2987,8 @@ The train reverse in  the station and departs, oriented backwards to the right
 													</sensorsInEntrance>
 												</PassengerEntrance>
 												<PassengerEntrance version="any" id="rc:PE-bfc_deck_1@seating_area@rear_external_right">
-													<Label>D2</Label>
 													<Name>Rear Right External Door</Name>
+													<Label>D2</Label>
 													<Width>0.95</Width>
 													<Height>1.90</Height>
 													<actualVehicleEquipments>
@@ -3016,8 +3016,8 @@ The train reverse in  the station and departs, oriented backwards to the right
 												</PassengerEntrance>
 												<!-- end doors to next carriage -->
 												<PassengerEntrance version="any" id="rc:PE-bfc_deck_1@seating_area@front_end_connecting">
-													<Label>F1</Label>
 													<Name>Rear end door connecting to next carriage</Name>
+													<Label>F1</Label>
 													<Width>0.80</Width>
 													<Height>1.90</Height>
 													<actualVehicleEquipments>
@@ -3038,8 +3038,8 @@ The train reverse in  the station and departs, oriented backwards to the right
 													</sensorsInEntrance>
 												</PassengerEntrance>
 												<PassengerEntrance version="any" id="rc:PE-bfc_deck_1@seating_area@back_end_connecting">
-													<Label>Rear</Label>
 													<Name>Rear end door connecting to next carriage</Name>
+													<Label>Rear</Label>
 													<Width>0.80</Width>
 													<Height>1.90</Height>
 													<actualVehicleEquipments>
@@ -3561,7 +3561,7 @@ The train reverse in  the station and departs, oriented backwards to the right
 													<Label>25</Label>
 													<Orientation>forwards</Orientation>
 													<actualVehicleEquipments>
-														<ActualVehicleEquipment version="any" id="rc:AVE-bfc_deck_1@seating_area@row_06_col_D@seat">
+														<ActualVehicleEquipment version="any" id="rc:AVE-bfc_deck_1@seating_area@row_07_col_A@seat">
 															<SeatEquipmentRef version="any" ref="rc:SEq-standard_chair"/>
 														</ActualVehicleEquipment>
 													</actualVehicleEquipments>
@@ -3957,7 +3957,7 @@ The train reverse in  the station and departs, oriented backwards to the right
 									<AccessibilityAssessment version="any" id="xx:AA-station_765@entrance_1">
 										<MobilityImpairedAccess>true</MobilityImpairedAccess>
 										<limitations>
-											<AccessibilityLimitation>
+											<AccessibilityLimitation id="xx:AA-station_765@entrance_1" version="any">
 												<WheelchairAccess>true</WheelchairAccess>
 												<StepFreeAccess>true</StepFreeAccess>
 											</AccessibilityLimitation>

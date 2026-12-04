@@ -205,8 +205,8 @@
 					</privateCodes>
 					<Name>Strab GT 8 K</Name>
 					<ShortName>Überf1</ShortName>
-					<PropulsionType>electric</PropulsionType>
-					<FuelType>battery</FuelType>
+					<PropulsionTypes>electric</PropulsionTypes>
+					<FuelTypes>battery</FuelTypes>
 					<PassengerCapacity id="VT_3" version="1">
 						<SeatingCapacity>91</SeatingCapacity>
 						<StandingCapacity>112</StandingCapacity>
@@ -218,9 +218,9 @@
 					<Name>Solaris Gelenk-Elektro</Name>
 					<ShortName>SoGeE</ShortName>
 					<PrivateCode>52</PrivateCode>
-					<PropulsionType>electric</PropulsionType>
+					<PropulsionTypes>electric</PropulsionTypes>
 					<!--RCP RECHARGING PLAN ADDED -->
-					<FuelType>battery</FuelType>
+					<FuelTypes>battery</FuelTypes>
 					<!-- RCP RECHARGING PLAN ADDED -->
 					<PassengerCapacity id="PassengerCapacity:52" version="1">
 						<SeatingCapacity>46</SeatingCapacity>
@@ -1077,7 +1077,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR405</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW 100</RegistrationNumber>
 					<OperationalNumber>405</OperationalNumber>
 					<OperatorRef version="1" ref="OP_1"/>
 					<VehicleTypeRef version="1" ref="VT_22"/>
@@ -1121,7 +1121,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR281</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 101</RegistrationNumber>
 					<OperationalNumber>281</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_23"/>
 				</Vehicle>
@@ -1131,7 +1131,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR282</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 102</RegistrationNumber>
 					<OperationalNumber>282</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_23"/>
 				</Vehicle>
@@ -1161,7 +1161,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR283</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 103</RegistrationNumber>
 					<OperationalNumber>283</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_23"/>
 				</Vehicle>
@@ -1171,7 +1171,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR 45</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 104</RegistrationNumber>
 					<OperationalNumber>45</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_7"/>
 				</Vehicle>
@@ -1191,7 +1191,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR286</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 105</RegistrationNumber>
 					<OperationalNumber>286</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_23"/>
 				</Vehicle>
@@ -1201,7 +1201,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR287</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 108</RegistrationNumber>
 					<OperationalNumber>287</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_23"/>
 				</Vehicle>
@@ -1211,7 +1211,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR288</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 106</RegistrationNumber>
 					<OperationalNumber>288</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_23"/>
 				</Vehicle>
@@ -1221,7 +1221,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR289</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 107</RegistrationNumber>
 					<OperationalNumber>289</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_23"/>
 				</Vehicle>
@@ -1231,7 +1231,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR290</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 109</RegistrationNumber>
 					<OperationalNumber>290</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_23"/>
 				</Vehicle>
@@ -1321,7 +1321,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR284</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 111</RegistrationNumber>
 					<OperationalNumber>284</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_23"/>
 				</Vehicle>
@@ -1331,7 +1331,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR285</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 112</RegistrationNumber>
 					<OperationalNumber>285</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_23"/>
 				</Vehicle>
@@ -1571,7 +1571,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR121</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 117</RegistrationNumber>
 					<OperationalNumber>121</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_27"/>
 				</Vehicle>
@@ -1591,7 +1591,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR109</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 113</RegistrationNumber>
 					<OperationalNumber>109</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_7"/>
 				</Vehicle>
@@ -1631,7 +1631,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR407</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 114</RegistrationNumber>
 					<OperationalNumber>407</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_30"/>
 				</Vehicle>
@@ -1671,7 +1671,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR210</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 115</RegistrationNumber>
 					<OperationalNumber>210</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_3"/>
 				</Vehicle>
@@ -1681,7 +1681,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR211</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 116</RegistrationNumber>
 					<OperationalNumber>211</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_3"/>
 				</Vehicle>
@@ -1691,7 +1691,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR212</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 172</RegistrationNumber>
 					<OperationalNumber>212</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_3"/>
 				</Vehicle>
@@ -1701,7 +1701,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR213</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 118</RegistrationNumber>
 					<OperationalNumber>213</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_3"/>
 				</Vehicle>
@@ -1711,7 +1711,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR214</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 119</RegistrationNumber>
 					<OperationalNumber>214</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_3"/>
 				</Vehicle>
@@ -1721,7 +1721,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR221</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 120</RegistrationNumber>
 					<OperationalNumber>221</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_5"/>
 				</Vehicle>
@@ -1731,7 +1731,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR222</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 121</RegistrationNumber>
 					<OperationalNumber>222</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_5"/>
 				</Vehicle>
@@ -1741,7 +1741,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR223</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 122</RegistrationNumber>
 					<OperationalNumber>223</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_5"/>
 				</Vehicle>
@@ -1751,7 +1751,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR224</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 123</RegistrationNumber>
 					<OperationalNumber>224</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_5"/>
 				</Vehicle>
@@ -1761,7 +1761,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR225</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 124</RegistrationNumber>
 					<OperationalNumber>225</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_5"/>
 				</Vehicle>
@@ -1771,7 +1771,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR226</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 125</RegistrationNumber>
 					<OperationalNumber>226</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_5"/>
 				</Vehicle>
@@ -1781,7 +1781,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR227</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 126</RegistrationNumber>
 					<OperationalNumber>227</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_5"/>
 				</Vehicle>
@@ -1791,7 +1791,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR228</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 127</RegistrationNumber>
 					<OperationalNumber>228</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_5"/>
 				</Vehicle>
@@ -1801,7 +1801,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR229</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 128</RegistrationNumber>
 					<OperationalNumber>229</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_5"/>
 				</Vehicle>
@@ -1811,7 +1811,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR230</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 129</RegistrationNumber>
 					<OperationalNumber>230</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_5"/>
 				</Vehicle>
@@ -1821,7 +1821,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR231</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 130</RegistrationNumber>
 					<OperationalNumber>231</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_5"/>
 				</Vehicle>
@@ -1831,7 +1831,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR241</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 131</RegistrationNumber>
 					<OperationalNumber>241</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_4"/>
 				</Vehicle>
@@ -1841,7 +1841,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR242</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 132</RegistrationNumber>
 					<OperationalNumber>242</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_4"/>
 				</Vehicle>
@@ -1851,7 +1851,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR243</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 133</RegistrationNumber>
 					<OperationalNumber>243</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_4"/>
 				</Vehicle>
@@ -1861,7 +1861,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR244</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 134</RegistrationNumber>
 					<OperationalNumber>244</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_4"/>
 				</Vehicle>
@@ -1871,7 +1871,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR245</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 135</RegistrationNumber>
 					<OperationalNumber>245</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_4"/>
 				</Vehicle>
@@ -1881,7 +1881,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR246</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 136</RegistrationNumber>
 					<OperationalNumber>246</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_4"/>
 				</Vehicle>
@@ -1891,7 +1891,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR247</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 137</RegistrationNumber>
 					<OperationalNumber>247</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_4"/>
 				</Vehicle>
@@ -1901,7 +1901,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR248</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 138</RegistrationNumber>
 					<OperationalNumber>248</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_4"/>
 				</Vehicle>
@@ -1911,7 +1911,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR249</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 139</RegistrationNumber>
 					<OperationalNumber>249</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_4"/>
 				</Vehicle>
@@ -1921,7 +1921,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR250</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 140</RegistrationNumber>
 					<OperationalNumber>250</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_4"/>
 				</Vehicle>
@@ -1931,7 +1931,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR251</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 141</RegistrationNumber>
 					<OperationalNumber>251</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_4"/>
 				</Vehicle>
@@ -1941,7 +1941,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR252</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 142</RegistrationNumber>
 					<OperationalNumber>252</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_4"/>
 				</Vehicle>
@@ -1951,7 +1951,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR253</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 143</RegistrationNumber>
 					<OperationalNumber>253</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_4"/>
 				</Vehicle>
@@ -1961,7 +1961,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR254</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 144</RegistrationNumber>
 					<OperationalNumber>254</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_4"/>
 				</Vehicle>
@@ -1971,7 +1971,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR255</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 145</RegistrationNumber>
 					<OperationalNumber>255</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_4"/>
 				</Vehicle>
@@ -1981,7 +1981,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR256</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 146</RegistrationNumber>
 					<OperationalNumber>256</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_4"/>
 				</Vehicle>
@@ -1991,7 +1991,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR257</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 147</RegistrationNumber>
 					<OperationalNumber>257</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_4"/>
 				</Vehicle>
@@ -2001,7 +2001,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR258</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 148</RegistrationNumber>
 					<OperationalNumber>258</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_4"/>
 				</Vehicle>
@@ -2011,7 +2011,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR259</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 149</RegistrationNumber>
 					<OperationalNumber>259</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_4"/>
 				</Vehicle>
@@ -2021,7 +2021,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR260</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 150</RegistrationNumber>
 					<OperationalNumber>260</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_4"/>
 				</Vehicle>
@@ -2031,7 +2031,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR261</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 155</RegistrationNumber>
 					<OperationalNumber>261</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_4"/>
 				</Vehicle>
@@ -2071,7 +2071,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR262</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 154</RegistrationNumber>
 					<OperationalNumber>262</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_4"/>
 				</Vehicle>
@@ -2081,7 +2081,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR263</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 156</RegistrationNumber>
 					<OperationalNumber>263</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_4"/>
 				</Vehicle>
@@ -2091,7 +2091,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR264</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 157</RegistrationNumber>
 					<OperationalNumber>264</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_4"/>
 				</Vehicle>
@@ -2101,7 +2101,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR265</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 158</RegistrationNumber>
 					<OperationalNumber>265</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_4"/>
 				</Vehicle>
@@ -2111,7 +2111,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR266</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 159</RegistrationNumber>
 					<OperationalNumber>266</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_4"/>
 				</Vehicle>
@@ -2121,7 +2121,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR271</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 160</RegistrationNumber>
 					<OperationalNumber>271</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_23"/>
 				</Vehicle>
@@ -2131,7 +2131,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR273</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 161</RegistrationNumber>
 					<OperationalNumber>273</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_23"/>
 				</Vehicle>
@@ -2141,7 +2141,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR274</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 162</RegistrationNumber>
 					<OperationalNumber>274</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_23"/>
 				</Vehicle>
@@ -2151,7 +2151,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR275</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 163</RegistrationNumber>
 					<OperationalNumber>275</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_23"/>
 				</Vehicle>
@@ -2161,7 +2161,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR276</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 164</RegistrationNumber>
 					<OperationalNumber>276</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_23"/>
 				</Vehicle>
@@ -2171,7 +2171,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR277</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 165</RegistrationNumber>
 					<OperationalNumber>277</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_23"/>
 				</Vehicle>
@@ -2181,7 +2181,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR278</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 167</RegistrationNumber>
 					<OperationalNumber>278</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_23"/>
 				</Vehicle>
@@ -2191,7 +2191,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR279</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 168</RegistrationNumber>
 					<OperationalNumber>279</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_23"/>
 				</Vehicle>
@@ -2201,7 +2201,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR 56</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 169</RegistrationNumber>
 					<OperationalNumber>56</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_7"/>
 				</Vehicle>
@@ -2321,7 +2321,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR100</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 170</RegistrationNumber>
 					<OperationalNumber>100</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_29"/>
 				</Vehicle>
@@ -2391,7 +2391,6 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>2001</ShortName>
-					<RegistrationNumber>Pseudozählfahrzeug</RegistrationNumber>
 					<OperationalNumber>2001</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_125"/>
 				</Vehicle>
@@ -2401,7 +2400,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>2002</ShortName>
-					<RegistrationNumber>Pseudozählfahrzeug</RegistrationNumber>
+					<RegistrationNumber>Pseudozählfahrzeug 2</RegistrationNumber>
 					<OperationalNumber>2002</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_125"/>
 				</Vehicle>
@@ -2411,7 +2410,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>2003</ShortName>
-					<RegistrationNumber>Pseudozählfahrzeug</RegistrationNumber>
+					<RegistrationNumber>Pseudozählfahrzeug 3</RegistrationNumber>
 					<OperationalNumber>2003</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_125"/>
 				</Vehicle>
@@ -2421,7 +2420,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>2004</ShortName>
-					<RegistrationNumber>Pseudozählfahrzeug</RegistrationNumber>
+					<RegistrationNumber>Pseudozählfahrzeug 4</RegistrationNumber>
 					<OperationalNumber>2004</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_125"/>
 				</Vehicle>
@@ -2431,7 +2430,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>2005</ShortName>
-					<RegistrationNumber>Pseudozählfahrzeug</RegistrationNumber>
+					<RegistrationNumber>Pseudozählfahrzeug 5</RegistrationNumber>
 					<OperationalNumber>2005</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_125"/>
 				</Vehicle>
@@ -2441,7 +2440,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>3001</ShortName>
-					<RegistrationNumber>Pseudozählfahrzeug</RegistrationNumber>
+					<RegistrationNumber>Pseudozählfahrzeug 6</RegistrationNumber>
 					<OperationalNumber>3001</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_125"/>
 				</Vehicle>
@@ -2451,7 +2450,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>3002</ShortName>
-					<RegistrationNumber>Pseudozählfahrzeug</RegistrationNumber>
+					<RegistrationNumber>Pseudozählfahrzeug 7</RegistrationNumber>
 					<OperationalNumber>3002</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_125"/>
 				</Vehicle>
@@ -2461,7 +2460,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>3003</ShortName>
-					<RegistrationNumber>Pseudozählfahrzeug</RegistrationNumber>
+					<RegistrationNumber>Pseudozählfahrzeug 8</RegistrationNumber>
 					<OperationalNumber>3003</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_125"/>
 				</Vehicle>
@@ -2471,7 +2470,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>3004</ShortName>
-					<RegistrationNumber>Pseudozählfahrzeug</RegistrationNumber>
+					<RegistrationNumber>Pseudozählfahrzeug 9</RegistrationNumber>
 					<OperationalNumber>3004</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_125"/>
 				</Vehicle>
@@ -2481,7 +2480,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>3005</ShortName>
-					<RegistrationNumber>Pseudozählfahrzeug</RegistrationNumber>
+					<RegistrationNumber>Pseudozählfahrzeug 10</RegistrationNumber>
 					<OperationalNumber>3005</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_125"/>
 				</Vehicle>
@@ -2521,7 +2520,7 @@
 					</privateCodes>
 					<Name/>
 					<ShortName>STR205</ShortName>
-					<RegistrationNumber/>
+					<RegistrationNumber>FR - SW - 171</RegistrationNumber>
 					<OperationalNumber>205</OperationalNumber>
 					<VehicleTypeRef version="1" ref="VT_7"/>
 				</Vehicle>
@@ -117094,7 +117093,7 @@
 					<Distance>7380</Distance>
 					<OperationalContextRef ref="OPC_2" version="1"/>
 					<runTimes>
-						<VehicleJourneyRunTime>
+						<VehicleJourneyRunTime id="DR_45614223" version="1">
 							<TimeDemandTypeRef ref="TDT_23" version="1"/>
 							<TimingLinkRef ref="TIP_456" version="1"/>
 							<RunTime>P0Y0M0DT0H18M0S</RunTime>
@@ -117111,7 +117110,7 @@
 					<Distance>540</Distance>
 					<OperationalContextRef ref="OPC_2" version="1"/>
 					<runTimes>
-						<VehicleJourneyRunTime>
+						<VehicleJourneyRunTime id="DR_45014423" version="1">
 							<TimeDemandTypeRef ref="TDT_23" version="1"/>
 							<TimingLinkRef ref="TIP_450" version="1"/>
 							<RunTime>P0Y0M0DT0H5M0S</RunTime>
@@ -117128,7 +117127,7 @@
 					<Distance>6420</Distance>
 					<OperationalContextRef ref="OPC_2" version="1"/>
 					<runTimes>
-						<VehicleJourneyRunTime>
+						<VehicleJourneyRunTime id="DR_32715223" version="1">
 							<TimeDemandTypeRef ref="TDT_23" version="1"/>
 							<TimingLinkRef ref="TIP_327" version="1"/>
 							<RunTime>P0Y0M0DT0H14M0S</RunTime>
@@ -117145,7 +117144,7 @@
 					<Distance>350</Distance>
 					<OperationalContextRef ref="OPC_2" version="1"/>
 					<runTimes>
-						<VehicleJourneyRunTime>
+						<VehicleJourneyRunTime id="DR_9157823" version="1">
 							<TimeDemandTypeRef ref="TDT_23" version="1"/>
 							<TimingLinkRef ref="TIP_915" version="1"/>
 							<RunTime>P0Y0M0DT0H1M0S</RunTime>
@@ -117162,7 +117161,7 @@
 					<Distance>1089</Distance>
 					<OperationalContextRef ref="OPC_2" version="1"/>
 					<runTimes>
-						<VehicleJourneyRunTime>
+						<VehicleJourneyRunTime id="DR_9927823" version="1">
 							<TimeDemandTypeRef ref="TDT_23" version="1"/>
 							<TimingLinkRef ref="TIP_992" version="1"/>
 							<RunTime>P0Y0M0DT0H4M0S</RunTime>
@@ -117179,7 +117178,7 @@
 					<Distance>350</Distance>
 					<OperationalContextRef ref="OPC_2" version="1"/>
 					<runTimes>
-						<VehicleJourneyRunTime>
+						<VehicleJourneyRunTime id="DR_91510123" version="1">
 							<TimeDemandTypeRef ref="TDT_23" version="1"/>
 							<TimingLinkRef ref="TIP_915" version="1"/>
 							<RunTime>P0Y0M0DT0H1M0S</RunTime>
@@ -117196,7 +117195,7 @@
 					<Distance>350</Distance>
 					<OperationalContextRef ref="OPC_2" version="1"/>
 					<runTimes>
-						<VehicleJourneyRunTime>
+						<VehicleJourneyRunTime id="DR_91513723" version="1">
 							<TimeDemandTypeRef ref="TDT_23" version="1"/>
 							<TimingLinkRef ref="TIP_915" version="1"/>
 							<RunTime>P0Y0M0DT0H1M0S</RunTime>
@@ -117213,7 +117212,7 @@
 					<Distance>7030</Distance>
 					<OperationalContextRef ref="OPC_2" version="1"/>
 					<runTimes>
-						<VehicleJourneyRunTime>
+						<VehicleJourneyRunTime id="DR_97413723" version="1">
 							<TimeDemandTypeRef ref="TDT_23" version="1"/>
 							<TimingLinkRef ref="TIP_974" version="1"/>
 							<RunTime>P0Y0M0DT0H17M0S</RunTime>
@@ -117230,7 +117229,7 @@
 					<Distance>350</Distance>
 					<OperationalContextRef ref="OPC_2" version="1"/>
 					<runTimes>
-						<VehicleJourneyRunTime>
+						<VehicleJourneyRunTime id="DR_91514323" version="1">
 							<TimeDemandTypeRef ref="TDT_23" version="1"/>
 							<TimingLinkRef ref="TIP_915" version="1"/>
 							<RunTime>P0Y0M0DT0H1M0S</RunTime>
@@ -117247,7 +117246,7 @@
 					<Distance>1089</Distance>
 					<OperationalContextRef ref="OPC_2" version="1"/>
 					<runTimes>
-						<VehicleJourneyRunTime>
+						<VehicleJourneyRunTime id="DR_97314323" version="1">
 							<TimeDemandTypeRef ref="TDT_23" version="1"/>
 							<TimingLinkRef ref="TIP_973" version="1"/>
 							<RunTime>P0Y0M0DT0H4M0S</RunTime>
@@ -117264,7 +117263,7 @@
 					<Distance>5800</Distance>
 					<OperationalContextRef ref="OPC_2" version="1"/>
 					<runTimes>
-						<VehicleJourneyRunTime>
+						<VehicleJourneyRunTime id="DR_68067423" version="1">
 							<TimeDemandTypeRef ref="TDT_23" version="1"/>
 							<TimingLinkRef ref="TIP_680" version="1"/>
 							<RunTime>P0Y0M0DT0H13M0S</RunTime>
@@ -117281,7 +117280,7 @@
 					<Distance>350</Distance>
 					<OperationalContextRef ref="OPC_2" version="1"/>
 					<runTimes>
-						<VehicleJourneyRunTime>
+						<VehicleJourneyRunTime id="DR_915234423" version="1">
 							<TimeDemandTypeRef ref="TDT_23" version="1"/>
 							<TimingLinkRef ref="TIP_915" version="1"/>
 							<RunTime>P0Y0M0DT0H1M0S</RunTime>
@@ -117298,7 +117297,7 @@
 					<Distance>5150</Distance>
 					<OperationalContextRef ref="OPC_2" version="1"/>
 					<runTimes>
-						<VehicleJourneyRunTime>
+						<VehicleJourneyRunTime id="DR_963234423" version="1">
 							<TimeDemandTypeRef ref="TDT_23" version="1"/>
 							<TimingLinkRef ref="TIP_963" version="1"/>
 							<RunTime>P0Y0M0DT0H11M0S</RunTime>
@@ -117315,7 +117314,7 @@
 					<Distance>350</Distance>
 					<OperationalContextRef ref="OPC_2" version="1"/>
 					<runTimes>
-						<VehicleJourneyRunTime>
+						<VehicleJourneyRunTime id="DR_915237623" version="1">
 							<TimeDemandTypeRef ref="TDT_23" version="1"/>
 							<TimingLinkRef ref="TIP_915" version="1"/>
 							<RunTime>P0Y0M0DT0H1M0S</RunTime>
@@ -117332,7 +117331,7 @@
 					<Distance>2650</Distance>
 					<OperationalContextRef ref="OPC_2" version="1"/>
 					<runTimes>
-						<VehicleJourneyRunTime>
+						<VehicleJourneyRunTime id="DR_990237623" version="1">
 							<TimeDemandTypeRef ref="TDT_23" version="1"/>
 							<TimingLinkRef ref="TIP_990" version="1"/>
 							<RunTime>P0Y0M0DT0H9M0S</RunTime>
@@ -117349,7 +117348,7 @@
 					<Distance>8600</Distance>
 					<OperationalContextRef ref="OPC_2" version="1"/>
 					<runTimes>
-						<VehicleJourneyRunTime>
+						<VehicleJourneyRunTime id="DR_33864223" version="1">
 							<TimeDemandTypeRef ref="TDT_23" version="1"/>
 							<TimingLinkRef ref="TIP_338" version="1"/>
 							<RunTime>P0Y0M0DT0H15M0S</RunTime>
@@ -117366,7 +117365,7 @@
 					<Distance>4700</Distance>
 					<OperationalContextRef ref="OPC_2" version="1"/>
 					<runTimes>
-						<VehicleJourneyRunTime>
+						<VehicleJourneyRunTime id="DR_131770626" version="1">
 							<TimeDemandTypeRef ref="TDT_26" version="1"/>
 							<TimingLinkRef ref="TIP_1317" version="1"/>
 							<RunTime>P0Y0M0DT0H10M0S</RunTime>
@@ -117383,7 +117382,7 @@
 					<Distance>4700</Distance>
 					<OperationalContextRef ref="OPC_2" version="1"/>
 					<runTimes>
-						<VehicleJourneyRunTime>
+						<VehicleJourneyRunTime id="DR_131770623" version="1">
 							<TimeDemandTypeRef ref="TDT_23" version="1"/>
 							<TimingLinkRef ref="TIP_1317" version="1"/>
 							<RunTime>P0Y0M0DT0H10M0S</RunTime>
@@ -117400,7 +117399,7 @@
 					<Distance>68</Distance>
 					<OperationalContextRef ref="OPC_2" version="1"/>
 					<runTimes>
-						<VehicleJourneyRunTime>
+						<VehicleJourneyRunTime id="DR_401370626" version="1">
 							<TimeDemandTypeRef ref="TDT_26" version="1"/>
 							<TimingLinkRef ref="TIP_4013" version="1"/>
 							<RunTime>P0Y0M0DT0H2M0S</RunTime>
@@ -117417,7 +117416,7 @@
 					<Distance>68</Distance>
 					<OperationalContextRef ref="OPC_2" version="1"/>
 					<runTimes>
-						<VehicleJourneyRunTime>
+						<VehicleJourneyRunTime id="DR_401370624" version="1">
 							<TimeDemandTypeRef ref="TDT_24" version="1"/>
 							<TimingLinkRef ref="TIP_4013" version="1"/>
 							<RunTime>P0Y0M0DT0H2M0S</RunTime>
@@ -117434,7 +117433,7 @@
 					<Distance>68</Distance>
 					<OperationalContextRef ref="OPC_2" version="1"/>
 					<runTimes>
-						<VehicleJourneyRunTime>
+						<VehicleJourneyRunTime id="DR_401370623" version="1">
 							<TimeDemandTypeRef ref="TDT_23" version="1"/>
 							<TimingLinkRef ref="TIP_4013" version="1"/>
 							<RunTime>P0Y0M0DT0H2M0S</RunTime>
@@ -117451,7 +117450,7 @@
 					<Distance>65</Distance>
 					<OperationalContextRef ref="OPC_2" version="1"/>
 					<runTimes>
-						<VehicleJourneyRunTime>
+						<VehicleJourneyRunTime id="DR_7111511423" version="1">
 							<TimeDemandTypeRef ref="TDT_23" version="1"/>
 							<TimingLinkRef ref="TIP_7111" version="1"/>
 							<RunTime>P0Y0M0DT0H0M30S</RunTime>
@@ -117468,7 +117467,7 @@
 					<Distance>350</Distance>
 					<OperationalContextRef ref="OPC_2" version="1"/>
 					<runTimes>
-						<VehicleJourneyRunTime>
+						<VehicleJourneyRunTime id="DR_915538023" version="1">
 							<TimeDemandTypeRef ref="TDT_23" version="1"/>
 							<TimingLinkRef ref="TIP_915" version="1"/>
 							<RunTime>P0Y0M0DT0H1M0S</RunTime>
@@ -117485,7 +117484,7 @@
 					<Distance>3316</Distance>
 					<OperationalContextRef ref="OPC_2" version="1"/>
 					<runTimes>
-						<VehicleJourneyRunTime>
+						<VehicleJourneyRunTime id="DR_959538023" version="1">
 							<TimeDemandTypeRef ref="TDT_23" version="1"/>
 							<TimingLinkRef ref="TIP_959" version="1"/>
 							<RunTime>P0Y0M0DT0H13M0S</RunTime>
@@ -117502,7 +117501,7 @@
 					<Distance>720</Distance>
 					<OperationalContextRef ref="OPC_2" version="1"/>
 					<runTimes>
-						<VehicleJourneyRunTime>
+						<VehicleJourneyRunTime id="DR_7237562523" version="1">
 							<TimeDemandTypeRef ref="TDT_23" version="1"/>
 							<TimingLinkRef ref="TIP_7237" version="1"/>
 							<RunTime>P0Y0M0DT0H5M0S</RunTime>
@@ -117519,7 +117518,7 @@
 					<Distance>2600</Distance>
 					<OperationalContextRef ref="OPC_2" version="1"/>
 					<runTimes>
-						<VehicleJourneyRunTime>
+						<VehicleJourneyRunTime id="DR_7831543323" version="1">
 							<TimeDemandTypeRef ref="TDT_23" version="1"/>
 							<TimingLinkRef ref="TIP_7831" version="1"/>
 							<RunTime>P0Y0M0DT0H8M0S</RunTime>
@@ -117536,7 +117535,7 @@
 					<Distance>2500</Distance>
 					<OperationalContextRef ref="OPC_2" version="1"/>
 					<runTimes>
-						<VehicleJourneyRunTime>
+						<VehicleJourneyRunTime id="DR_796410123" version="1">
 							<TimeDemandTypeRef ref="TDT_23" version="1"/>
 							<TimingLinkRef ref="TIP_7964" version="1"/>
 							<RunTime>P0Y0M0DT0H9M0S</RunTime>
@@ -117553,7 +117552,7 @@
 					<Distance>2660</Distance>
 					<OperationalContextRef ref="OPC_2" version="1"/>
 					<runTimes>
-						<VehicleJourneyRunTime>
+						<VehicleJourneyRunTime id="DR_7961554423" version="1">
 							<TimeDemandTypeRef ref="TDT_23" version="1"/>
 							<TimingLinkRef ref="TIP_7961" version="1"/>
 							<RunTime>P0Y0M0DT0H8M0S</RunTime>
@@ -117570,7 +117569,7 @@
 					<Distance>2660</Distance>
 					<OperationalContextRef ref="OPC_2" version="1"/>
 					<runTimes>
-						<VehicleJourneyRunTime>
+						<VehicleJourneyRunTime id="DR_7887555123" version="1">
 							<TimeDemandTypeRef ref="TDT_23" version="1"/>
 							<TimingLinkRef ref="TIP_7887" version="1"/>
 							<RunTime>P0Y0M0DT0H8M0S</RunTime>
@@ -117587,7 +117586,7 @@
 					<Distance>3850</Distance>
 					<OperationalContextRef ref="OPC_2" version="1"/>
 					<runTimes>
-						<VehicleJourneyRunTime>
+						<VehicleJourneyRunTime id="DR_7977555223" version="1">
 							<TimeDemandTypeRef ref="TDT_23" version="1"/>
 							<TimingLinkRef ref="TIP_7977" version="1"/>
 							<RunTime>P0Y0M0DT0H12M0S</RunTime>
@@ -117604,7 +117603,7 @@
 					<Distance>2500</Distance>
 					<OperationalContextRef ref="OPC_2" version="1"/>
 					<runTimes>
-						<VehicleJourneyRunTime>
+						<VehicleJourneyRunTime id="DR_643555323" version="1">
 							<TimeDemandTypeRef ref="TDT_23" version="1"/>
 							<TimingLinkRef ref="TIP_643" version="1"/>
 							<RunTime>P0Y0M0DT0H11M0S</RunTime>
@@ -117621,7 +117620,7 @@
 					<Distance>5400</Distance>
 					<OperationalContextRef ref="OPC_2" version="1"/>
 					<runTimes>
-						<VehicleJourneyRunTime>
+						<VehicleJourneyRunTime id="DR_827323" version="1">
 							<TimeDemandTypeRef ref="TDT_23" version="1"/>
 							<TimingLinkRef ref="TIP_827" version="1"/>
 							<RunTime>P0Y0M0DT0H15M0S</RunTime>
@@ -117638,7 +117637,7 @@
 					<Distance>3666</Distance>
 					<OperationalContextRef ref="OPC_2" version="1"/>
 					<runTimes>
-						<VehicleJourneyRunTime>
+						<VehicleJourneyRunTime id="DR_6707723" version="1">
 							<TimeDemandTypeRef ref="TDT_23" version="1"/>
 							<TimingLinkRef ref="TIP_670" version="1"/>
 							<RunTime>P0Y0M0DT0H14M0S</RunTime>
@@ -117655,7 +117654,7 @@
 					<Distance>3000</Distance>
 					<OperationalContextRef ref="OPC_2" version="1"/>
 					<runTimes>
-						<VehicleJourneyRunTime>
+						<VehicleJourneyRunTime id="DR_87418123" version="1">
 							<TimeDemandTypeRef ref="TDT_23" version="1"/>
 							<TimingLinkRef ref="TIP_874" version="1"/>
 							<RunTime>P0Y0M0DT0H9M0S</RunTime>
@@ -117672,7 +117671,7 @@
 					<Distance>640</Distance>
 					<OperationalContextRef ref="OPC_2" version="1"/>
 					<runTimes>
-						<VehicleJourneyRunTime>
+						<VehicleJourneyRunTime id="DR_40147924" version="1">
 							<TimeDemandTypeRef ref="TDT_24" version="1"/>
 							<TimingLinkRef ref="TIP_4014" version="1"/>
 							<RunTime>P0Y0M0DT0H5M0S</RunTime>
@@ -117689,7 +117688,7 @@
 					<Distance>640</Distance>
 					<OperationalContextRef ref="OPC_2" version="1"/>
 					<runTimes>
-						<VehicleJourneyRunTime>
+						<VehicleJourneyRunTime id="DR_40147923" version="1">
 							<TimeDemandTypeRef ref="TDT_23" version="1"/>
 							<TimingLinkRef ref="TIP_4014" version="1"/>
 							<RunTime>P0Y0M0DT0H5M0S</RunTime>
@@ -117747,7 +117746,7 @@
 					</privateCodes>
 					<Name>INNS_L03&gt;INNS auf L11&gt;Haid</Name>
 					<timings>
-						<InterchangeRuleTiming>
+						<InterchangeRuleTiming id="IR_33" version="1">
 							<TimebandRef version="1" ref="TB_27"/>
 							<MaximumWaitTime>P0Y0M0DT0H2M30S</MaximumWaitTime>
 							<MaximumAutomaticWaitTime>P0Y0M0DT0H2M0S</MaximumAutomaticWaitTime>
@@ -117785,7 +117784,7 @@
 					</privateCodes>
 					<Name>INNS_L11&gt;INNS auf  L03&gt;BBN</Name>
 					<timings>
-						<InterchangeRuleTiming>
+						<InterchangeRuleTiming id="IR_34" version="1">
 							<TimebandRef version="1" ref="TB_30"/>
 							<MaximumWaitTime>P0Y0M0DT0H2M30S</MaximumWaitTime>
 							<MaximumAutomaticWaitTime>P0Y0M0DT0H2M0S</MaximumAutomaticWaitTime>
@@ -117823,7 +117822,7 @@
 					</privateCodes>
 					<Name>INNS_L03&gt;INNS auf L11&gt;Haid</Name>
 					<timings>
-						<InterchangeRuleTiming>
+						<InterchangeRuleTiming id="IR_41" version="1">
 							<TimebandRef version="1" ref="TB_28"/>
 							<MaximumWaitTime>P0Y0M0DT0H2M30S</MaximumWaitTime>
 							<MaximumAutomaticWaitTime>P0Y0M0DT0H2M0S</MaximumAutomaticWaitTime>
@@ -117861,7 +117860,7 @@
 					</privateCodes>
 					<Name>INNS_L03&gt;INNS auf L11&gt;Haid</Name>
 					<timings>
-						<InterchangeRuleTiming>
+						<InterchangeRuleTiming id="IR_42" version="1">
 							<TimebandRef version="1" ref="TB_29"/>
 							<MaximumWaitTime>P0Y0M0DT0H2M30S</MaximumWaitTime>
 							<MaximumAutomaticWaitTime>P0Y0M0DT0H2M0S</MaximumAutomaticWaitTime>
@@ -117899,7 +117898,7 @@
 					</privateCodes>
 					<Name>INNS_L11&gt;INNS auf  L03&gt;BBN</Name>
 					<timings>
-						<InterchangeRuleTiming>
+						<InterchangeRuleTiming id="IR_43" version="1">
 							<TimebandRef version="1" ref="TB_31"/>
 							<MaximumWaitTime>P0Y0M0DT0H2M30S</MaximumWaitTime>
 							<MaximumAutomaticWaitTime>P0Y0M0DT0H2M0S</MaximumAutomaticWaitTime>
@@ -117937,7 +117936,7 @@
 					</privateCodes>
 					<Name>INNS_L11&gt;INNS auf  L03&gt;BBN</Name>
 					<timings>
-						<InterchangeRuleTiming>
+						<InterchangeRuleTiming id="IR_44" version="1">
 							<TimebandRef version="1" ref="TB_32"/>
 							<MaximumWaitTime>P0Y0M0DT0H2M30S</MaximumWaitTime>
 							<MaximumAutomaticWaitTime>P0Y0M0DT0H2M0S</MaximumAutomaticWaitTime>
@@ -117975,7 +117974,7 @@
 					</privateCodes>
 					<Name>MUZ_L03&gt;MUZ auf L11&gt;StG</Name>
 					<timings>
-						<InterchangeRuleTiming>
+						<InterchangeRuleTiming id="IR_58" version="1">
 							<TimebandRef version="1" ref="TB_56"/>
 							<MaximumWaitTime>P0Y0M0DT0H4M0S</MaximumWaitTime>
 							<MaximumAutomaticWaitTime>P0Y0M0DT0H2M0S</MaximumAutomaticWaitTime>
@@ -118014,7 +118013,7 @@
 					</privateCodes>
 					<Name>MUZ_L11&gt;MUZ auf L03&gt;ALI</Name>
 					<timings>
-						<InterchangeRuleTiming>
+						<InterchangeRuleTiming id="IR_60" version="1">
 							<TimebandRef version="1" ref="TB_58"/>
 							<MaximumWaitTime>P0Y0M0DT0H2M30S</MaximumWaitTime>
 							<MaximumAutomaticWaitTime>P0Y0M0DT0H2M0S</MaximumAutomaticWaitTime>
@@ -118053,7 +118052,7 @@
 					</privateCodes>
 					<Name>MUZ_L11&gt;MUZ auf L03&gt;ALI</Name>
 					<timings>
-						<InterchangeRuleTiming>
+						<InterchangeRuleTiming id="IR_61" version="1">
 							<TimebandRef version="1" ref="TB_59"/>
 							<MaximumWaitTime>P0Y0M0DT0H2M30S</MaximumWaitTime>
 							<MaximumAutomaticWaitTime>P0Y0M0DT0H2M0S</MaximumAutomaticWaitTime>
@@ -118092,7 +118091,7 @@
 					</privateCodes>
 					<Name>MUZ_L11&gt;MUZ auf L03&gt;ALI</Name>
 					<timings>
-						<InterchangeRuleTiming>
+						<InterchangeRuleTiming id="IR_62" version="1">
 							<TimebandRef version="1" ref="TB_60"/>
 							<MaximumWaitTime>P0Y0M0DT0H2M30S</MaximumWaitTime>
 							<MaximumAutomaticWaitTime>P0Y0M0DT0H2M0S</MaximumAutomaticWaitTime>
@@ -118131,7 +118130,7 @@
 					</privateCodes>
 					<Name>MUZ_L03&gt;MUZ auf L14&gt;StG</Name>
 					<timings>
-						<InterchangeRuleTiming>
+						<InterchangeRuleTiming id="IR_63" version="1">
 							<TimebandRef version="1" ref="TB_61"/>
 							<MaximumWaitTime>P0Y0M0DT0H2M30S</MaximumWaitTime>
 							<MaximumAutomaticWaitTime>P0Y0M0DT0H2M0S</MaximumAutomaticWaitTime>
@@ -118170,7 +118169,7 @@
 					</privateCodes>
 					<Name>MUZ_L03&gt;MUZ auf L14&gt;StG</Name>
 					<timings>
-						<InterchangeRuleTiming>
+						<InterchangeRuleTiming id="IR_64" version="1">
 							<TimebandRef version="1" ref="TB_62"/>
 							<MaximumWaitTime>P0Y0M0DT0H2M30S</MaximumWaitTime>
 							<MaximumAutomaticWaitTime>P0Y0M0DT0H2M0S</MaximumAutomaticWaitTime>
@@ -118209,7 +118208,7 @@
 					</privateCodes>
 					<Name>MUZ_L03&gt;MUZ auf L14&gt;StG</Name>
 					<timings>
-						<InterchangeRuleTiming>
+						<InterchangeRuleTiming id="IR_65" version="1">
 							<TimebandRef version="1" ref="TB_63"/>
 							<MaximumWaitTime>P0Y0M0DT0H2M30S</MaximumWaitTime>
 							<MaximumAutomaticWaitTime>P0Y0M0DT0H2M0S</MaximumAutomaticWaitTime>
@@ -118248,7 +118247,7 @@
 					</privateCodes>
 					<Name>MUZ_L14&gt;MUZ auf L03&gt;ALI</Name>
 					<timings>
-						<InterchangeRuleTiming>
+						<InterchangeRuleTiming id="IR_67" version="1">
 							<TimebandRef version="1" ref="TB_65"/>
 							<MaximumWaitTime>P0Y0M0DT0H3M0S</MaximumWaitTime>
 							<MaximumAutomaticWaitTime>P0Y0M0DT0H2M0S</MaximumAutomaticWaitTime>
@@ -118286,7 +118285,7 @@
 					</privateCodes>
 					<Name>MUZ_L14&gt;MUZ auf L03&gt;ALI</Name>
 					<timings>
-						<InterchangeRuleTiming>
+						<InterchangeRuleTiming id="IR_68" version="1">
 							<TimebandRef version="1" ref="TB_66"/>
 							<MaximumWaitTime>P0Y0M0DT0H3M0S</MaximumWaitTime>
 							<MaximumAutomaticWaitTime>P0Y0M0DT0H2M0S</MaximumAutomaticWaitTime>
@@ -118326,7 +118325,7 @@
 					<Name>OLIF</Name>
 					<ControlCentreRef ref="CC_1" version="1"/>
 					<timings>
-						<InterchangeRuleTiming>
+						<InterchangeRuleTiming id="IR_71" version="1">
 							<TimebandRef ref="TB_67" version="1"/>
 							<MaximumWaitTime>P0Y0M0DT0H0M10S</MaximumWaitTime>
 							<MaximumAutomaticWaitTime>P0Y0M0DT0H0M10S</MaximumAutomaticWaitTime>

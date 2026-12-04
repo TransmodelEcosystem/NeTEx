@@ -156,7 +156,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="TicketingServiceGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="TicketingServiceIdType" use="optional"/>
+					<xsd:attribute name="id" type="TicketingServiceIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -250,7 +250,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="AssistanceServiceGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="AssistanceServiceIdType" use="optional"/>
+					<xsd:attribute name="id" type="AssistanceServiceIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -331,7 +331,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="LuggageServiceGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="LuggageServiceIdType" use="optional"/>
+					<xsd:attribute name="id" type="LuggageServiceIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -442,7 +442,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="LocalServiceGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="ComplaintsServiceIdType" use="optional"/>
+					<xsd:attribute name="id" type="ComplaintsServiceIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -486,7 +486,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="LeftLuggageServiceGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="LeftLuggageServiceIdType" use="optional"/>
+					<xsd:attribute name="id" type="LeftLuggageServiceIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -579,12 +579,12 @@ Rail transport, Roads and Road transport
 						<xsd:sequence>
 							<xsd:element name="PropertyKeptForDuration" type="xsd:duration" minOccurs="0">
 								<xsd:annotation>
-									<xsd:documentation>Period for which lost property is kept - after this tiome it may be disposed of. +v1.1</xsd:documentation>
+									<xsd:documentation>Period for which lost property is kept - after this time it may be disposed of. +v1.1</xsd:documentation>
 								</xsd:annotation>
 							</xsd:element>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="LostPropertyServiceIdType" use="optional"/>
+					<xsd:attribute name="id" type="LostPropertyServiceIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -636,7 +636,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="MeetingPointServiceGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="MeetingPointServiceIdType" use="optional"/>
+					<xsd:attribute name="id" type="MeetingPointServiceIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>

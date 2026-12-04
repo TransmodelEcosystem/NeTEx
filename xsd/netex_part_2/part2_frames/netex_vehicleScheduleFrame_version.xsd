@@ -27,7 +27,7 @@
 							<xsd:group ref="VehicleScheduleFrameGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="VehicleScheduleFrameIdType"/>
+					<xsd:attribute name="id" type="VehicleScheduleFrameIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -61,7 +61,7 @@
 		<xsd:sequence>
 			<xsd:element name="VehicleModes" type="AllPublicTransportModesListOfEnumerations" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>PUBLIC TRANPORT MODEs of VEHICLE SCHEDULE.</xsd:documentation>
+					<xsd:documentation>PUBLIC TRANSPORT MODEs of VEHICLE SCHEDULE.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 		</xsd:sequence>
@@ -74,5 +74,5 @@
 			<xsd:element ref="ServiceCalendarFrameRef" minOccurs="0"/>
 		</xsd:sequence>
 	</xsd:group>
-	<!-- ====Jouurney========================================-->
+	<!-- ====Journey========================================-->
 </xsd:schema>

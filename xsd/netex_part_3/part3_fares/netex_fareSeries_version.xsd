@@ -66,7 +66,7 @@
 		<xsd:documentation>NetEx SERIES CONSTRAINT types.</xsd:documentation>
 	</xsd:annotation>
 	<!-- ======================================================================= -->
-	<!-- ===ENTIITY IN VERSION IN FRAME====Used in SERVICE FRAME)=================================================== -->
+	<!-- ===ENTITY IN VERSION IN FRAME====Used in SERVICE FRAME)=================================================== -->
 	<xsd:group name="FareSeriesInFrameGroup">
 		<xsd:annotation>
 			<xsd:documentation>Additional descriptive properties of a FARE FRAME.</xsd:documentation>
@@ -105,7 +105,7 @@
 			</xsd:extension>
 		</xsd:complexContent>
 	</xsd:complexType>
-	<xsd:element name="SeriesConstraint" substitutionGroup="PriceableObject_">
+	<xsd:element name="SeriesConstraint" substitutionGroup="PriceableObject_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A particular tariff, described by a combination of parameters.</xsd:documentation>
 		</xsd:annotation>
@@ -126,7 +126,7 @@
 							<xsd:group ref="SeriesConstraintGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="SeriesConstraintIdType"/>
+					<xsd:attribute name="id" type="SeriesConstraintIdType" use="required"/>
 					<xsd:attribute name="order" type="xsd:positiveInteger" use="optional">
 						<xsd:annotation>
 							<xsd:documentation>relative number of series for same OD pair (TAP Route number) -v2.0</xsd:documentation>
@@ -169,12 +169,12 @@
 			</xsd:element>
 			<xsd:element name="prices" type="seriesConstraintPrices_RelStructure" minOccurs="0" maxOccurs="unbounded">
 				<xsd:annotation>
-					<xsd:documentation>Frices for the SERIES CONSTRAINTs (Needed for TAP TSI)</xsd:documentation>
+					<xsd:documentation>Prices for the SERIES CONSTRAINTs (Needed for TAP TSI)</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element name="replaces" type="seriesConstraintRefs_RelStructure" minOccurs="0" maxOccurs="unbounded">
 				<xsd:annotation>
-					<xsd:documentation>Replaces the speciified SERIES CONSTRAINTs (Needed for TAP TSI)</xsd:documentation>
+					<xsd:documentation>Replaces the specified SERIES CONSTRAINTs (Needed for TAP TSI)</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 		</xsd:sequence>
@@ -196,7 +196,7 @@
 			</xsd:element>
 			<xsd:element name="SymbolMarkingUsualRoute" type="xsd:normalizedString" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Symbal to us eto mark normal route.</xsd:documentation>
+					<xsd:documentation>Symbol to use to mark normal route.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 		</xsd:sequence>
@@ -213,7 +213,7 @@
 			</xsd:element>
 			<xsd:element name="RoutingType" type="RoutingTypeEnumeration" default="both" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Whether this is a direct i.e. no changes requried point to point or indirect.</xsd:documentation>
+					<xsd:documentation>Whether this is a direct i.e. no changes required point to point or indirect.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 		</xsd:sequence>
@@ -286,12 +286,12 @@
 							<xsd:documentation>A set of all possible price features of a SERIES CONSTRAINT: default total price, discount in value or percentage etc.</xsd:documentation>
 						</xsd:annotation>
 					</xsd:element>
-					<xsd:element ref="CellRef_"/>
+					<xsd:element ref="CellRef_Dummy"/>
 				</xsd:choice>
 			</xsd:extension>
 		</xsd:complexContent>
 	</xsd:complexType>
-	<xsd:element name="SeriesConstraintPrice" substitutionGroup="FarePrice_">
+	<xsd:element name="SeriesConstraintPrice" substitutionGroup="FarePrice_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A set of all possible price features of a SERIES CONSTRAINT: default total price, discount in value or percentage etc.</xsd:documentation>
 		</xsd:annotation>
@@ -312,7 +312,7 @@
 							<xsd:group ref="SeriesConstraintPriceGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="SeriesConstraintPriceIdType"/>
+					<xsd:attribute name="id" type="SeriesConstraintPriceIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -399,7 +399,7 @@
 			<xsd:documentation>Elements for a ZONE IN SERIES.</xsd:documentation>
 		</xsd:annotation>
 		<xsd:sequence>
-			<xsd:element ref="TariffZoneRef_"/>
+			<xsd:element ref="TariffZoneRef_Dummy"/>
 			<xsd:element name="InterchangeAllowed" type="xsd:boolean" default="true" minOccurs="0">
 				<xsd:annotation>
 					<xsd:documentation>Whether interchange is allowed in a zone.</xsd:documentation>

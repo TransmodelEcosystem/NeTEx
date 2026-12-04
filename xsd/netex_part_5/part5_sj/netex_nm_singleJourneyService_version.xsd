@@ -81,7 +81,7 @@ Rail transport, Roads and Road transport
 			</xsd:extension>
 		</xsd:complexContent>
 	</xsd:complexType>
-	<xsd:element name="SingleJourney" substitutionGroup="Journey_" id="SingleJourney">
+	<xsd:element name="SingleJourney" substitutionGroup="Journey_Dummy" id="SingleJourney">
 		<xsd:annotation>
 			<xsd:documentation>The planned movement of a public transport vehicle on a DAY TYPE from the start point to the end point of a JOURNEY PATTERN on a specified ROUTE. +v1.2.2</xsd:documentation>
 		</xsd:annotation>
@@ -103,7 +103,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="SingleJourneyGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="SingleJourneyIdType" use="optional"/>
+					<xsd:attribute name="id" type="SingleJourneyIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -139,7 +139,7 @@ Rail transport, Roads and Road transport
 			<xsd:element ref="OperatingDayRef" minOccurs="0"/>
 			<xsd:element name="datedPassingTimes" type="targetPassingTimes_RelStructure" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>DATED PASSING TIMEsfor SINGLE JOURNEY.</xsd:documentation>
+					<xsd:documentation>DATED PASSING TIMEs for SINGLE JOURNEY.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element name="meetingPointAssignments" type="vehicleMeetingPointAssignments_RelStructure" minOccurs="0">
@@ -198,7 +198,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="GroupOfSingleJourneysGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="GroupOfSingleJourneysIdType"/>
+					<xsd:attribute name="id" type="GroupOfSingleJourneysIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>

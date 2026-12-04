@@ -72,7 +72,7 @@ Rail transport, Roads and Road transport
 		</xsd:appinfo>
 		<xsd:documentation>ORGANISATION types for NeTEx.</xsd:documentation>
 	</xsd:annotation>
-	<!-- ===ENTIITY IN VERSION IN FRAME====Used in SERVICE FRAME)=================================================== -->
+	<!-- ===ENTITY IN VERSION IN FRAME====Used in SERVICE FRAME)=================================================== -->
 	<xsd:complexType name="organisationsInFrame_RelStructure">
 		<xsd:annotation>
 			<xsd:documentation>Type for containment in frame of ORGANISATION.</xsd:documentation>
@@ -80,7 +80,7 @@ Rail transport, Roads and Road transport
 		<xsd:complexContent>
 			<xsd:extension base="containmentAggregationStructure">
 				<xsd:sequence>
-					<xsd:element ref="Organisation_" maxOccurs="unbounded"/>
+					<xsd:element ref="Organisation_Dummy" maxOccurs="unbounded"/>
 				</xsd:sequence>
 			</xsd:extension>
 		</xsd:complexContent>
@@ -98,12 +98,12 @@ Rail transport, Roads and Road transport
 		</xsd:complexContent>
 	</xsd:complexType>
 	<!-- ======================================================================= -->
-	<xsd:element name="Organisation_" type="DataManagedObjectStructure" abstract="true" substitutionGroup="DataManagedObject">
+	<xsd:element name="Organisation_Dummy" type="DataManagedObjectStructure" abstract="true" substitutionGroup="DataManagedObject">
 		<xsd:annotation>
 			<xsd:documentation>Dummy supertype for ORGANISATION.</xsd:documentation>
 		</xsd:annotation>
 	</xsd:element>
-	<xsd:element name="Organisation" abstract="true" substitutionGroup="Organisation_">
+	<xsd:element name="Organisation" abstract="true" substitutionGroup="Organisation_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>An legally incorporated body associated with any aspect of the transport system.</xsd:documentation>
 		</xsd:annotation>
@@ -125,7 +125,7 @@ Rail transport, Roads and Road transport
 							</xsd:group>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="OrganisationIdType"/>
+					<xsd:attribute name="id" type="OrganisationIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -161,7 +161,7 @@ Rail transport, Roads and Road transport
 			</xsd:element>
 			<xsd:element name="ValidityPeriod" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Period when the ORGANISATION is valid.[NOTE COULD DROP THis NOW that have VALIDITY PERIOD on base.</xsd:documentation>
+					<xsd:documentation>Period when the ORGANISATION is valid.[NOTE COULD DROP THIS NOW that have VALIDITY PERIOD on base.</xsd:documentation>
 				</xsd:annotation>
 				<xsd:complexType>
 					<xsd:complexContent>
@@ -197,7 +197,7 @@ Rail transport, Roads and Road transport
 			<xsd:group ref="OrganisationDelegationGroup"/>
 			<xsd:element name="relatedOrganisations" type="relatedOrganisations_RelStructure" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Related ORGABISATIONs +v1.2,2</xsd:documentation>
+					<xsd:documentation>Related ORGANISATIONs +v1.2,2</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 		</xsd:sequence>
@@ -335,17 +335,17 @@ Rail transport, Roads and Road transport
 			<xsd:extension base="containmentAggregationStructure">
 				<xsd:choice maxOccurs="unbounded">
 					<xsd:element ref="OrganisationPartRef"/>
-					<xsd:element ref="OrganisationPart_"/>
+					<xsd:element ref="OrganisationPart_Dummy"/>
 				</xsd:choice>
 			</xsd:extension>
 		</xsd:complexContent>
 	</xsd:complexType>
-	<xsd:element name="OrganisationPart_" type="DataManagedObjectStructure" abstract="true" substitutionGroup="DataManagedObject">
+	<xsd:element name="OrganisationPart_Dummy" type="DataManagedObjectStructure" abstract="true" substitutionGroup="DataManagedObject">
 		<xsd:annotation>
 			<xsd:documentation>Dummy supertype for ORGANISATION PART.</xsd:documentation>
 		</xsd:annotation>
 	</xsd:element>
-	<xsd:element name="OrganisationPart" substitutionGroup="OrganisationPart_">
+	<xsd:element name="OrganisationPart" substitutionGroup="OrganisationPart_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A named subdivision of an ORGANISATION.</xsd:documentation>
 		</xsd:annotation>
@@ -363,7 +363,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="OrganisationPartGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="OrganisationPartIdType"/>
+					<xsd:attribute name="id" type="OrganisationPartIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -420,7 +420,7 @@ Rail transport, Roads and Road transport
 					<xsd:documentation>Coordinates of ORGANISATION PART.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
-			<xsd:element ref="OrganisationRef_" minOccurs="0"/>
+			<xsd:element ref="OrganisationRef_Dummy" minOccurs="0"/>
 			<xsd:element ref="TypeOfOrganisationPartRef" minOccurs="0"/>
 			<xsd:element name="administrativeZones" type="administrativeZones_RelStructure" minOccurs="0">
 				<xsd:annotation>
@@ -444,7 +444,7 @@ Rail transport, Roads and Road transport
 			</xsd:extension>
 		</xsd:complexContent>
 	</xsd:complexType>
-	<xsd:element name="Department" substitutionGroup="OrganisationPart_">
+	<xsd:element name="Department" substitutionGroup="OrganisationPart_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>Department of an ORGANISATION.</xsd:documentation>
 		</xsd:annotation>
@@ -465,7 +465,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="DepartmentGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="DepartmentIdType"/>
+					<xsd:attribute name="id" type="DepartmentIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -509,7 +509,7 @@ Rail transport, Roads and Road transport
 			</xsd:extension>
 		</xsd:complexContent>
 	</xsd:complexType>
-	<xsd:element name="OrganisationalUnit" substitutionGroup="OrganisationPart_">
+	<xsd:element name="OrganisationalUnit" substitutionGroup="OrganisationPart_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>OrganisationalUnit of an ORGANISATION.</xsd:documentation>
 		</xsd:annotation>
@@ -530,7 +530,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="OrganisationalUnitGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="OrganisationalUnitIdType"/>
+					<xsd:attribute name="id" type="OrganisationalUnitIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -586,7 +586,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="RelatedOrganisationGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="RelatedOrganisationIdType"/>
+					<xsd:attribute name="id" type="RelatedOrganisationIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -618,10 +618,10 @@ Rail transport, Roads and Road transport
 					<xsd:documentation>Description of the nature pf the Relationship.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
-			<xsd:element ref="OrganisationRef_" minOccurs="0"/>
+			<xsd:element ref="OrganisationRef_Dummy" minOccurs="0"/>
 			<xsd:element name="OrganisationRoleType" type="OrganisationRoleEnumeration" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Role of the related Organbisation</xsd:documentation>
+					<xsd:documentation>Role of the related Organisation</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element ref="ResponsibilityRoleRef" minOccurs="0"/>
@@ -636,17 +636,17 @@ Rail transport, Roads and Road transport
 			<xsd:extension base="containmentAggregationStructure">
 				<xsd:choice maxOccurs="unbounded">
 					<xsd:element ref="AdministrativeZoneRef"/>
-					<xsd:element ref="AdministrativeZone_"/>
+					<xsd:element ref="AdministrativeZone_Dummy"/>
 				</xsd:choice>
 			</xsd:extension>
 		</xsd:complexContent>
 	</xsd:complexType>
-	<xsd:element name="AdministrativeZone_" type="Zone_VersionStructure" abstract="true" substitutionGroup="Zone">
+	<xsd:element name="AdministrativeZone_Dummy" type="Zone_VersionStructure" abstract="true" substitutionGroup="Zone">
 		<xsd:annotation>
 			<xsd:documentation>Dummy supertype for ADMINISTRATIVE ZONE.</xsd:documentation>
 		</xsd:annotation>
 	</xsd:element>
-	<xsd:element name="AdministrativeZone" substitutionGroup="AdministrativeZone_">
+	<xsd:element name="AdministrativeZone" substitutionGroup="AdministrativeZone_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A ZONE relating to the management responsibilities of an ORGANISATION. For example to allocate bus stop identifiers for a region.</xsd:documentation>
 		</xsd:annotation>
@@ -673,7 +673,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="AdministrativeZoneGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="AdministrativeZoneIdType"/>
+					<xsd:attribute name="id" type="AdministrativeZoneIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -697,10 +697,10 @@ Rail transport, Roads and Road transport
 		<xsd:sequence>
 			<xsd:element name="PublicCode" type="PublicCodeStructure" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Public Code assosociated with ADMINISTRATIVE ZONE.</xsd:documentation>
+					<xsd:documentation>Public Code associated with ADMINISTRATIVE ZONE.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
-			<xsd:element ref="OrganisationRef_" minOccurs="0"/>
+			<xsd:element ref="OrganisationRef_Dummy" minOccurs="0"/>
 			<xsd:element name="responsibilities" type="responsibilitySets_RelStructure" minOccurs="0">
 				<xsd:annotation>
 					<xsd:documentation>RESPONSIBILITY SETs allocated to ADMINISTRATIVE ZONE.</xsd:documentation>
@@ -750,7 +750,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="CodespaceAssignmentGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="CodespaceAssignmentIdType" use="optional"/>
+					<xsd:attribute name="id" type="CodespaceAssignmentIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -828,12 +828,12 @@ Rail transport, Roads and Road transport
 		<xsd:sequence>
 			<xsd:element name="StartValue" type="xsd:normalizedString" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Start range for codes allocateed by Organisation under this CODESPACE ASSIGNMENT. +V1.1</xsd:documentation>
+					<xsd:documentation>Start range for codes allocated by Organisation under this CODESPACE ASSIGNMENT. +V1.1</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element name="EndValue" type="xsd:normalizedString" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>End range for codes allocateed by Organisation under this CODESPACE ASSIGNMENT. +V1.1</xsd:documentation>
+					<xsd:documentation>End range for codes allocated by Organisation under this CODESPACE ASSIGNMENT. +V1.1</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 		</xsd:sequence>
@@ -857,7 +857,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="TypeOfValueGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="TypeOfCodespaceAssignmentIdType"/>
+					<xsd:attribute name="id" type="TypeOfCodespaceAssignmentIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -889,8 +889,8 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="TypeOfValueGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="TypeOfOrganisationIdType"/>
-					<xsd:attribute name="nameOfClassifiedEntityClass" type="NameOfClass" use="optional" fixed="Organisation">
+					<xsd:attribute name="id" type="TypeOfOrganisationIdType" use="required"/>
+					<xsd:attribute name="nameOfClassifiedEntityClass" type="NameOfClass" use="optional">
 						<xsd:annotation>
 							<xsd:documentation>Name of Class of the ENTITY. Allows reflection. Fixed for each ENTITY type.</xsd:documentation>
 						</xsd:annotation>
@@ -926,8 +926,8 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="TypeOfValueGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="TypeOfOrganisationPartIdType"/>
-					<xsd:attribute name="nameOfClassifiedEntityClass" type="NameOfClass" use="optional" fixed="OrganisationPart">
+					<xsd:attribute name="id" type="TypeOfOrganisationPartIdType" use="required"/>
+					<xsd:attribute name="nameOfClassifiedEntityClass" type="NameOfClass" use="optional">
 						<xsd:annotation>
 							<xsd:documentation>Name of Class of the ENTITY. Allows reflection. Fixed for each ENTITY type.</xsd:documentation>
 						</xsd:annotation>
@@ -963,8 +963,8 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="TypeOfValueGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="TypeOfOperationIdType"/>
-					<xsd:attribute name="nameOfClassifiedEntityClass" type="NameOfClass" use="optional" fixed="Operation">
+					<xsd:attribute name="id" type="TypeOfOperationIdType" use="required"/>
+					<xsd:attribute name="nameOfClassifiedEntityClass" type="NameOfClass" use="optional">
 						<xsd:annotation>
 							<xsd:documentation>Name of Class of the ENTITY. Allows reflection. Fixed for each ENTITY type.</xsd:documentation>
 						</xsd:annotation>
@@ -1006,7 +1006,7 @@ Rail transport, Roads and Road transport
 		<xsd:complexContent>
 			<xsd:extension base="DerivedViewStructure">
 				<xsd:sequence>
-					<xsd:element ref="OrganisationRef_" minOccurs="0"/>
+					<xsd:element ref="OrganisationRef_Dummy" minOccurs="0"/>
 					<xsd:group ref="OrganisationNameGroup"/>
 					<xsd:element name="ContactDetails" type="ContactStructure" minOccurs="0">
 						<xsd:annotation>
@@ -1053,7 +1053,7 @@ Rail transport, Roads and Road transport
 							</xsd:group>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="ContactIdType"/>
+					<xsd:attribute name="id" type="ContactIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -1067,7 +1067,7 @@ Rail transport, Roads and Road transport
 				<xsd:sequence>
 					<xsd:group ref="ContactGroup">
 						<xsd:annotation>
-							<xsd:documentation>Details for resuable CONTACT.</xsd:documentation>
+							<xsd:documentation>Details for reusable CONTACT.</xsd:documentation>
 						</xsd:annotation>
 					</xsd:group>
 				</xsd:sequence>

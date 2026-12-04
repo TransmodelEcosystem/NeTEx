@@ -44,7 +44,7 @@ Rail transport, Roads and Road transport
 		</xsd:sequence>
 	</xsd:group>
 	<!-- ======================================================================= -->
-	<xsd:element name="FlexibleLine" substitutionGroup="Line_">
+	<xsd:element name="FlexibleLine" substitutionGroup="Line_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A group of FLEXIBLE ROUTEs of which is generally known to the public by a similar name or number and which have common booking arrangements. DEPRECATED: please use LINE instead. +v2.0</xsd:documentation>
 		</xsd:annotation>
@@ -65,7 +65,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="FlexibleLineGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="FlexibleLineIdType"/>
+					<xsd:attribute name="id" type="FlexibleLineIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -101,7 +101,7 @@ Rail transport, Roads and Road transport
 		</xsd:sequence>
 	</xsd:group>
 	<!-- ==FlexibleRoute============================================================ -->
-	<xsd:element name="FlexibleRoute" substitutionGroup="Route_">
+	<xsd:element name="FlexibleRoute" substitutionGroup="Route_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>Specialisation of ROUTE for flexible service. May include both point and zonal areas and ordered and unordered sections.</xsd:documentation>
 		</xsd:annotation>
@@ -125,7 +125,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="FlexibleRouteGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="FlexibleRouteIdType"/>
+					<xsd:attribute name="id" type="FlexibleRouteIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -185,7 +185,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="FlexibleLinkPropertiesGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="FlexibleLinkPropertiesIdType"/>
+					<xsd:attribute name="id" type="FlexibleLinkPropertiesIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -261,7 +261,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="FlexiblePointPropertiesGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="FlexiblePointPropertiesIdType"/>
+					<xsd:attribute name="id" type="FlexiblePointPropertiesIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>

@@ -77,7 +77,7 @@ Rail transport, Roads and Road transport
 	</xsd:group>
 	<xsd:complexType name="rechargingPointAssignments_RelStructure">
 		<xsd:annotation>
-			<xsd:documentation>Type for a lsit of RECHARGING POINT ASSIGNMENTs.</xsd:documentation>
+			<xsd:documentation>Type for a list of RECHARGING POINT ASSIGNMENTs.</xsd:documentation>
 		</xsd:annotation>
 		<xsd:complexContent>
 			<xsd:extension base="containmentAggregationStructure">
@@ -91,7 +91,7 @@ Rail transport, Roads and Road transport
 			</xsd:extension>
 		</xsd:complexContent>
 	</xsd:complexType>
-	<xsd:element name="RechargingPointAssignment" type="RechargingPointAssignment_VersionStructure" substitutionGroup="Assignment_">
+	<xsd:element name="RechargingPointAssignment" type="RechargingPointAssignment_VersionStructure" substitutionGroup="Assignment_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>The allocation of a TIMING POINT to a SITE COMPONENT such as a PARKING BAY that has VEHICLE CHARGING EQUIPMENT. +v2.0</xsd:documentation>
 		</xsd:annotation>
@@ -138,7 +138,7 @@ Rail transport, Roads and Road transport
 			</xsd:extension>
 		</xsd:complexContent>
 	</xsd:complexType>
-	<xsd:element name="RechargingStation" substitutionGroup="Parking_">
+	<xsd:element name="RechargingStation" substitutionGroup="Parking_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A PARKING with bays specifically equipped for recharging VEHICLEs. +v2.0</xsd:documentation>
 		</xsd:annotation>
@@ -208,7 +208,7 @@ Rail transport, Roads and Road transport
 	<!-- =========== RECHARGING BAY  ============================================== -->
 	<xsd:complexType name="rechargingBays_RelStructure">
 		<xsd:annotation>
-			<xsd:documentation>Type for a lsit of RECHARGING BAYs.</xsd:documentation>
+			<xsd:documentation>Type for a list of RECHARGING BAYs.</xsd:documentation>
 		</xsd:annotation>
 		<xsd:complexContent>
 			<xsd:extension base="containmentAggregationStructure">
@@ -222,7 +222,7 @@ Rail transport, Roads and Road transport
 			</xsd:extension>
 		</xsd:complexContent>
 	</xsd:complexType>
-	<xsd:element name="RechargingBay" substitutionGroup="ParkingBay_">
+	<xsd:element name="RechargingBay" substitutionGroup="ParkingBay_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A PARKING BAY specifically equipped for recharging VEHICLEs. +v2.0</xsd:documentation>
 		</xsd:annotation>
@@ -261,7 +261,7 @@ Rail transport, Roads and Road transport
 						</xsd:sequence>
 						<xsd:group ref="RechargingBayGroup"/>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="ParkingBayIdType" use="optional">
+					<xsd:attribute name="id" type="ParkingBayIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of ENTITY.</xsd:documentation>
 						</xsd:annotation>

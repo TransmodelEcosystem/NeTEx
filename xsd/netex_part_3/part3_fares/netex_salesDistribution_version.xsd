@@ -65,7 +65,7 @@ Rail transport, Roads and Road transport
 		</xsd:appinfo>
 		<xsd:documentation>NeTEx SALES DISTRIBUTION types.</xsd:documentation>
 	</xsd:annotation>
-	<!-- ===ENTIITY IN VERSION IN FRAME====Used in SERVICE FRAME)=================================================== -->
+	<!-- ===ENTITY IN VERSION IN FRAME====Used in SERVICE FRAME)=================================================== -->
 	<xsd:group name="SalesDistributionInFrameGroup">
 		<xsd:annotation>
 			<xsd:documentation>Distribution properties of a FARE FRAME.</xsd:documentation>
@@ -146,7 +146,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="DistributionChannelGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="DistributionChannelIdType" use="optional">
+					<xsd:attribute name="id" type="DistributionChannelIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of ENTITY.</xsd:documentation>
 						</xsd:annotation>
@@ -189,7 +189,7 @@ Rail transport, Roads and Road transport
 			</xsd:element>
 			<xsd:element name="RequiresEmailAddress" type="xsd:boolean" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Whether use of the channel requries the pruchaser to have an email address.</xsd:documentation>
+					<xsd:documentation>Whether use of the channel requires the purchaser to have an e-mail address.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element name="ContactDetails" type="ContactStructure" minOccurs="0">
@@ -197,7 +197,7 @@ Rail transport, Roads and Road transport
 					<xsd:documentation>Contact details for distribution channel</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
-			<xsd:element ref="OrganisationRef_" minOccurs="0"/>
+			<xsd:element ref="OrganisationRef_Dummy" minOccurs="0"/>
 			<xsd:element name="PaymentMethods" type="PaymentMethodListOfEnumerations" minOccurs="0">
 				<xsd:annotation>
 					<xsd:documentation>Payment methods allowed.</xsd:documentation>
@@ -205,12 +205,12 @@ Rail transport, Roads and Road transport
 			</xsd:element>
 			<xsd:element name="typesOfPaymentMethod" type="TypeOfPaymentMethodRefs_RelStructure" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Additional methods for paymen + v1.1</xsd:documentation>
+					<xsd:documentation>Additional methods for payment + v1.1</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element name="DistributionRights" type="DistributionRightsListOfEnumerations" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Defaut distribution Rigts allowed by DISTRIBUTION CHANNEL.</xsd:documentation>
+					<xsd:documentation>Default distribution rights allowed by DISTRIBUTION CHANNEL.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:choice>
@@ -221,7 +221,7 @@ Rail transport, Roads and Road transport
 				</xsd:element>
 				<xsd:element name="DistributionGroupRef" minOccurs="0">
 					<xsd:annotation>
-						<xsd:documentation>Prefined Group of specified points to which distribution is restricted, if any.</xsd:documentation>
+						<xsd:documentation>Predefined Group of specified points to which distribution is restricted, if any.</xsd:documentation>
 					</xsd:annotation>
 					<xsd:complexType>
 						<xsd:simpleContent>
@@ -231,6 +231,32 @@ Rail transport, Roads and Road transport
 										<xsd:documentation>Name of member class if homogeneous.</xsd:documentation>
 									</xsd:annotation>
 								</xsd:attribute>
+								<xsd:attribute name="nameOfRefClass" type="NameOfClassGeneralGroupOfEntitiesRefStructureType" use="optional">
+									<xsd:annotation>
+										<xsd:documentation>Name of Class of the referenced entity. Allows reflection. Fixed for each entity type.</xsd:documentation>
+									</xsd:annotation>
+								</xsd:attribute>
+								<xsd:attribute name="modification" type="ModificationEnumeration" use="optional">
+									<xsd:annotation>
+										<xsd:documentation>Nature of last modification: new, revise, delete, unchanged.</xsd:documentation>
+									</xsd:annotation>
+								</xsd:attribute>
+								<xsd:attribute name="ref" type="GeneralGroupOfEntitiesIdType" use="required">
+									<xsd:annotation>
+										<xsd:documentation>Identifier of referenced entity.</xsd:documentation>
+									</xsd:annotation>
+								</xsd:attribute>
+								<xsd:attribute name="versionRef" type="VersionIdType" use="optional">
+									<xsd:annotation>
+										<xsd:documentation>Identifier of version of referenced entity. For use when reference is External and a specific version is required. Mutually exclusive with version</xsd:documentation>
+									</xsd:annotation>
+								</xsd:attribute>
+								<xsd:attribute name="uri" type="xsd:anyURI" use="optional">
+									<xsd:annotation>
+										<xsd:documentation>Location of the external entity. +v2.0</xsd:documentation>
+									</xsd:annotation>
+								</xsd:attribute>
+								<xsd:attributeGroup ref="ReferenceModificationDetailsGroup"/>
 							</xsd:restriction>
 						</xsd:simpleContent>
 					</xsd:complexType>
@@ -260,7 +286,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="GroupOfDistributionChannelsGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="GroupOfDistributionChannelsIdType"/>
+					<xsd:attribute name="id" type="GroupOfDistributionChannelsIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -307,7 +333,7 @@ Rail transport, Roads and Road transport
 			</xsd:extension>
 		</xsd:complexContent>
 	</xsd:complexType>
-	<xsd:element name="FulfilmentMethod" substitutionGroup="PriceableObject_">
+	<xsd:element name="FulfilmentMethod" substitutionGroup="PriceableObject_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>The means by which the ticket is delivered to the Customer. e.g. online, collection, etc.</xsd:documentation>
 		</xsd:annotation>
@@ -328,7 +354,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="FulfilmentMethodGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="FulfilmentMethodIdType"/>
+					<xsd:attribute name="id" type="FulfilmentMethodIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -391,12 +417,12 @@ Rail transport, Roads and Road transport
 							<xsd:documentation>A set of all possible price features of a FARE STRUCTURE ELEMENT: default total price, discount in value or percentage etc.</xsd:documentation>
 						</xsd:annotation>
 					</xsd:element>
-					<xsd:element ref="CellRef_"/>
+					<xsd:element ref="CellRef_Dummy"/>
 				</xsd:choice>
 			</xsd:extension>
 		</xsd:complexContent>
 	</xsd:complexType>
-	<xsd:element name="FulfilmentMethodPrice" substitutionGroup="FarePrice_">
+	<xsd:element name="FulfilmentMethodPrice" substitutionGroup="FarePrice_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A set of all possible price features of a FULFILMENT METHOD: default total price, discount in value or percentage etc.</xsd:documentation>
 		</xsd:annotation>
@@ -417,7 +443,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="FulfilmentMethodPriceGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="FulfilmentMethodPriceIdType"/>
+					<xsd:attribute name="id" type="FulfilmentMethodPriceIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
