@@ -1,0 +1,465 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ==== VRN Fare  Example ====== 
+This example attempts to encode the Straight Line Fare (Luftlinientarif) of the VRN fare system
+https://www.vrn.de/tickets/ticketuebersicht/luftlinientarif/index.html#info
+
+The fare system is based on the straight line distance between origin and final destination of the journey (including an arbitrary number of interchanges and legs of service). There is a fixed base price plus a cost per km travelled
+
+However, some capping rules apply: The customer is never charged more than the price of the regular ticket for the same journey.
+Capping is applied on several levels
+- per trip
+- per day
+- per month
+
+-->
+<PublicationDelivery xmlns="http://www.netex.org.uk/netex" xmlns:siri="http://www.siri.org.uk/siri" xmlns:gml="http://www.opengis.net/gml/3.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.0:EU_FP-1.0" xsi:schemaLocation="http://www.netex.org.uk/netex ../../../xsd/NeTEx_publication.xsd">
+	<PublicationTimestamp>2023-10-04T18:01:32.0Z</PublicationTimestamp>
+	<ParticipantRef>MENTZ</ParticipantRef>
+	<Description>Manually edited VRN straight line fare example</Description>
+	<dataObjects>
+		<!--- =======STRAIGHT LINE FARES ======== -->
+		<CompositeFrame version="1" id="de:vrn:compositeFrame:1@STRAIGHT_LINE_FARE">
+			<validityConditions>
+				<ValidBetween>
+					<FromDate>2026-01-01T00:00:00Z</FromDate>
+					<ToDate>2026-12-31T00:00:00Z</ToDate>
+				</ValidBetween>
+			</validityConditions>
+			<TypeOfFrameRef ref="efp:EU_FP_NETWORK_FARE_OFFER" versionRef="efp:v1.0"/>
+			<codespaces>
+				<Codespace id="Codespace:vrn">
+					<Xmlns>de:vrn</Xmlns>
+					<XmlnsUrl>http://www.vrn.de</XmlnsUrl>
+					<Description>Fare data</Description>
+				</Codespace>
+			</codespaces>
+			<!--- =======FRAME DEFAULTS======== -->
+			<FrameDefaults>
+				<!-- if this is the default codespace  -->
+				<DefaultCodespaceRef ref="Codespace:vrn"/>
+			</FrameDefaults>
+			<frames>
+				<ResourceFrame id="de:vrn:ResourceFrame:vrn" version="1">
+					<TypeOfFrameRef ref="efp:EU_FP_COMMON" versionRef="efp:v1.0"/>
+					<typesOfValue>
+						<ValueSet version="1" id="de:vrn:Types_of_Travel_Document" classOfValues="TypeOfTravelDocument">
+							<Name>Types of Travel Document</Name>
+							<values>
+								<TypeOfTravelDocument id="de:vrn:paper_ticket" version="1">
+									<Name>Ticket on paper</Name>
+									<MediaType>paperTicket</MediaType>
+									<MachineReadable>magneticStrip</MachineReadable>
+								</TypeOfTravelDocument>
+								<TypeOfTravelDocument id="de:vrn:mobile_app" version="1">
+									<Name>Ticket on mobile phone</Name>
+									<MediaType>mobileApp</MediaType>
+									<MachineReadable>qrCode</MachineReadable>
+								</TypeOfTravelDocument>
+							</values>
+						</ValueSet>
+					</typesOfValue>
+					<organisations>
+						<Authority id="de:vrn:Authority:vrn" version="1">
+							<Name>Verkehrsverbund Rhein-Neckar</Name>
+							<ContactDetails>
+								<Email>info@vrn.de</Email>
+								<Phone>0049 (0) 621 107 70-0</Phone>
+								<Url>www.vrn.de</Url>
+							</ContactDetails>
+						</Authority>
+					</organisations>
+				</ResourceFrame>
+				<ServiceFrame id="de:vrn:ServiceFrame:vrn" version="1">
+					<TypeOfFrameRef ref="efp:EU_FP_NETWORK" versionRef="efp:v1.0"/>
+					<lines>
+						<Line id="de:vrn:Line:vrn:1" version="1">
+							<Name>1</Name>
+						</Line>
+						<Line id="de:vrn:Line:vrn:2" version="1">
+							<Name>2</Name>
+						</Line>
+						<!-- many hundred more lines... -->
+					</lines>
+					<groupsOfLines>
+						<!-- Lines for which the fare is valid (here: Buses, trams and metro, but not all trains passing the region) -->
+						<GroupOfLines id="de:vrn:GroupOfLines:vrn" version="1">
+							<members>
+								<LineRef ref="de:vrn:Line:vrn:1" version="1"/>
+								<LineRef ref="de:vrn:Line:vrn:2" version="1"/>
+								<!-- many hundred more lines... -->
+							</members>
+						</GroupOfLines>
+					</groupsOfLines>
+				</ServiceFrame>
+				<FareFrame id="de:vrn:FareFrame:vrn:STRAIGHT_LINE@network" version="1">
+					<TypeOfFrameRef ref="efp:EU_FP_FARE_NETWORK" versionRef="efp:v1.0"/>
+					<fareZones>
+						<FareZone id="de:vrn:FareZone:800" version="1">
+							<PrivateCode>800</PrivateCode>
+						</FareZone>
+						<FareZone id="de:vrn:FareZone:825" version="1">
+							<PrivateCode>825</PrivateCode>
+						</FareZone>
+						<FareZone id="de:vrn:FareZone:826" version="1">
+							<PrivateCode>826</PrivateCode>
+						</FareZone>
+						<FareZone id="de:vrn:FareZone:827" version="1">
+							<PrivateCode>827</PrivateCode>
+						</FareZone>
+						<!-- several hundred more zones, see https://www.vrn.de/mam/liniennetz/wabenplan/dokumente/2026-wabenplan.pdf -->
+					</fareZones>
+				</FareFrame>
+				<FareFrame id="de:vrn:FareFrame:vrn:STRAIGHT_LINE@products" version="1">
+					<Name>Luftlinientarif (Straight Line Products)</Name>
+					<TypeOfFrameRef ref="efp:EU_FP_FARE_PRODUCT" versionRef="efp:v1.0"/>
+					<geographicalUnits>
+						<!--- ====Geographical Unit======== -->
+						<GeographicalUnit id="de:vrn:GeographicalUnit:km" version="1">
+							<Name>One kilometer</Name>
+							<Distance>1000</Distance>
+						</GeographicalUnit>
+					</geographicalUnits>
+					<tariffs>
+						<Tariff id="de:vrn:Tariff:straight_line" version="1">
+							<Name>VRN Luftlinientarif</Name>
+							<GroupOfLinesRef ref="de:vrn:GroupOfLines:vrn" version="1"/>
+							<!-- distance based, but not the distance covered by bus / train but the straight line between origin and destination. Probably we need an extra enum value to distinguish -->
+							<TariffBasis>distance</TariffBasis>
+							<GeographicalUnitRef ref="de:vrn:GeographicalUnit:km" version="1"/>
+							<fareStructureElements>
+								<FareStructureElement id="de:vrn:FareStructureElement:1@access@lines" version="1">
+									<TypeOfFareStructureElementRef ref="efp:access" versionRef="efp:v1.0"/>
+									<GenericParameterAssignment id="de:vrn:GenericParameterAssignment:1@lines" version="1">
+										<!-- lines for which the straight line fare is valid -->
+										<validityParameters>
+											<GroupOfLinesRef ref="de:vrn:GroupOfLines:vrn" version="1"/>
+										</validityParameters>
+									</GenericParameterAssignment>
+								</FareStructureElement>
+								<FareStructureElement id="de:vrn:FareStructureElement:1@access@zones" version="1">
+									<TypeOfFareStructureElementRef ref="efp:access" versionRef="efp:v1.0"/>
+									<GenericParameterAssignment id="de:vrn:GenericParameterAssignment:1@zones" version="1">
+										<!-- fare zones where the straight line fare is valid -->
+										<validityParameters>
+											<FareZoneRef ref="de:vrn:FareZone:800" version="1"/>
+											<FareZoneRef ref="de:vrn:FareZone:825" version="1"/>
+											<FareZoneRef ref="de:vrn:FareZone:826" version="1"/>
+											<FareZoneRef ref="de:vrn:FareZone:827" version="1"/>
+											<!-- and so on... would be good if one could reference GroupOfFareZone like GroupOfTariffZone -->
+										</validityParameters>
+									</GenericParameterAssignment>
+								</FareStructureElement>
+								<FareStructureElement id="de:vrn:FareStructureElement:1@eligibility@child" version="1">
+									<Name>Kinder und Jugendliche</Name>
+									<TypeOfFareStructureElementRef ref="efp:eligibility" versionRef="efp:v1.0"/>
+									<GenericParameterAssignment id="de:vrn:GenericParameterAssignment:1@eligibility@child" version="1">
+										<TypeOfAccessRightAssignmentRef versionRef="efp:v1.0" ref="efp:eligible"/>
+										<LimitationGroupingType>XOR</LimitationGroupingType>
+										<limitations>
+											<UserProfile version="1" id="de:vrn:child">
+												<Name>Kind</Name>
+												<Description>6 bis 14.</Description>
+												<TypeOfConcessionRef versionRef="efp:v1.0" ref="efp:child"/>
+												<MinimumAge>6</MinimumAge>
+												<MaximumAge>14</MaximumAge>
+											</UserProfile>
+										</limitations>
+									</GenericParameterAssignment>
+								</FareStructureElement>
+								<FareStructureElement id="de:vrn:FareStructureElement:1@eligibility@adult" version="1">
+									<Name>Erwachsene</Name>
+									<TypeOfFareStructureElementRef ref="efp:eligibility" versionRef="efp:v1.0"/>
+									<GenericParameterAssignment id="de:vrn:GenericParameterAssignment:1@eligibility@adult" version="1">
+										<TypeOfAccessRightAssignmentRef versionRef="efp:v1.0" ref="efp:eligible"/>
+										<LimitationGroupingType>XOR</LimitationGroupingType>
+										<limitations>
+											<UserProfile version="1" id="de:vrn:adult">
+												<Name>Erwachsene</Name>
+												<TypeOfConcessionRef versionRef="efp:v1.0" ref="efp:adult"/>
+												<MinimumAge>15</MinimumAge>
+											</UserProfile>
+											<UserProfile version="1" id="de:vrn:senior">
+												<Name>Senior</Name>
+												<TypeOfConcessionRef versionRef="efp:v1.0" ref="efp:senior"/>
+												<MinimumAge>65</MinimumAge>
+											</UserProfile>
+										</limitations>
+									</GenericParameterAssignment>
+								</FareStructureElement>
+								<FareStructureElement id="de:vrn:FareStructureElement:1@conditions_of_travel" version="1">
+									<Name>Conditions of Travel</Name>
+									<Description>Valid for travel from the moment of check-in by myVRN app. Change of vehicles and interruption of the journey are permitted, round and return trips are not permitted. Same maximum duration of trip as the applicable regular single ticket</Description>
+									<TypeOfFareStructureElementRef ref="efp:travel_conditions" versionRef="efp:v1.0"/>
+									<GenericParameterAssignment id="de:vrn:GenericParameterAssignment:1@conditions_of_use" version="1">
+										<TypeOfAccessRightAssignmentRef ref="efp:condition_of_use" versionRef="efp:v1.0"/>
+										<LimitationGroupingType>AND</LimitationGroupingType>
+										<limitations>
+											<RoundTrip id="de:vrn:1@conditions_of_travel@round_trip" version="1">
+												<Name>Round trip not allowed</Name>
+												<TripType>single</TripType>
+											</RoundTrip>
+											<Interchanging id="de:vrn:1@conditions_of_travel@interchanging" version="1">
+												<Name>Interchange allowed</Name>
+												<CanInterchange>true</CanInterchange>
+											</Interchanging>
+											<UsageValidityPeriod id="de:vrn:1@conditions_of_travel@validityPeriod" version="1">
+												<UsageTrigger>activation</UsageTrigger>
+												<UsageEnd>endOfRide</UsageEnd>
+											</UsageValidityPeriod>
+										</limitations>
+									</GenericParameterAssignment>
+								</FareStructureElement>
+							</fareStructureElements>
+						</Tariff>
+					</tariffs>
+					<fareProducts>
+						<PreassignedFareProduct id="de:vrn:PreassignedFareProduct:straight_adult" version="1">
+							<Name>Luftlinienticket Erwachsene</Name>
+							<ChargingMomentType>atEndOfChargePeriod</ChargingMomentType>
+							<AuthorityRef ref="de:vrn:Authority:vrn" version="1"/>
+							<ConditionSummary>
+								<IsPersonal>true</IsPersonal>
+								<IsRefundable>false</IsRefundable>
+							</ConditionSummary>
+							<!-- Capping rules apply to this product -->
+							<CappedDiscountRightRef ref="de:vrn:CappedDiscountRight:straight_adult" version="1"/>
+							<validableElements>
+								<ValidableElement id="de:vrn:ValidableElement:straight_adult@1" version="1">
+									<fareStructureElements>
+										<!-- Access right in zones -->
+										<FareStructureElementRef ref="de:vrn:FareStructureElement:1@access@zones" version="1"/>
+										<!-- Access right in lines -->
+										<FareStructureElementRef ref="de:vrn:FareStructureElement:1@access@lines" version="1"/>
+										<!-- Eligibility -->
+										<FareStructureElementRef ref="de:vrn:FareStructureElement:1@eligibility@adult" version="1"/>
+										<!-- Conditions of travel -->
+										<FareStructureElementRef ref="de:vrn:FareStructureElement:1@conditions_of_travel" version="1"/>
+									</fareStructureElements>
+								</ValidableElement>
+							</validableElements>
+							<accessRightsInProduct>
+								<AccessRightInProduct id="de:vrn:AccessRight:straight_adult" version="1" order="1">
+									<ValidableElementRef ref="de:vrn:ValidableElement:straight_adult@1" version="1"/>
+								</AccessRightInProduct>
+							</accessRightsInProduct>
+							<ProductType>singleTrip</ProductType>
+						</PreassignedFareProduct>
+						<PreassignedFareProduct id="de:vrn:PreassignedFareProduct:straight_child" version="1">
+							<Name>Luftlinienticket Kinder und Jugendliche</Name>
+							<ChargingMomentType>atEndOfChargePeriod</ChargingMomentType>
+							<AuthorityRef ref="de:vrn:Authority:vrn" version="1"/>
+							<ConditionSummary>
+								<IsPersonal>true</IsPersonal>
+								<IsRefundable>false</IsRefundable>
+							</ConditionSummary>
+							<!-- Capping rules apply to this product -->
+							<CappedDiscountRightRef ref="de:vrn:CappedDiscountRight:straight_child" version="1"/>
+							<validableElements>
+								<ValidableElement id="de:vrn:ValidableElement:straight_child@1" version="1">
+									<fareStructureElements>
+										<!-- Access right in zones -->
+										<FareStructureElementRef ref="de:vrn:FareStructureElement:1@access@zones" version="1"/>
+										<!-- Access right in lines -->
+										<FareStructureElementRef ref="de:vrn:FareStructureElement:1@access@lines" version="1"/>
+										<!-- Eligibility -->
+										<FareStructureElementRef ref="de:vrn:FareStructureElement:1@eligibility@child" version="1"/>
+										<!-- Conditions of travel -->
+										<FareStructureElementRef ref="de:vrn:FareStructureElement:1@conditions_of_travel" version="1"/>
+									</fareStructureElements>
+								</ValidableElement>
+							</validableElements>
+							<accessRightsInProduct>
+								<AccessRightInProduct id="de:vrn:AccessRight:straight_child" version="1" order="1">
+									<ValidableElementRef ref="de:vrn:ValidableElement:straight_child@1" version="1"/>
+								</AccessRightInProduct>
+							</accessRightsInProduct>
+							<ProductType>singleTrip</ProductType>
+						</PreassignedFareProduct>
+					</fareProducts>
+					<salesOfferPackages>
+						<!-- mobile app -->
+						<SalesOfferPackage id="de:vrn:SalesOfferPackage:straight_adult" version="1">
+							<Name>Straight line mobile ticket adult</Name>
+							<distributionAssignments>
+								<DistributionAssignment id="de:vrn:DistributionAssignment:1" version="1" order="1">
+									<Name>Smartphone</Name>
+									<Description>Pay for ticket with app</Description>
+									<DistributionChannelRef versionRef="efp:v1.0" ref="efp:app"/>
+									<DistributionChannelType>mobileDevice</DistributionChannelType>
+									<TicketingServiceFacilityList>purchase</TicketingServiceFacilityList>
+									<PaymentMethods>mobileApp</PaymentMethods>
+								</DistributionAssignment>
+							</distributionAssignments>
+							<salesOfferPackageElements>
+								<SalesOfferPackageElement id="de:vrn:SalesOfferPackageElement:1" version="1" order="1">
+									<TypeOfTravelDocumentRef ref="de:vrn:mobile_app" version="1"/>
+									<PreassignedFareProductRef ref="de:vrn:PreassignedFareProduct:straight_adult" version="1">Erwachsene</PreassignedFareProductRef>
+								</SalesOfferPackageElement>
+							</salesOfferPackageElements>
+						</SalesOfferPackage>
+						<SalesOfferPackage id="de:vrn:SalesOfferPackage:straight_child" version="1">
+							<Name>Straight line mobile ticket </Name>
+							<distributionAssignments>
+								<DistributionAssignment id="de:vrn:DistributionAssignment:2" version="1" order="1">
+									<Name>Handy</Name>
+									<Description>Pay for ticket with app</Description>
+									<DistributionChannelRef versionRef="efp:v1.0" ref="efp:app"/>
+									<DistributionChannelType>mobileDevice</DistributionChannelType>
+									<TicketingServiceFacilityList>purchase</TicketingServiceFacilityList>
+									<PaymentMethods>mobileApp</PaymentMethods>
+								</DistributionAssignment>
+							</distributionAssignments>
+							<salesOfferPackageElements>
+								<SalesOfferPackageElement id="de:vrn:SalesOfferPackageElement:2" version="1" order="1">
+									<TypeOfTravelDocumentRef ref="de:vrn:mobile_app" version="1"/>
+									<PreassignedFareProductRef ref="de:vrn:PreassignedFareProduct:straight_child" version="1">Kinder und Jugendliche</PreassignedFareProductRef>
+								</SalesOfferPackageElement>
+							</salesOfferPackageElements>
+						</SalesOfferPackage>
+					</salesOfferPackages>
+				</FareFrame>
+				<FareFrame id="de:vrn:FareFrame:vrn:ZONE@products" version="1">
+					<!-- This frame contains the regular zone based products. The price mainly depends on the number of zones travelled -->
+					<!-- fare products in this frame are not modelled in detail as they are only used in this example for capping the price of the straight line tickets -->
+					<Name>Wabentarif (zone based products)</Name>
+					<TypeOfFrameRef ref="efp:EU_FP_FARE_PRODUCT" versionRef="efp:v1.0"/>
+					<fareProducts>
+						<PreassignedFareProduct id="de:vrn:PreassignedFareProduct:single_adult" version="1">
+							<Name>Single ticket (adults)</Name>
+						</PreassignedFareProduct>
+						<PreassignedFareProduct id="de:vrn:PreassignedFareProduct:single_child" version="1">
+							<Name>Single ticket (children)</Name>
+						</PreassignedFareProduct>
+						<PreassignedFareProduct id="de:vrn:PreassignedFareProduct:5days_adult" version="1">
+							<Name>5-days-ticket (adults)</Name>
+						</PreassignedFareProduct>
+						<PreassignedFareProduct id="de:vrn:PreassignedFareProduct:5days_child" version="1">
+							<Name>5-days-ticket (children)</Name>
+						</PreassignedFareProduct>
+					</fareProducts>
+				</FareFrame>
+				<FareFrame id="de:vrn:FareFrame:vrn:STRAIGHT_LINE@Prices" version="1">
+					<!-- Place prices in a separate frame -->
+					<TypeOfFrameRef ref="efp:EU_FP_FARE_PRICE" versionRef="efp:v1.0"/>
+					<FrameDefaults>
+						<DefaultCurrency>EUR</DefaultCurrency>
+					</FrameDefaults>
+					<fareProducts>
+						<!-- no real fare products here, we need "fareProducts" only as container for capping rules -->
+						<!-- the EFIP profile recommends that capping rules go to the pricing frame -->
+						<CappedDiscountRight id="de:vrn:CappedDiscountRight:straight_adult" version="1">
+							<cappingRules>
+								<!-- capping rule for one trip -->
+								<CappingRule id="de:vrn:CappingRule:trip@adult" version="1">
+									<CappingPeriod>none</CappingPeriod>
+									<!-- we need an additional enum value "single trip" -->
+									<!-- a single trip never costs more than the applicable single ticket for the zones crossed -->
+									<PreassignedFareProductRef ref="de:vrn:PreassignedFareProduct:single_adult" version="1"/>
+								</CappingRule>
+								<CappingRule id="de:vrn:CappingRule:day@adult" version="1">
+									<CappingPeriod>day</CappingPeriod>
+									<!-- all trips of the day never cost more  than one fifth of the applicable 5 day pass -->
+									<PreassignedFareProductRef ref="de:vrn:PreassignedFareProduct:5days_adult" version="1"/>
+									<prices>
+										<CappingRulePrice id="de:vrn:CappingRulePrice:5days_adult" version="1">
+											<DiscountingRule id="de:vrn:DiscountingRule:adult" version="1">
+												<Factor>0.2</Factor>
+											</DiscountingRule>
+										</CappingRulePrice>
+									</prices>
+								</CappingRule>
+								<CappingRule id="de:vrn:CappingRule:month@adult" version="1">
+									<CappingPeriod>month</CappingPeriod>
+									<!-- cost per month is limited to 68 Euro -->
+									<prices>
+										<CappingRulePrice id="de:vrn:CappingRulePrice:month_adult" version="1">
+											<Amount>68</Amount>
+										</CappingRulePrice>
+									</prices>
+								</CappingRule>
+							</cappingRules>
+						</CappedDiscountRight>
+						<CappedDiscountRight id="de:vrn:CappedDiscountRight:straight_child" version="1">
+							<cappingRules>
+								<!-- capping rule for one trip -->
+								<CappingRule id="de:vrn:CappingRule:trip@child" version="1">
+									<CappingPeriod>none</CappingPeriod>
+									<!-- we need an additional enum value "single trip" -->
+									<!-- a single trip never costs more than the applicable single ticket for the zones crossed -->
+									<PreassignedFareProductRef ref="de:vrn:PreassignedFareProduct:single_child" version="1"/>
+								</CappingRule>
+								<CappingRule id="de:vrn:CappingRule:day@child" version="1">
+									<CappingPeriod>day</CappingPeriod>
+									<!-- all trips of the day never cost more  than one fifth of the applicable 5 day pass -->
+									<PreassignedFareProductRef ref="de:vrn:PreassignedFareProduct:5days_child" version="1"/>
+									<prices>
+										<CappingRulePrice id="de:vrn:CappingRulePrice:5days_child" version="1">
+											<DiscountingRule id="de:vrn:DiscountingRule:child" version="1">
+												<Factor>0.2</Factor>
+											</DiscountingRule>
+										</CappingRulePrice>
+									</prices>
+								</CappingRule>
+								<CappingRule id="de:vrn:CappingRule:month@child" version="1">
+									<CappingPeriod>month</CappingPeriod>
+									<!-- cost per month is limited to 68 Euro (same for children and adults) -->
+									<prices>
+										<CappingRulePrice id="de:vrn:CappingRulePrice:month_child" version="1">
+											<Amount>68</Amount>
+										</CappingRulePrice>
+									</prices>
+								</CappingRule>
+							</cappingRules>
+						</CappedDiscountRight>
+					</fareProducts>
+					<fareTables>
+						<FareTable id="de:vrn:FareTable:straight_adult" version="1">
+							<Name>Prices straight line tickets for adults</Name>
+							<pricesFor>
+								<PreassignedFareProductRef ref="de:vrn:PreassignedFareProduct:straight_adult">Adult straight line</PreassignedFareProductRef>
+								<UserProfileRef ref="de:vrn:adult" version="1"/>
+							</pricesFor>
+							<usedIn>
+								<TariffRef ref="de:vrn:Tariff:straight_line" version="1"/>
+							</usedIn>
+							<prices>
+								<!-- base price -->
+								<FareProductPrice id="de:vrn:FareProductPrice:straight_adult@product" version="1">
+									<Amount>1.74</Amount>
+								</FareProductPrice>
+								<!-- price per km -->
+								<GeographicalUnitPrice id="de:vrn:GeographicalUnitPrice:straight_adult@product" version="1">
+									<Amount>0.31</Amount>
+									<GeographicalUnitRef ref="de:vrn:GeographicalUnit:km" version="1"/>
+								</GeographicalUnitPrice>
+							</prices>
+						</FareTable>
+						<FareTable id="de:vrn:FareTable:straight_child" version="1">
+							<Name>Prices straight line tickets for children</Name>
+							<pricesFor>
+								<PreassignedFareProductRef ref="de:vrn:PreassignedFareProduct:straight_child">children straight line</PreassignedFareProductRef>
+								<UserProfileRef ref="de:vrn:child" version="1"/>
+							</pricesFor>
+							<usedIn>
+								<TariffRef ref="de:vrn:Tariff:straight_line" version="1"/>
+							</usedIn>
+							<prices>
+								<!-- base price -->
+								<FareProductPrice id="de:vrn:FareProductPrice:straight_child@product" version="1">
+									<Amount>1.22</Amount>
+								</FareProductPrice>
+								<!-- price per km -->
+								<GeographicalUnitPrice id="de:vrn:GeographicalUnitPrice:straight_child@product" version="1">
+									<Amount>0.22</Amount>
+									<GeographicalUnitRef ref="de:vrn:GeographicalUnit:km" version="1"/>
+								</GeographicalUnitPrice>
+								<!--Question to workgroup: Is there a better way to express that the price is calculated from base price + straight line distance * price per km -->
+								<!-- we could put FareProductPrice and GeographicalUnitPrice into different cells, but then how to express that the total is calculated from both cells -->
+							</prices>
+						</FareTable>
+					</fareTables>
+				</FareFrame>
+			</frames>
+		</CompositeFrame>
+	</dataObjects>
+</PublicationDelivery>
