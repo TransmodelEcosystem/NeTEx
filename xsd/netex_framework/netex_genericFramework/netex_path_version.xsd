@@ -81,7 +81,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="GenericPathLinkGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="GenericPathLinkIdType"/>
+					<xsd:attribute name="id" type="GenericPathLinkIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -112,7 +112,7 @@ Rail transport, Roads and Road transport
 	</xsd:group>
 	<xsd:group name="GenericPathLinkDurationGroup">
 		<xsd:annotation>
-			<xsd:documentation>Duration properties of a GENERIC PATH LINK. NB Cant be move up to on PATH LINK without breakage. revise in V3.0</xsd:documentation>
+			<xsd:documentation>Duration properties of a GENERIC PATH LINK. NB Cannot be moved up to on PATH LINK without breakage. To be revised in V3.0</xsd:documentation>
 		</xsd:annotation>
 		<xsd:sequence>
 			<xsd:element name="TransferDuration" type="TransferDurationStructure" minOccurs="0">
@@ -183,7 +183,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="GenericPathJunctionGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="GenericPathJunctionIdType" use="optional"/>
+					<xsd:attribute name="id" type="GenericPathJunctionIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -332,7 +332,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="PathInstructionGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="PathInstructionIdType" use="optional"/>
+					<xsd:attribute name="id" type="PathInstructionIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -362,7 +362,7 @@ Rail transport, Roads and Road transport
 			<xsd:element ref="GenericPathLinkRef" minOccurs="0"/>
 			<xsd:element name="PathHeading" type="PathHeadingEnumeration" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Heding used in Instruction.</xsd:documentation>
+					<xsd:documentation>Heading used in Instruction.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element name="Distance" type="LengthType" minOccurs="0">
@@ -417,7 +417,7 @@ The same PATH LINK may occur in different sequences in different NAVIGATION PATH
 							<xsd:group ref="PathLinkInSequenceGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="PathLinkInSequenceIdType" use="optional">
+					<xsd:attribute name="id" type="PathLinkInSequenceIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of ENTITY.</xsd:documentation>
 						</xsd:annotation>
@@ -515,7 +515,7 @@ The same PATH LINK may occur in different sequences in different NAVIGATION PATH
 							<xsd:group ref="PlaceInSequenceGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="PlaceInSequenceIdType" use="optional">
+					<xsd:attribute name="id" type="PlaceInSequenceIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of ENTITY.</xsd:documentation>
 						</xsd:annotation>
@@ -585,7 +585,7 @@ The same PATH LINK may occur in different sequences in different NAVIGATION PATH
 							<xsd:group ref="GenericNavigationPathGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="GenericNavigationPathIdType" use="optional"/>
+					<xsd:attribute name="id" type="GenericNavigationPathIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>

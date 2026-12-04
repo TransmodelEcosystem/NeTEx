@@ -101,7 +101,7 @@ Rail transport, Roads and Road transport
 				<xsd:element ref="SiteElementRef"/>
 				<xsd:element name="PlaceRef" type="PlaceRefStructure">
 					<xsd:annotation>
-						<xsd:documentation>DEPRECATED: Reference to a PLACE, including QUAY, ACCESS SPACE, BOARDING POSITION or other node of a SITE. Use more specifc SITE COMPONENT. -v2.0</xsd:documentation>
+						<xsd:documentation>DEPRECATED: Reference to a PLACE, including QUAY, ACCESS SPACE, BOARDING POSITION or other node of a SITE. Use more specific SITE COMPONENT. -v2.0</xsd:documentation>
 					</xsd:annotation>
 				</xsd:element>
 			</xsd:choice>
@@ -137,7 +137,7 @@ Rail transport, Roads and Road transport
 	<!-- ====== OFF SITE PATH LINK ============================================= -->
 	<xsd:element name="OffSitePathLink" substitutionGroup="Link">
 		<xsd:annotation>
-			<xsd:documentation>A link outside of a SITE between any two PLACEs ( PKACES PATH JUNCTIONs) that represents a step in a possible route for pedestrians, cyclists or other out of vehicle passengers within or between a PLACE. +v2.0</xsd:documentation>
+			<xsd:documentation>A link outside of a SITE between any two PLACEs ( PLACES PATH JUNCTIONs) that represents a step in a possible route for pedestrians, cyclists or other out of vehicle passengers within or between a PLACE. +v2.0</xsd:documentation>
 		</xsd:annotation>
 		<xsd:complexType>
 			<xsd:complexContent>
@@ -159,7 +159,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="OffSitePathLinkGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="OffSitePathLinkIdType" use="optional">
+					<xsd:attribute name="id" type="OffSitePathLinkIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of ENTITY.</xsd:documentation>
 						</xsd:annotation>
@@ -240,7 +240,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="SitePathLinkGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="SitePathLinkIdType"/>
+					<xsd:attribute name="id" type="SitePathLinkIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -309,7 +309,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="SitePathLinkGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="SitePathLinkIdType"/>
+					<xsd:attribute name="id" type="SitePathLinkIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -361,7 +361,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="SitePathJunctionGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="GenericPathJunctionIdType" use="optional"/>
+					<xsd:attribute name="id" type="GenericPathJunctionIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -405,7 +405,7 @@ Rail transport, Roads and Road transport
 			</xsd:element>
 			<xsd:element name="placeEquipments" type="placeEquipments_RelStructure" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Items of fixed EQUIPMENT that may be lused at the spot 0 in a particular SIGN EQUIPMENT and BEACON EQUIPMENT. +v2.0</xsd:documentation>
+					<xsd:documentation>Items of fixed EQUIPMENT that may be used at the spot 0 in a particular SIGN EQUIPMENT and BEACON EQUIPMENT. +v2.0</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 		</xsd:sequence>
@@ -431,7 +431,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="SitePathJunctionGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="GenericPathJunctionIdType" use="optional"/>
+					<xsd:attribute name="id" type="GenericPathJunctionIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>

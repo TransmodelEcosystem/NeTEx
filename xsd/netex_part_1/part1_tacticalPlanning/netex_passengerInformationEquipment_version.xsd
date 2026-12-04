@@ -66,7 +66,7 @@ Rail transport, Roads and Road transport
 		<xsd:documentation>PASSENGER INFORMATION EQUIPMENT types for NeTEx.</xsd:documentation>
 	</xsd:annotation>
 	<!-- ======================================================================= -->
-	<!-- ===ENTIITY IN VERSION IN FRAME====(Used in SERVICE FRAME)=================================================== -->
+	<!-- ===ENTITY IN VERSION IN FRAME====(Used in SERVICE FRAME)=================================================== -->
 	<xsd:group name="PassengerInformationEquipmentInFrameGroup">
 		<xsd:annotation>
 			<xsd:documentation>PASSENGER INFORMATION EQUIPMENT related elements in frame.</xsd:documentation>
@@ -103,7 +103,7 @@ Rail transport, Roads and Road transport
 	</xsd:complexType>
 	<xsd:complexType name="passengerInformationEquipmentsInFrame_RelStructure">
 		<xsd:annotation>
-			<xsd:documentation>Type for containment in frame of PASS ENGER INFORMATION EQUIPMENT.</xsd:documentation>
+			<xsd:documentation>Type for containment in frame of PASSENGER INFORMATION EQUIPMENT.</xsd:documentation>
 		</xsd:annotation>
 		<xsd:complexContent>
 			<xsd:extension base="containmentAggregationStructure">
@@ -146,7 +146,7 @@ LOGICAL DISPLAY corresponds to a SIRI STOP MONITORING point.</xsd:documentation>
 							<xsd:group ref="LogicalDisplayGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="LogicalDisplayIdType"/>
+					<xsd:attribute name="id" type="LogicalDisplayIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -214,7 +214,7 @@ LOGICAL DISPLAY corresponds to a SIRI STOP MONITORING point.</xsd:documentation>
 							<xsd:group ref="PassengerInformationEquipmentGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="PassengerInformationEquipmentIdType"/>
+					<xsd:attribute name="id" type="PassengerInformationEquipmentIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -273,14 +273,14 @@ LOGICAL DISPLAY corresponds to a SIRI STOP MONITORING point.</xsd:documentation>
 					<xsd:element ref="DisplayAssignmentRef"/>
 					<xsd:element ref="DisplayAssignment">
 						<xsd:annotation>
-							<xsd:documentation>The assignment of one SCHEDULED STOP POINT and one JOURNEY PATTERN to a PASSENGER INFORMATION EQUIPMENTI specifying that information on the SCHEDULED STOP POINT and the JOURNEY PATTERN will be provided (e.g. displayed, printed).</xsd:documentation>
+							<xsd:documentation>The assignment of one SCHEDULED STOP POINT and one JOURNEY PATTERN to a PASSENGER INFORMATION EQUIPMENT specifying that information on the SCHEDULED STOP POINT and the JOURNEY PATTERN will be provided (e.g. displayed, printed).</xsd:documentation>
 						</xsd:annotation>
 					</xsd:element>
 				</xsd:choice>
 			</xsd:extension>
 		</xsd:complexContent>
 	</xsd:complexType>
-	<xsd:element name="DisplayAssignment" substitutionGroup="Assignment_">
+	<xsd:element name="DisplayAssignment" substitutionGroup="Assignment_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>The assignment of one STOP POINT and one JOURNEY PATTERN to a PASSENGER INFORMATION EQUIPMENT, specifying that information on this STOP POINT and this JOURNEY PATTERN will be provided (e.g. displayed, printed).</xsd:documentation>
 		</xsd:annotation>
@@ -363,7 +363,7 @@ LOGICAL DISPLAY corresponds to a SIRI STOP MONITORING point.</xsd:documentation>
 							<xsd:documentation>Order in which to show ASSIGNMENT. -v2.0</xsd:documentation>
 						</xsd:annotation>
 					</xsd:attribute>
-					<xsd:attribute name="id" type="DisplayAssignmentIdType">
+					<xsd:attribute name="id" type="DisplayAssignmentIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of DISPLAY ASSIGNMENT.</xsd:documentation>
 						</xsd:annotation>
@@ -442,7 +442,7 @@ LOGICAL DISPLAY corresponds to a SIRI STOP MONITORING point.</xsd:documentation>
 							<xsd:group ref="TypeOfPassengerInformationEquipmentGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="TypeOfPassengerInformationEquipmentIdType"/>
+					<xsd:attribute name="id" type="TypeOfPassengerInformationEquipmentIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>

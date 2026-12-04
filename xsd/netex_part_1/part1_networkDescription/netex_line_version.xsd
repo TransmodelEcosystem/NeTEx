@@ -104,7 +104,7 @@ Rail transport, Roads and Road transport
 		</xsd:appinfo>
 		<xsd:documentation>NeTEX LINE types.</xsd:documentation>
 	</xsd:annotation>
-	<!-- ===ENTIITY IN VERSION IN FRAME====(Used in SERVICE FRAME)=================================================== -->
+	<!-- ===ENTITY IN VERSION IN FRAME====(Used in SERVICE FRAME)=================================================== -->
 	<xsd:group name="NetworkInFrameGroup">
 		<xsd:annotation>
 			<xsd:documentation> NETWORK elements in frame.</xsd:documentation>
@@ -113,7 +113,7 @@ Rail transport, Roads and Road transport
 			<xsd:element ref="Network" minOccurs="0"/>
 			<xsd:element name="additionalNetworks" type="networksInFrame_RelStructure" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Additional networks refernced in frame in addition to the primary NETWORK..</xsd:documentation>
+					<xsd:documentation>Additional networks referenced in frame in addition to the primary NETWORK.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 		</xsd:sequence>
@@ -210,7 +210,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="GroupOfLinesGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="GroupOfLinesIdType"/>
+					<xsd:attribute name="id" type="GroupOfLinesIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -269,22 +269,22 @@ Rail transport, Roads and Road transport
 	<!-- ==Line============================================================ -->
 	<xsd:complexType name="linesInFrame_RelStructure">
 		<xsd:annotation>
-			<xsd:documentation>Type for containment in frame of LINe.</xsd:documentation>
+			<xsd:documentation>Type for containment in frame of LINE.</xsd:documentation>
 		</xsd:annotation>
 		<xsd:complexContent>
 			<xsd:extension base="containmentAggregationStructure">
 				<xsd:sequence>
-					<xsd:element ref="Line_" maxOccurs="unbounded"/>
+					<xsd:element ref="Line_Dummy" maxOccurs="unbounded"/>
 				</xsd:sequence>
 			</xsd:extension>
 		</xsd:complexContent>
 	</xsd:complexType>
-	<xsd:element name="Line_" type="DataManagedObjectStructure" abstract="true" substitutionGroup="DataManagedObject">
+	<xsd:element name="Line_Dummy" type="DataManagedObjectStructure" abstract="true" substitutionGroup="DataManagedObject">
 		<xsd:annotation>
-			<xsd:documentation>Dummy Supertype for LINE &amp; FLEXIBLE LINe.</xsd:documentation>
+			<xsd:documentation>Dummy Supertype for LINE &amp; FLEXIBLE LINE.</xsd:documentation>
 		</xsd:annotation>
 	</xsd:element>
-	<xsd:element name="Line" substitutionGroup="Line_" id="Line">
+	<xsd:element name="Line" substitutionGroup="Line_Dummy" id="Line">
 		<xsd:annotation>
 			<xsd:documentation>A group of ROUTEs which is generally known to the public by a similar name or number.</xsd:documentation>
 		</xsd:annotation>
@@ -302,7 +302,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="LineGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="LineIdType"/>
+					<xsd:attribute name="id" type="LineIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -364,6 +364,11 @@ Rail transport, Roads and Road transport
 					<xsd:documentation>Web link for LINE.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
+			<xsd:element name="ReplacedLineRef" type="LineRefStructure" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>ID of the replaced line. To be used only when the Transport SubMode clearly indicates that it is a replacement (for example, railReplacementBus). +v2.1</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
 		</xsd:sequence>
 	</xsd:group>
 	<xsd:group name="LineCodeGroup">
@@ -373,7 +378,7 @@ Rail transport, Roads and Road transport
 		<xsd:sequence>
 			<xsd:element name="PublicCode" type="PublicCodeStructure" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Public identifier of a LINe.</xsd:documentation>
+					<xsd:documentation>Public identifier of a LINE.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element ref="PrivateCode" minOccurs="0">
@@ -486,7 +491,7 @@ Rail transport, Roads and Road transport
 			<xsd:element ref="TypeOfLineRef" minOccurs="0"/>
 			<xsd:element name="ExternalProductCategoryRef" type="ExternalObjectRefStructure" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>An default product classification for all journeys of the lin e for use in AVMS systems. For VDV compatibility. +v1.1. DEPRECATED - use privateCodes -v2.0</xsd:documentation>
+					<xsd:documentation>A default product classification for all journeys of the line for use in AVMS systems. For VDV compatibility. +v1.1. DEPRECATED - use privateCodes -v2.0</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element ref="TypeOfProductCategoryRef" minOccurs="0"/>
@@ -577,7 +582,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="NetworkGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="NetworkIdType"/>
+					<xsd:attribute name="id" type="NetworkIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -606,7 +611,7 @@ Rail transport, Roads and Road transport
 			<xsd:element ref="TransportOrganisationRef" minOccurs="0"/>
 			<xsd:element name="groupsOfOperators" type="groupsOfOperatorsRefs_RelStructure" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Groups of OPERATORs AUTHORTies or OPERATORS) (in NETWORK.</xsd:documentation>
+					<xsd:documentation>Groups of OPERATORs AUTHORITies or OPERATORS) (in NETWORK.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element name="groupsOfLines" type="groupsOfLinesInFrame_RelStructure" minOccurs="0">
@@ -640,7 +645,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="DestinationDisplayGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="DestinationDisplayIdType"/>
+					<xsd:attribute name="id" type="DestinationDisplayIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -666,7 +671,7 @@ Rail transport, Roads and Road transport
 			<xsd:group ref="DestinationDisplayCodeGroup"/>
 			<xsd:element name="Presentation" type="PresentationStructure" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Preferred presentation attributes to use when rendering destiation on maps, etc. +v1.1</xsd:documentation>
+					<xsd:documentation>Preferred presentation attributes to use when rendering destination on maps, etc. +v1.1</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element name="vias" type="vias_RelStructure" minOccurs="0">
@@ -676,7 +681,7 @@ Rail transport, Roads and Road transport
 			</xsd:element>
 			<xsd:element name="variants" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>DESTINATION DISPLAY VARIANT for DESTINATION DISPLAY. Variants may be for use in a specifc context or on a specifc media, or a combination of both.</xsd:documentation>
+					<xsd:documentation>DESTINATION DISPLAY VARIANT for DESTINATION DISPLAY. Variants may be for use in a specific context or on a specific media, or a combination of both.</xsd:documentation>
 				</xsd:annotation>
 				<xsd:complexType>
 					<xsd:complexContent>
@@ -771,7 +776,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="DestinationDisplayVariantGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="DestinationDisplayVariantIdType"/>
+					<xsd:attribute name="id" type="DestinationDisplayVariantIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -926,7 +931,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="AllowedLineDirectionGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="AllowedLineDirectionIdType"/>
+					<xsd:attribute name="id" type="AllowedLineDirectionIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -952,7 +957,7 @@ Rail transport, Roads and Road transport
 			<xsd:element ref="DirectionRef"/>
 			<xsd:element name="Presentation" type="PresentationStructure" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Pesentation to use for DIRECTION. +v1.1..</xsd:documentation>
+					<xsd:documentation>Presentation to use for DIRECTION. +v1.1..</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 		</xsd:sequence>
@@ -987,6 +992,11 @@ Rail transport, Roads and Road transport
 		<xsd:sequence>
 			<xsd:element ref="LineRef" minOccurs="0"/>
 			<xsd:element ref="DirectionRef" minOccurs="0"/>
+			<xsd:element name="DirectionType" type="DirectionTypeEnumeration" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>A Direction of a ROUTE, that can be used instead of DirectionRef. The enumeration provides a restricted set of values. +v2.1.</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
 			<xsd:element name="ExternalLineRef" type="ExternalObjectRefStructure" minOccurs="0">
 				<xsd:annotation>
 					<xsd:documentation>Alternative LINE Reference for AVMS system. DEPRECATED - v2.0</xsd:documentation>
@@ -1081,7 +1091,7 @@ Rail transport, Roads and Road transport
 	<!-- ======================================================================= -->
 	<xsd:complexType name="destinationDisplayViews_RelStructure">
 		<xsd:annotation>
-			<xsd:documentation>Type for a list of DSETINATION DISPLAY VIEWs.</xsd:documentation>
+			<xsd:documentation>Type for a list of DESTINATION DISPLAY VIEWs.</xsd:documentation>
 		</xsd:annotation>
 		<xsd:complexContent>
 			<xsd:extension base="containmentAggregationStructure">
@@ -1140,8 +1150,8 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="TypeOfValueGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="TypeOfLineIdType"/>
-					<xsd:attribute name="nameOfClassifiedEntityClass" type="NameOfClass" use="optional" fixed="Line">
+					<xsd:attribute name="id" type="TypeOfLineIdType" use="required"/>
+					<xsd:attribute name="nameOfClassifiedEntityClass" type="NameOfClass" use="optional">
 						<xsd:annotation>
 							<xsd:documentation>Name of Class of the ENTITY. Allows reflection. Fixed for each ENTITY type.</xsd:documentation>
 						</xsd:annotation>

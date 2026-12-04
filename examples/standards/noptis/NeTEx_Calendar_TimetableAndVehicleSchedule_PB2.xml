@@ -340,13 +340,12 @@ is relevant for supplying an Integrator with partial data from multiple sources.
 								<LowFloor>true</LowFloor>
 								<HasLiftOrRamp>true</HasLiftOrRamp>
 							</PassengerCarryingRequirementsView>
-							<FlexibleServiceProperties>
+							<FlexibleServiceProperties version="001" id="noptis:FlexibleServiceProperties:sp078">
 								<BookingAccess>public</BookingAccess>
 								<LatestBookingTime>10:00:00</LatestBookingTime>
 								<MinimumBookingPeriod>PT1H</MinimumBookingPeriod>
 								<BookingNote>
 										 Public note content 
-									 
 								</BookingNote>
 							</FlexibleServiceProperties>
 						</ServiceJourney>

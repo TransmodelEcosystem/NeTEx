@@ -165,7 +165,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="AccessVehicleEquipmentGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="AccessVehicleEquipmentIdType"/>
+					<xsd:attribute name="id" type="AccessVehicleEquipmentIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -350,7 +350,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="WheelchairVehicleEquipmentGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="WheelchairVehicleEquipmentIdType"/>
+					<xsd:attribute name="id" type="WheelchairVehicleEquipmentIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -399,7 +399,7 @@ Rail transport, Roads and Road transport
 			</xsd:element>
 			<xsd:element name="WheelchairTurningCircle" type="LengthType" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Height of Access Area.</xsd:documentation>
+					<xsd:documentation>Diameter of the turning circle available for a wheelchair.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element name="CompanionSeat" type="xsd:boolean" minOccurs="0">
@@ -433,7 +433,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="TypeOfValueGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="TypeOfWheelchairIdType">
+					<xsd:attribute name="id" type="TypeOfWheelchairIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of TYPE OF WHEELCHAIR,</xsd:documentation>
 						</xsd:annotation>

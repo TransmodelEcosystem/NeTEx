@@ -175,7 +175,7 @@ Rail transport, Roads and Road transport
 							</xsd:element>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="PointProjectionIdType"/>
+					<xsd:attribute name="id" type="PointProjectionIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -237,7 +237,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="LinkProjectionGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="LinkProjectionIdType"/>
+					<xsd:attribute name="id" type="LinkProjectionIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -284,7 +284,7 @@ Rail transport, Roads and Road transport
 			<xsd:choice>
 				<xsd:element name="EndPointOnLinkRef" type="PointOnLinkRefStructure" minOccurs="0">
 					<xsd:annotation>
-						<xsd:documentation>End POINTof PROJECTION on link . May be omitted if same as start POINT of POINT ON LINK.</xsd:documentation>
+						<xsd:documentation>End POINT of PROJECTION on link . May be omitted if same as start POINT of POINT ON LINK.</xsd:documentation>
 					</xsd:annotation>
 				</xsd:element>
 				<xsd:element name="EndPointOnLinkByValue" type="PointOnLinkByValueStructure" minOccurs="0">
@@ -331,7 +331,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="LinkSequenceProjectionGroup" minOccurs="0"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="LinkSequenceProjectionIdType"/>
+					<xsd:attribute name="id" type="LinkSequenceProjectionIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -397,7 +397,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="ComplexFeatureProjectionGroup" minOccurs="0"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="ComplexFeatureProjectionIdType"/>
+					<xsd:attribute name="id" type="ComplexFeatureProjectionIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -419,7 +419,7 @@ Rail transport, Roads and Road transport
 			<xsd:documentation>Elements of a COMPLEX FEATURE PROJECTION.</xsd:documentation>
 		</xsd:annotation>
 		<xsd:sequence>
-			<xsd:element name="ProjectedFeartureRef" type="ComplexFeatureRefStructure">
+			<xsd:element name="ProjectedFeatureRef" type="ComplexFeatureRefStructure">
 				<xsd:annotation>
 					<xsd:documentation>COMPLEX FEATURE which is being projected.</xsd:documentation>
 				</xsd:annotation>
@@ -471,7 +471,7 @@ Rail transport, Roads and Road transport
 							</xsd:element>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="LineShapeIdType" use="optional">
+					<xsd:attribute name="id" type="LineShapeIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of ENTITY.</xsd:documentation>
 						</xsd:annotation>
@@ -526,7 +526,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="TypeOfValueGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="TypeOfProjectionIdType"/>
+					<xsd:attribute name="id" type="TypeOfProjectionIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>

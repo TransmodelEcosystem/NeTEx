@@ -116,7 +116,7 @@
 							<xsd:group ref="DeckPlanGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="DeckPlanIdType">
+					<xsd:attribute name="id" type="DeckPlanIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of DECK PLAN.</xsd:documentation>
 						</xsd:annotation>
@@ -187,9 +187,9 @@
 			</xsd:extension>
 		</xsd:complexContent>
 	</xsd:complexType>
-	<xsd:element name="Deck" substitutionGroup="DataManagedObject">
+	<xsd:element name="Deck" substitutionGroup="Zone">
 		<xsd:annotation>
-			<xsd:documentation>An area within a VEHICLE (i.e. bus, boat, coach, car, plan, etc.) or TRAIN ELEMENT made up of one or more DECK SPACEs. A subdivision of a DECK PLAN. +V2.0</xsd:documentation>
+			<xsd:documentation>An area within a VEHICLE (i.e. bus, boat, coach, car, plane, etc.) or TRAIN ELEMENT made up of one or more DECK SPACEs. A subdivision of a DECK PLAN. +V2.0</xsd:documentation>
 		</xsd:annotation>
 		<xsd:complexType>
 			<xsd:complexContent>
@@ -201,9 +201,12 @@
 						<xsd:sequence>
 							<xsd:group ref="DataManagedObjectGroup"/>
 						</xsd:sequence>
+						<xsd:group ref="GroupOfEntitiesGroup"/>
+						<xsd:group ref="GroupOfPointsGroup"/>
+						<xsd:group ref="ZoneGroup"/>
 						<xsd:group ref="DeckGroup"/>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="DeckIdType">
+					<xsd:attribute name="id" type="DeckIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of VEHICLE EQUIPMENT PROFILE.</xsd:documentation>
 						</xsd:annotation>
@@ -217,7 +220,7 @@
 			<xsd:documentation>Type for a DECK.</xsd:documentation>
 		</xsd:annotation>
 		<xsd:complexContent>
-			<xsd:extension base="DataManagedObjectStructure">
+			<xsd:extension base="Zone_VersionStructure">
 				<xsd:group ref="DeckGroup">
 					<xsd:annotation>
 						<xsd:documentation>Elements for an DECK.</xsd:documentation>
@@ -231,11 +234,6 @@
 			<xsd:documentation>Elements for a DECK.</xsd:documentation>
 		</xsd:annotation>
 		<xsd:sequence>
-			<xsd:element name="Name" type="MultilingualString" minOccurs="0">
-				<xsd:annotation>
-					<xsd:documentation>Name of DECK.</xsd:documentation>
-				</xsd:annotation>
-			</xsd:element>
 			<xsd:element name="Label" type="MultilingualString" minOccurs="0">
 				<xsd:annotation>
 					<xsd:documentation>Name of DECK.</xsd:documentation>
@@ -296,7 +294,7 @@
 			<xsd:element ref="ClassOfUseRef" minOccurs="0"/>
 			<xsd:element name="FareClass" type="FareClassEnumeration" default="any" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Edit care class for which capacity is specifyed. Default is any, i.e. capacity is for all classes.</xsd:documentation>
+					<xsd:documentation>Edit care class for which capacity is specified. Default is any, i.e. capacity is for all classes.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element ref="AccessibilityAssessment" minOccurs="0"/>
@@ -311,12 +309,12 @@
 			<xsd:extension base="containmentAggregationStructure">
 				<xsd:choice maxOccurs="unbounded">
 					<xsd:element ref="DeckSpaceRef"/>
-					<xsd:element ref="DeckSpace_"/>
+					<xsd:element ref="DeckSpace_Dummy"/>
 				</xsd:choice>
 			</xsd:extension>
 		</xsd:complexContent>
 	</xsd:complexType>
-	<xsd:element name="DeckSpace_" type="DeckComponent_VersionStructure" abstract="true" substitutionGroup="DeckComponent">
+	<xsd:element name="DeckSpace_Dummy" type="DeckComponent_VersionStructure" abstract="true" substitutionGroup="DeckComponent">
 		<xsd:annotation>
 			<xsd:documentation>Dummy type to work around SG limitations</xsd:documentation>
 		</xsd:annotation>
@@ -335,6 +333,9 @@
 						<xsd:sequence>
 							<xsd:group ref="DataManagedObjectGroup"/>
 						</xsd:sequence>
+						<xsd:group ref="GroupOfEntitiesGroup"/>
+						<xsd:group ref="GroupOfPointsGroup"/>
+						<xsd:group ref="ZoneGroup"/>
 						<xsd:sequence>
 							<xsd:group ref="OnboardSpaceGroup">
 								<xsd:annotation>
@@ -353,7 +354,7 @@
 							<xsd:group ref="DeckSpaceGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="DeckSpaceIdType" use="optional">
+					<xsd:attribute name="id" type="DeckSpaceIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of DECK SPACE.</xsd:documentation>
 						</xsd:annotation>
@@ -379,9 +380,9 @@
 			<xsd:documentation>Elements for a DECK SPACE.</xsd:documentation>
 		</xsd:annotation>
 		<xsd:sequence>
-			<xsd:element name="Covered" type="xsd:boolean" default="true" minOccurs="0">
+			<xsd:element name="Covered" type="CoveredEnumeration" default="true" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Whether DECK SPACE is covered. Default is true.</xsd:documentation>
+					<xsd:documentation>Whether DECK SPACE is indoors, outdoors, or covered. Default is indoors.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element name="AirConditioned" type="xsd:boolean" minOccurs="0">
@@ -391,7 +392,7 @@
 			</xsd:element>
 			<xsd:element name="SmokingAllowed" type="xsd:boolean" default="false" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Whether smoking is allowed in DECK SPACE. Defaukts is false.</xsd:documentation>
+					<xsd:documentation>Whether smoking is allowed in DECK SPACE. Default is false.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element ref="TypeOfDeckSpaceRef" minOccurs="0"/>
@@ -454,7 +455,7 @@
 			</xsd:extension>
 		</xsd:complexContent>
 	</xsd:complexType>
-	<xsd:element name="PassengerSpace" substitutionGroup="DeckSpace_">
+	<xsd:element name="PassengerSpace" substitutionGroup="DeckSpace_Dummy">
 		<xsd:annotation>
 			<xsd:documentation> A specialisation of DECK SPACE defining an area within a VEHICLE (i.e. bus, boat, coach, car) or TRAIN ELEMENT for use by passengers. +v2.0</xsd:documentation>
 		</xsd:annotation>
@@ -468,6 +469,9 @@
 						<xsd:sequence>
 							<xsd:group ref="DataManagedObjectGroup"/>
 						</xsd:sequence>
+						<xsd:group ref="GroupOfEntitiesGroup"/>
+						<xsd:group ref="GroupOfPointsGroup"/>
+						<xsd:group ref="ZoneGroup"/>
 						<xsd:sequence>
 							<xsd:group ref="OnboardSpaceGroup">
 								<xsd:annotation>
@@ -489,7 +493,7 @@
 							<xsd:group ref="PassengerSpaceGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="PassengerSpaceIdType" use="optional">
+					<xsd:attribute name="id" type="PassengerSpaceIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of PASSENGER SPACE.</xsd:documentation>
 						</xsd:annotation>
@@ -561,7 +565,7 @@
 			</xsd:extension>
 		</xsd:complexContent>
 	</xsd:complexType>
-	<xsd:element name="OtherDeckSpace" substitutionGroup="DeckSpace_">
+	<xsd:element name="OtherDeckSpace" substitutionGroup="DeckSpace_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A specialisation of DECK SPACE defining an area within a VEHICLE (i.e. bus, boat, coach, car) or TRAIN ELEMENT for restricted use, such as a crew area. +v2.0</xsd:documentation>
 		</xsd:annotation>
@@ -575,6 +579,9 @@
 						<xsd:sequence>
 							<xsd:group ref="DataManagedObjectGroup"/>
 						</xsd:sequence>
+						<xsd:group ref="GroupOfEntitiesGroup"/>
+						<xsd:group ref="GroupOfPointsGroup"/>
+						<xsd:group ref="ZoneGroup"/>
 						<xsd:sequence>
 							<xsd:group ref="OnboardSpaceGroup">
 								<xsd:annotation>
@@ -596,7 +603,7 @@
 							<xsd:group ref="OtherDeckSpaceGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="OtherDeckSpaceIdType" use="optional">
+					<xsd:attribute name="id" type="OtherDeckSpaceIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of OTHER DECK SPACE.</xsd:documentation>
 						</xsd:annotation>
@@ -624,7 +631,7 @@
 		<xsd:sequence/>
 	</xsd:group>
 	<!-- ====== DECK ENTRANCE =================================== -->
-	<xsd:element name="DeckEntrance_" type="DeckComponent_VersionStructure" abstract="true" substitutionGroup="DeckComponent">
+	<xsd:element name="DeckEntrance_Dummy" type="DeckComponent_VersionStructure" abstract="true" substitutionGroup="DeckComponent">
 		<xsd:annotation>
 			<xsd:documentation>Dummy type to work around SG limitations</xsd:documentation>
 		</xsd:annotation>
@@ -637,7 +644,7 @@
 			<xsd:extension base="containmentAggregationStructure">
 				<xsd:choice maxOccurs="unbounded">
 					<xsd:element ref="DeckEntranceRef"/>
-					<xsd:element ref="DeckEntrance_"/>
+					<xsd:element ref="DeckEntrance_Dummy"/>
 				</xsd:choice>
 			</xsd:extension>
 		</xsd:complexContent>
@@ -656,6 +663,9 @@
 						<xsd:sequence>
 							<xsd:group ref="DataManagedObjectGroup"/>
 						</xsd:sequence>
+						<xsd:group ref="GroupOfEntitiesGroup"/>
+						<xsd:group ref="GroupOfPointsGroup"/>
+						<xsd:group ref="ZoneGroup"/>
 						<xsd:sequence>
 							<xsd:group ref="OnboardSpaceGroup">
 								<xsd:annotation>
@@ -674,7 +684,7 @@
 							<xsd:group ref="DeckEntranceGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="DeckEntranceIdType" use="optional">
+					<xsd:attribute name="id" type="DeckEntranceIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of DECK ENTRANCE.</xsd:documentation>
 						</xsd:annotation>
@@ -730,7 +740,7 @@
 			</xsd:element>
 			<xsd:element name="SequenceFromFront" type="xsd:positiveInteger" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Positional sequence of door from front (orr left side end) of VEHICLE. 1 - forward,</xsd:documentation>
+					<xsd:documentation>Positional sequence of door from front (or left side end) of VEHICLE. 1 - forward,</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element name="HeightFromGround" type="LengthType" minOccurs="0">
@@ -774,7 +784,7 @@
 		</xsd:sequence>
 	</xsd:group>
 	<!-- ====== PASSENGER  ENTRANCE =================================== -->
-	<xsd:element name="PassengerEntrance" substitutionGroup="DeckEntrance_">
+	<xsd:element name="PassengerEntrance" substitutionGroup="DeckEntrance_Dummy">
 		<xsd:annotation>
 			<xsd:documentation> A normal entrance for passengers to or within a DECK. +v2.0</xsd:documentation>
 		</xsd:annotation>
@@ -788,6 +798,9 @@
 						<xsd:sequence>
 							<xsd:group ref="DataManagedObjectGroup"/>
 						</xsd:sequence>
+						<xsd:group ref="GroupOfEntitiesGroup"/>
+						<xsd:group ref="GroupOfPointsGroup"/>
+						<xsd:group ref="ZoneGroup"/>
 						<xsd:sequence>
 							<xsd:group ref="OnboardSpaceGroup">
 								<xsd:annotation>
@@ -809,7 +822,7 @@
 							<xsd:group ref="PassengerEntranceGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="PassengerEntranceIdType" use="optional">
+					<xsd:attribute name="id" type="PassengerEntranceIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of PASSENGER ENTRANCE.</xsd:documentation>
 						</xsd:annotation>
@@ -837,7 +850,7 @@
 		<xsd:sequence/>
 	</xsd:group>
 	<!-- ====== DECK VEHICLE  ENTRANCE =================================== -->
-	<xsd:element name="DeckVehicleEntrance" substitutionGroup="DeckEntrance_">
+	<xsd:element name="DeckVehicleEntrance" substitutionGroup="DeckEntrance_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A normal entrance for passengers to or within a DECK. +v2.0</xsd:documentation>
 		</xsd:annotation>
@@ -851,6 +864,9 @@
 						<xsd:sequence>
 							<xsd:group ref="DataManagedObjectGroup"/>
 						</xsd:sequence>
+						<xsd:group ref="GroupOfEntitiesGroup"/>
+						<xsd:group ref="GroupOfPointsGroup"/>
+						<xsd:group ref="ZoneGroup"/>
 						<xsd:sequence>
 							<xsd:group ref="OnboardSpaceGroup">
 								<xsd:annotation>
@@ -872,7 +888,7 @@
 							<xsd:group ref="DeckVehicleEntranceGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="DeckVehicleEntranceIdType" use="optional">
+					<xsd:attribute name="id" type="DeckVehicleEntranceIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of DECK VEHICLE ENTRANCE.</xsd:documentation>
 						</xsd:annotation>
@@ -911,7 +927,7 @@
 		</xsd:sequence>
 	</xsd:group>
 	<!-- ====== OTHER DECK ENTRANCE =================================== -->
-	<xsd:element name="OtherDeckEntrance" substitutionGroup="DeckEntrance_">
+	<xsd:element name="OtherDeckEntrance" substitutionGroup="DeckEntrance_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>An entrance to or within a DECK for use for other purposes than normal passenger access. E.g. crew, emergency exit, etc. +v2.0</xsd:documentation>
 		</xsd:annotation>
@@ -925,6 +941,9 @@
 						<xsd:sequence>
 							<xsd:group ref="DataManagedObjectGroup"/>
 						</xsd:sequence>
+						<xsd:group ref="GroupOfEntitiesGroup"/>
+						<xsd:group ref="GroupOfPointsGroup"/>
+						<xsd:group ref="ZoneGroup"/>
 						<xsd:sequence>
 							<xsd:group ref="OnboardSpaceGroup">
 								<xsd:annotation>
@@ -946,7 +965,7 @@
 							<xsd:group ref="OtherDeckEntranceGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="OtherDeckEntranceIdType" use="optional">
+					<xsd:attribute name="id" type="OtherDeckEntranceIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of OTHER DECK ENTRANCE.</xsd:documentation>
 						</xsd:annotation>
@@ -1002,9 +1021,9 @@
 						</xsd:sequence>
 						<xsd:group ref="DeckEntranceUsageGroup"/>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="DeckEntranceUsageIdType">
+					<xsd:attribute name="id" type="DeckEntranceUsageIdType" use="required">
 						<xsd:annotation>
-							<xsd:documentation>Identifier of VEHICLE EQUIPMENT PROILE.</xsd:documentation>
+							<xsd:documentation>Identifier of VEHICLE EQUIPMENT PROFILE.</xsd:documentation>
 						</xsd:annotation>
 					</xsd:attribute>
 				</xsd:restriction>
@@ -1049,7 +1068,7 @@
 			</xsd:element>
 			<xsd:element name="ControlledLocking" type="xsd:boolean" default="true" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Whether door is normally locked for safety when in motiion. Default is true.</xsd:documentation>
+					<xsd:documentation>Whether door is normally locked for safety when in motion. Default is true.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element ref="DeckEntranceRef" minOccurs="0"/>
@@ -1085,7 +1104,7 @@
 						</xsd:sequence>
 						<xsd:group ref="DeckEntranceCoupleGroup"/>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="DeckEntranceCoupleIdType">
+					<xsd:attribute name="id" type="DeckEntranceCoupleIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of DECK ENTRANCE COUPLE.</xsd:documentation>
 						</xsd:annotation>
@@ -1154,6 +1173,9 @@
 						<xsd:sequence>
 							<xsd:group ref="DataManagedObjectGroup"/>
 						</xsd:sequence>
+						<xsd:group ref="GroupOfEntitiesGroup"/>
+						<xsd:group ref="GroupOfPointsGroup"/>
+						<xsd:group ref="ZoneGroup"/>
 						<xsd:sequence>
 							<xsd:group ref="OnboardSpaceGroup">
 								<xsd:annotation>
@@ -1172,7 +1194,7 @@
 							<xsd:group ref="DeckWindowGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="DeckWindowIdType" use="optional">
+					<xsd:attribute name="id" type="DeckWindowIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of DECK WINDOW.</xsd:documentation>
 						</xsd:annotation>
@@ -1266,7 +1288,7 @@
 							<xsd:group ref="DeckLevelGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="DeckLevelIdType" use="optional">
+					<xsd:attribute name="id" type="DeckLevelIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of DECK LEVEL.</xsd:documentation>
 						</xsd:annotation>
@@ -1345,7 +1367,7 @@
 							<xsd:group ref="DeckSpaceCapacityGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="DeckSpaceCapacityIdType" use="optional">
+					<xsd:attribute name="id" type="DeckSpaceCapacityIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of DECK SPACE CAPACITY.</xsd:documentation>
 						</xsd:annotation>
@@ -1384,7 +1406,7 @@
 			<xsd:element ref="TypeOfLocatableSpotRef" minOccurs="0"/>
 			<xsd:element name="Capacity" type="NumberOfPassengers" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>The total capacity for passengers or vehciles of the type.</xsd:documentation>
+					<xsd:documentation>The total capacity for passengers or vehicles of the type.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 		</xsd:sequence>
@@ -1408,7 +1430,7 @@
 							<xsd:group ref="TypeOfValueGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="TypeOfDeckSpaceIdType">
+					<xsd:attribute name="id" type="TypeOfDeckSpaceIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of TYPE OF DECK SPACE.</xsd:documentation>
 						</xsd:annotation>
@@ -1444,7 +1466,7 @@
 							<xsd:group ref="TypeOfValueGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="TypeOfDeckEntranceIdType">
+					<xsd:attribute name="id" type="TypeOfDeckEntranceIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of TYPE OF DECK ENTRANCE,</xsd:documentation>
 						</xsd:annotation>
@@ -1480,7 +1502,7 @@
 							<xsd:group ref="TypeOfValueGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="TypeOfDeckEntranceUsageIdType">
+					<xsd:attribute name="id" type="TypeOfDeckEntranceUsageIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of TYPE OF DECK ENTRANCE USAGE.</xsd:documentation>
 						</xsd:annotation>

@@ -65,7 +65,7 @@ Rail transport, Roads and Road transport
 		</xsd:appinfo>
 		<xsd:documentation>NeTEX: TIME DEMAND TYPE types.</xsd:documentation>
 	</xsd:annotation>
-	<!-- ===ENTIITY IN VERSION IN FRAME====(Used in SERVICE FRAME)=================================================== -->
+	<!-- ===ENTITY IN VERSION IN FRAME====(Used in SERVICE FRAME)=================================================== -->
 	<xsd:group name="TimeDemandTypeInFrameGroup">
 		<xsd:annotation>
 			<xsd:documentation>Elements for use of TIME DEMAND TYPE in a frame.</xsd:documentation>
@@ -143,7 +143,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="TimeDemandTypeGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="TimeDemandTypeIdType"/>
+					<xsd:attribute name="id" type="TimeDemandTypeIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -216,13 +216,13 @@ Rail transport, Roads and Road transport
 			</xsd:element>
 			<xsd:element name="vehiclePreferences" type="vehicleTypePreferences_RelStructure" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>VWHICLE PREFERENCEs for TIME DEMAND TYPE.</xsd:documentation>
+					<xsd:documentation>VEHICLE PREFERENCEs for TIME DEMAND TYPE.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 		</xsd:sequence>
 	</xsd:group>
 	<!-- ======================================================================= -->
-	<xsd:element name="TimeDemandTypeAssignment" substitutionGroup="Assignment_">
+	<xsd:element name="TimeDemandTypeAssignment" substitutionGroup="Assignment_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>The assignment of a TIME DEMAND TYPE to a TIME BAND depending on the DAY TYPE and GROUP OF TIMING LINKS.</xsd:documentation>
 		</xsd:annotation>
@@ -245,7 +245,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="TimeDemandTypeAssignmentGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="TimeDemandTypeAssignmentIdType"/>
+					<xsd:attribute name="id" type="TimeDemandTypeAssignmentIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -291,7 +291,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="TypeOfValueGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="TypeOfTimeDemandTypeIdType"/>
+					<xsd:attribute name="id" type="TypeOfTimeDemandTypeIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -338,7 +338,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="VehicleTypePreferenceGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="VehicleTypePreferenceIdType"/>
+					<xsd:attribute name="id" type="VehicleTypePreferenceIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>

@@ -104,12 +104,12 @@ Rail transport, Roads and Road transport
 		</xsd:complexContent>
 	</xsd:complexType>
 	<!-- ==== TRANSPORT TYPE ==================================================== -->
-	<xsd:element name="TransportType_DummyType" type="DataManagedObjectStructure" abstract="true" substitutionGroup="DataManagedObject">
+	<xsd:element name="TransportType_Dummy" type="DataManagedObjectStructure" abstract="true" substitutionGroup="DataManagedObject">
 		<xsd:annotation>
 			<xsd:documentation>Dummy type to work around SG limitations</xsd:documentation>
 		</xsd:annotation>
 	</xsd:element>
-	<xsd:element name="TransportType" substitutionGroup="TransportType_DummyType">
+	<xsd:element name="TransportType" substitutionGroup="TransportType_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A classification of any type of VEHICLE according to its properties.</xsd:documentation>
 		</xsd:annotation>
@@ -127,7 +127,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="TransportTypeGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="TransportTypeIdType">
+					<xsd:attribute name="id" type="TransportTypeIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of TRANSPORT TYPE.</xsd:documentation>
 						</xsd:annotation>
@@ -203,20 +203,30 @@ Rail transport, Roads and Road transport
 					<xsd:documentation>Whether vehicles of the type are self-propelled.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
-			<xsd:element name="PropulsionType" type="PropulsionTypeListOfEnumerations" minOccurs="0">
+			<xsd:element name="PropulsionTypes" type="PropulsionTypeListOfEnumerations" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>List of types of power used +v1.2.2</xsd:documentation>
+					<xsd:documentation>List of types of power used +v2.0</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="PropulsionType" type="PropulsionTypeEnumeration" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Type of power used. DEPRECATED -v2.0</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="FuelTypes" type="FuelTypeListOfEnumerations" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>The list of types of fuel used by a vehicle of the type. +v2.0</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:choice>
-				<xsd:element name="FuelType" type="FuelTypeListOfEnumerations" minOccurs="0">
+				<xsd:element name="FuelType" type="FuelTypeEnumeration" minOccurs="0">
 					<xsd:annotation>
-						<xsd:documentation>The list of types of fuel used by a vehicle of the type. +1.2.2</xsd:documentation>
+						<xsd:documentation>The type of fuel used by a vehicle of the type. DEPRECATED -v2.0</xsd:documentation>
 					</xsd:annotation>
 				</xsd:element>
 				<xsd:element name="TypeOfFuel" type="FuelTypeEnumeration" minOccurs="0">
 					<xsd:annotation>
-						<xsd:documentation>The type of fuel used by a vehicle of the type. DEPRECATED NAME 1.2.2. Use FuelType.</xsd:documentation>
+						<xsd:documentation>The type of fuel used by a vehicle of the type. DEPRECATED NAME 1.2.2. Use FuelType. -v2.0</xsd:documentation>
 					</xsd:annotation>
 				</xsd:element>
 			</xsd:choice>
@@ -233,7 +243,7 @@ Rail transport, Roads and Road transport
 		</xsd:sequence>
 	</xsd:group>
 	<!-- ==== VEHICLE TYPE ==================================================== -->
-	<xsd:element name="VehicleType" substitutionGroup="TransportType_DummyType">
+	<xsd:element name="VehicleType" substitutionGroup="TransportType_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A classification of public transport vehicles according to the vehicle scheduling requirements in mode and capacity (e.g. standard bus, double-deck, ...).</xsd:documentation>
 		</xsd:annotation>
@@ -254,7 +264,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="VehicleTypeGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="VehicleTypeIdType">
+					<xsd:attribute name="id" type="VehicleTypeIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of VEHICLE TYPE.</xsd:documentation>
 						</xsd:annotation>
@@ -432,7 +442,7 @@ Rail transport, Roads and Road transport
 		</xsd:sequence>
 	</xsd:group>
 	<!-- ==== VEHICLE TYPE ==================================================== -->
-	<xsd:element name="SimpleVehicleType" substitutionGroup="TransportType_DummyType">
+	<xsd:element name="SimpleVehicleType" substitutionGroup="TransportType_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A classification of personal use vehicles according to their properties, +v1.2.2</xsd:documentation>
 		</xsd:annotation>
@@ -453,7 +463,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="SimpleVehicleTypeGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="SimpleVehicleTypeIdType">
+					<xsd:attribute name="id" type="SimpleVehicleTypeIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of PERSONAL TRANSPORT TYPE.</xsd:documentation>
 						</xsd:annotation>
@@ -497,7 +507,7 @@ Rail transport, Roads and Road transport
 			</xsd:element>
 			<xsd:element name="MinimumAge" type="xsd:nonNegativeInteger" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Minumum age to use TRANSPORT TYPE.</xsd:documentation>
+					<xsd:documentation>Minimum age to use TRANSPORT TYPE.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element name="Portable" type="xsd:boolean" minOccurs="0">
@@ -541,7 +551,7 @@ Rail transport, Roads and Road transport
 						</xsd:sequence>
 						<xsd:group ref="AcceptedDriverPermitGroup"/>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="AcceptedDriverPermitIdType">
+					<xsd:attribute name="id" type="AcceptedDriverPermitIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of ACCEPTED DRIVER PERMIT.</xsd:documentation>
 						</xsd:annotation>
@@ -651,7 +661,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="PassengerCarryingRequirementGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="PassengerCarryingRequirementIdType" use="optional">
+					<xsd:attribute name="id" type="PassengerCarryingRequirementIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of PASSENGER CARRYING REQUIREMENT.</xsd:documentation>
 						</xsd:annotation>
@@ -742,7 +752,7 @@ Rail transport, Roads and Road transport
 		<xsd:sequence>
 			<xsd:element name="FareClass" type="FareClassEnumeration" default="any" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Fare class for which capacity is specifyed. Default is any, i.e. capacity is for all FARE CLASSes.</xsd:documentation>
+					<xsd:documentation>Fare class for which capacity is specified. Default is any, i.e. capacity is for all FARE CLASSes.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:group ref="CapacityGroup"/>
@@ -814,7 +824,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="PassengerVehicleCapacityGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="PassengerVehicleCapacityIdType" use="optional">
+					<xsd:attribute name="id" type="PassengerVehicleCapacityIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of PASSENGER VEHICLE CAPACITY.</xsd:documentation>
 						</xsd:annotation>
@@ -840,9 +850,9 @@ Rail transport, Roads and Road transport
 			<xsd:documentation>Elements for a PASSENGER VEHICLE CAPACITY.</xsd:documentation>
 		</xsd:annotation>
 		<xsd:sequence>
-			<xsd:element name="VehicleCategory" type="AllRoadVehicleCategoriesListOfEnumerations" default="allPassengerVehicles" minOccurs="0">
+			<xsd:element name="VehicleCategories" type="AllRoadVehicleCategoriesListOfEnumerations" default="allPassengerVehicles" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>VEHicle categories for which capacity is specifyed. Default is allPAssengerVehicles i.e. capacity is for all VEHICLE CATEGORIES</xsd:documentation>
+					<xsd:documentation>Vehicle categories for which capacity is specified. Default is allPassengerVehicles i.e. capacity is for all VEHICLE CATEGORIES</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element name="VehicleCapacity" type="NumberOfVehicles" minOccurs="0">
@@ -931,9 +941,9 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="VehicleManoeuvringRequirementGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="VehicleManoeuvringRequirementIdType">
+					<xsd:attribute name="id" type="VehicleManoeuvringRequirementIdType" use="required">
 						<xsd:annotation>
-							<xsd:documentation>Identifier of VEHICLE MANOEVRING REQUIREMENT.</xsd:documentation>
+							<xsd:documentation>Identifier of VEHICLE MANOEUVRING REQUIREMENT.</xsd:documentation>
 						</xsd:annotation>
 					</xsd:attribute>
 				</xsd:restriction>
@@ -1044,7 +1054,7 @@ Rail transport, Roads and Road transport
 							</xsd:group>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="FacilityRequirementIdType" use="optional">
+					<xsd:attribute name="id" type="FacilityRequirementIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of FACILITY REQUIREMENT.</xsd:documentation>
 						</xsd:annotation>
@@ -1094,7 +1104,7 @@ Rail transport, Roads and Road transport
 						</xsd:sequence>
 						<xsd:group ref="VehicleModelGroup"/>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="VehicleModelIdType">
+					<xsd:attribute name="id" type="VehicleModelIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of VEHICLE MODEL.</xsd:documentation>
 						</xsd:annotation>
@@ -1146,7 +1156,7 @@ Rail transport, Roads and Road transport
 			</xsd:element>
 			<xsd:element name="equipmentProfiles" type="vehicleEquipmentProfileRefs_RelStructure" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Equipment profiles assoicated with model. +v1.2.2</xsd:documentation>
+					<xsd:documentation>Equipment profiles associated with model. +v1.2.2</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element ref="VehicleModelProfileRef" minOccurs="0"/>
@@ -1191,7 +1201,7 @@ Rail transport, Roads and Road transport
 						</xsd:sequence>
 						<xsd:group ref="VehicleEquipmentProfileGroup"/>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="VehicleEquipmentProfileIdType">
+					<xsd:attribute name="id" type="VehicleEquipmentProfileIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of VEHICLE EQUIPMENT PROFILE.</xsd:documentation>
 						</xsd:annotation>
@@ -1278,9 +1288,9 @@ Rail transport, Roads and Road transport
 						</xsd:sequence>
 						<xsd:group ref="VehicleEquipmentProfileMemberGroup"/>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="VehicleEquipmentProfileMemberIdType">
+					<xsd:attribute name="id" type="VehicleEquipmentProfileMemberIdType" use="required">
 						<xsd:annotation>
-							<xsd:documentation>Identifier of VEHICLE EQUIPMENT PROILE.</xsd:documentation>
+							<xsd:documentation>Identifier of VEHICLE EQUIPMENT PROFILE.</xsd:documentation>
 						</xsd:annotation>
 					</xsd:attribute>
 				</xsd:restriction>
@@ -1340,7 +1350,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="TypeOfValueGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="PurposeOfEquipmentProfileIdType">
+					<xsd:attribute name="id" type="PurposeOfEquipmentProfileIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of PURPOSE OF EQUIPMENT PROFILE.</xsd:documentation>
 						</xsd:annotation>
@@ -1376,7 +1386,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="TypeOfValueGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="TypeOfDriverPermitIdType">
+					<xsd:attribute name="id" type="TypeOfDriverPermitIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of TYPE OF DRIVER PERMIT.</xsd:documentation>
 						</xsd:annotation>

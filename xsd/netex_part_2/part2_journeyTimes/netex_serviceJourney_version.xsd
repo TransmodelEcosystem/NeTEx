@@ -71,7 +71,7 @@ Rail transport, Roads and Road transport
 		<xsd:documentation>NeTEx: SERVICE JOURNEY types.</xsd:documentation>
 	</xsd:annotation>
 	<!-- ======================================================================= -->
-	<!-- ===ENTIITY IN VERSION IN FRAME====(Used in SERVICE FRAME)=================================================== -->
+	<!-- ===ENTITY IN VERSION IN FRAME====(Used in SERVICE FRAME)=================================================== -->
 	<xsd:complexType name="groupsOfServicesInFrame_RelStructure">
 		<xsd:annotation>
 			<xsd:documentation>Type for containment in frame of GROUP OF SERVICEs.</xsd:documentation>
@@ -86,12 +86,12 @@ Rail transport, Roads and Road transport
 	</xsd:complexType>
 	<!-- ======================================================================= -->
 	<!-- ===SERVICE JOURNEY===================================================== -->
-	<xsd:element name="ServiceJourney_" type="Journey_VersionStructure" abstract="true" substitutionGroup="VehicleJourney_">
+	<xsd:element name="ServiceJourney_Dummy" type="Journey_VersionStructure" abstract="true" substitutionGroup="VehicleJourney_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>Dummy SERVICE JOURNEY Supertype.</xsd:documentation>
 		</xsd:annotation>
 	</xsd:element>
-	<xsd:element name="ServiceJourney" substitutionGroup="VehicleJourney_">
+	<xsd:element name="ServiceJourney" substitutionGroup="VehicleJourney_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A passenger carrying VEHICLE JOURNEY for one specified DAY TYPE. The pattern of working is in principle defined by a SERVICE JOURNEY PATTERN.
 
@@ -113,7 +113,7 @@ The VIEW includes derived ancillary data from referenced entities.</xsd:document
 						<xsd:group ref="JourneyGroup"/>
 						<xsd:group ref="ServiceJourneyGroup"/>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="ServiceJourneyIdType"/>
+					<xsd:attribute name="id" type="ServiceJourneyIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -294,7 +294,7 @@ The VIEW includes derived ancillary data from referenced entities.</xsd:document
 		</xsd:sequence>
 	</xsd:complexType>
 	<!-- ======================================================================= -->
-	<xsd:element name="TemplateServiceJourney" substitutionGroup="ServiceJourney_">
+	<xsd:element name="TemplateServiceJourney" substitutionGroup="ServiceJourney_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A VEHICLE JOURNEY with a set of frequencies that may be used to represent a set of similar journeys differing only by their time of departure.</xsd:documentation>
 		</xsd:annotation>
@@ -317,7 +317,7 @@ The VIEW includes derived ancillary data from referenced entities.</xsd:document
 							<xsd:group ref="TemplateVehicleJourneyGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="TemplateServiceJourneyIdType"/>
+					<xsd:attribute name="id" type="TemplateServiceJourneyIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -348,7 +348,7 @@ The VIEW includes derived ancillary data from referenced entities.</xsd:document
 			</xsd:extension>
 		</xsd:complexContent>
 	</xsd:complexType>
-	<xsd:element name="SpecialService" substitutionGroup="Journey_">
+	<xsd:element name="SpecialService" substitutionGroup="Journey_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A passenger carrying VEHICLE JOURNEY for one specified DAY TYPE. The pattern of working is in principle defined by a SERVICE JOURNEY PATTERN.</xsd:documentation>
 		</xsd:annotation>
@@ -370,7 +370,7 @@ The VIEW includes derived ancillary data from referenced entities.</xsd:document
 							<xsd:group ref="SpecialServiceGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="SpecialServiceIdType"/>
+					<xsd:attribute name="id" type="SpecialServiceIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -451,7 +451,7 @@ The VIEW includes derived ancillary data from referenced entities.</xsd:document
 							<xsd:group ref="GroupOfServicesGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="GroupOfServicesIdType"/>
+					<xsd:attribute name="id" type="GroupOfServicesIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -629,19 +629,19 @@ The VIEW includes derived ancillary data from referenced entities.</xsd:document
 		<xsd:sequence>
 			<xsd:element name="Origin" type="DeadRunEndpointStructure" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Origin for DEAD RUN. Can be Derived from JORUNEY PATTERN.</xsd:documentation>
+					<xsd:documentation>Origin for DEAD RUN. Can be Derived from JOURNEY PATTERN.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element name="Destination" type="DeadRunEndpointStructure" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Destination for DEAD RUN. Can be derived from JORUNEY PATTERN.</xsd:documentation>
+					<xsd:documentation>Destination for DEAD RUN. Can be derived from JOURNEY PATTERN.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 		</xsd:sequence>
 	</xsd:group>
 	<xsd:complexType name="DeadRunEndpointStructure">
 		<xsd:annotation>
-			<xsd:documentation>Type for DEAD RUN ENDPOINT (Production Timetable Service). Should not Contradict EDEAD RUN JOURNEY PATTERN.</xsd:documentation>
+			<xsd:documentation>Type for DEAD RUN ENDPOINT (Production Timetable Service). Should not Contradict DEAD RUN JOURNEY PATTERN.</xsd:documentation>
 		</xsd:annotation>
 		<xsd:sequence>
 			<xsd:element ref="PointRef" minOccurs="0"/>
@@ -668,7 +668,7 @@ The VIEW includes derived ancillary data from referenced entities.</xsd:document
 			</xsd:element>
 		</xsd:sequence>
 	</xsd:group>
-	<xsd:element name="DeadRun" substitutionGroup="VehicleJourney_">
+	<xsd:element name="DeadRun" substitutionGroup="VehicleJourney_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A non-service VEHICLE JOURNEY.</xsd:documentation>
 		</xsd:annotation>
@@ -696,7 +696,7 @@ The VIEW includes derived ancillary data from referenced entities.</xsd:document
 							<xsd:group ref="DeadRunWithCallsGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="DeadRunIdType" use="optional"/>
+					<xsd:attribute name="id" type="DeadRunIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>

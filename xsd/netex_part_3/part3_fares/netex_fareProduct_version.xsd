@@ -41,6 +41,8 @@
 				</Date>
 				<Date><Modified>2023-11-07</Modified>CR0544 Deprecate PrivateCode.
 				</Date>
+				<Date><Modified>2026-07-10</Modified>Add NumberOfUnits to AMOUNT OF PRICE UNIT; deprecate Amount (a number of units, not a monetary amount).
+				</Date>
 				<Description>
 					<p>NeTEx is a European CEN standard for the exchange of Public Transport data including timetables.</p>
 					<p>This sub-schema describes the FARE PRODUCT types.</p>
@@ -82,8 +84,8 @@ Rail transport, Roads and Road transport
 		</xsd:appinfo>
 		<xsd:documentation>NeTEx: FARE PRODUCT types.</xsd:documentation>
 	</xsd:annotation>
-	<!-- ===ENTIITY IN VERSION IN FRAME====Used in FARE FRAME)=================================================== -->
-	<!-- ===ENTIITY IN VERSION IN FRAME====Used in FARE FRAME)=================================================== -->
+	<!-- ===ENTITY IN VERSION IN FRAME====Used in FARE FRAME)=================================================== -->
+	<!-- ===ENTITY IN VERSION IN FRAME====Used in FARE FRAME)=================================================== -->
 	<xsd:group name="FareProductsInFrameGroup">
 		<xsd:annotation>
 			<xsd:documentation>Fare Product Elements contained in a FARE FRAME.</xsd:documentation>
@@ -113,18 +115,18 @@ Rail transport, Roads and Road transport
 		<xsd:complexContent>
 			<xsd:extension base="frameContainmentStructure">
 				<xsd:sequence>
-					<xsd:element ref="FareProduct_" maxOccurs="unbounded"/>
+					<xsd:element ref="FareProduct_Dummy" maxOccurs="unbounded"/>
 				</xsd:sequence>
 			</xsd:extension>
 		</xsd:complexContent>
 	</xsd:complexType>
 	<!-- ====FARE PRODUCT=================================================== -->
-	<xsd:element name="ServiceAccessRight_" type="DataManagedObjectStructure" abstract="true" substitutionGroup="PriceableObject_">
+	<xsd:element name="ServiceAccessRight_Dummy" type="DataManagedObjectStructure" abstract="true" substitutionGroup="PriceableObject_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>An immaterial marketable element</xsd:documentation>
 		</xsd:annotation>
 	</xsd:element>
-	<xsd:element name="ServiceAccessRight" substitutionGroup="ServiceAccessRight_">
+	<xsd:element name="ServiceAccessRight" substitutionGroup="ServiceAccessRight_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>An immaterial marketable element dedicated to accessing some services.</xsd:documentation>
 		</xsd:annotation>
@@ -145,7 +147,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="ServiceAccessRightGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="ServiceAccessRightIdType"/>
+					<xsd:attribute name="id" type="ServiceAccessRightIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -193,12 +195,12 @@ Rail transport, Roads and Road transport
 		</xsd:sequence>
 	</xsd:group>
 	<!-- ====FARE PRODUCT=================================================== -->
-	<xsd:element name="FareProduct_" type="DataManagedObjectStructure" abstract="true" substitutionGroup="ServiceAccessRight_">
+	<xsd:element name="FareProduct_Dummy" type="DataManagedObjectStructure" abstract="true" substitutionGroup="ServiceAccessRight_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>An immaterial marketable element (access rights, discount rights etc), specific to a CHARGING MOMENT.</xsd:documentation>
 		</xsd:annotation>
 	</xsd:element>
-	<xsd:element name="FareProduct" abstract="true" substitutionGroup="FareProduct_">
+	<xsd:element name="FareProduct" abstract="true" substitutionGroup="FareProduct_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>An immaterial marketable element (access rights, discount rights etc), specific to a CHARGING MOMENT.</xsd:documentation>
 		</xsd:annotation>
@@ -222,7 +224,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="FareProductGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="FareProductIdType"/>
+					<xsd:attribute name="id" type="FareProductIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -269,11 +271,11 @@ Rail transport, Roads and Road transport
 				<xsd:element ref="TypeOfFareProductRef"/>
 				<xsd:element name="typesOfFareProduct" type="typeOfFareProductRefs_RelStructure">
 					<xsd:annotation>
-						<xsd:documentation>Classifications of FARE PROFUDCT .</xsd:documentation>
+						<xsd:documentation>Classifications of FARE PRODUCT .</xsd:documentation>
 					</xsd:annotation>
 				</xsd:element>
 			</xsd:choice>
-			<xsd:element ref="OrganisationRef_" minOccurs="0">
+			<xsd:element ref="OrganisationRef_Dummy" minOccurs="0">
 				<xsd:annotation>
 					<xsd:documentation>ORGANISATION in charge of the FARE PRODUCT. +v1.2.2</xsd:documentation>
 				</xsd:annotation>
@@ -318,7 +320,7 @@ Rail transport, Roads and Road transport
 	</xsd:group>
 	<xsd:group name="FareProductRelationGroup">
 		<xsd:annotation>
-			<xsd:documentation>Related Elements for a FARE PRODUCT PRICe.</xsd:documentation>
+			<xsd:documentation>Related Elements for a FARE PRODUCT PRICE.</xsd:documentation>
 		</xsd:annotation>
 		<xsd:sequence>
 			<xsd:element ref="FareProductRef" minOccurs="0"/>
@@ -357,7 +359,7 @@ Rail transport, Roads and Road transport
 						</xsd:sequence>
 						<xsd:sequence/>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="TypeOfFareProductIdType"/>
+					<xsd:attribute name="id" type="TypeOfFareProductIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -379,7 +381,7 @@ Rail transport, Roads and Road transport
 		<xsd:sequence/>
 	</xsd:group>
 	<!-- ==== SALES DISCOUNT RIGHT.=============================================== -->
-	<xsd:element name="SaleDiscountRight" substitutionGroup="FareProduct_">
+	<xsd:element name="SaleDiscountRight" substitutionGroup="FareProduct_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A FARE PRODUCT allowing a customer to benefit from discounts when purchasing SALES OFFER PACKAGEs.</xsd:documentation>
 		</xsd:annotation>
@@ -406,7 +408,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="SaleDiscountRightGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="SaleDiscountRightIdType"/>
+					<xsd:attribute name="id" type="SaleDiscountRightIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -430,12 +432,12 @@ Rail transport, Roads and Road transport
 		<xsd:sequence>
 			<xsd:element name="ProductType" type="SaleDiscountRightEnumeration" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Classification of USAGE DISOCUNT RIGHT. +v1.1</xsd:documentation>
+					<xsd:documentation>Classification of USAGE DISCOUNT RIGHT. +v1.1</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:group ref="OtherProductGroup" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Other products to which SALE DISCONT applies to</xsd:documentation>
+					<xsd:documentation>Other products to which SALE DISCOUNT RIGHT applies</xsd:documentation>
 				</xsd:annotation>
 			</xsd:group>
 		</xsd:sequence>
@@ -450,7 +452,7 @@ Rail transport, Roads and Road transport
 		</xsd:choice>
 	</xsd:group>
 	<!-- ==== ENTITLEMENT PRODUCT.=============================================== -->
-	<xsd:element name="EntitlementProduct" substitutionGroup="ServiceAccessRight_">
+	<xsd:element name="EntitlementProduct" substitutionGroup="ServiceAccessRight_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A precondition to access a service or to purchase a FARE PRODUCT issued by an organisation that may not be a PT operator (e.g. military card).</xsd:documentation>
 		</xsd:annotation>
@@ -474,7 +476,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="EntitlementProductGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="EntitlementProductIdType"/>
+					<xsd:attribute name="id" type="EntitlementProductIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -505,7 +507,7 @@ Rail transport, Roads and Road transport
 		</xsd:sequence>
 	</xsd:group>
 	<!-- ==== THIRD PARTY PRODUCT.=============================================== -->
-	<xsd:element name="ThirdPartyProduct" substitutionGroup="FareProduct_">
+	<xsd:element name="ThirdPartyProduct" substitutionGroup="FareProduct_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A FARE PRODUCT that is marketed together with a Public Transport Fare Product.</xsd:documentation>
 		</xsd:annotation>
@@ -532,7 +534,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="ThirdPartyProductGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="ThirdPartyProductIdType"/>
+					<xsd:attribute name="id" type="ThirdPartyProductIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -558,7 +560,7 @@ Rail transport, Roads and Road transport
 		</xsd:sequence>
 	</xsd:group>
 	<!-- ==== USAGE DISCOUNT RIGHT.=============================================== -->
-	<xsd:element name="UsageDiscountRight" substitutionGroup="FareProduct_">
+	<xsd:element name="UsageDiscountRight" substitutionGroup="FareProduct_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A FARE PRODUCT allowing a customer to benefit from discounts when consuming VALIDABLE ELEMENTs.</xsd:documentation>
 		</xsd:annotation>
@@ -585,7 +587,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="UsageDiscountRightGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="UsageDiscountRightIdType"/>
+					<xsd:attribute name="id" type="UsageDiscountRightIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -597,13 +599,13 @@ Rail transport, Roads and Road transport
 		<xsd:sequence>
 			<xsd:element name="ProductType" type="UsageDiscountRightEnumeration" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Classification of USAGE DISOCUNT RIGHT. +v1.1</xsd:documentation>
+					<xsd:documentation>Classification of USAGE DISCOUNT RIGHT. +v1.1</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 		</xsd:sequence>
 	</xsd:group>
 	<!-- ==== CAPPED DISCOUNT RIGHT.=============================================== -->
-	<xsd:element name="CappedDiscountRight" substitutionGroup="FareProduct_">
+	<xsd:element name="CappedDiscountRight" substitutionGroup="FareProduct_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A FARE PRODUCT allowing a customer to benefit from discounts when consuming VALIDABLE ELEMENTs.</xsd:documentation>
 		</xsd:annotation>
@@ -633,7 +635,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="CappedDiscountRightGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="CappedDiscountRightIdType"/>
+					<xsd:attribute name="id" type="CappedDiscountRightIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -675,7 +677,7 @@ Rail transport, Roads and Road transport
 			</xsd:extension>
 		</xsd:complexContent>
 	</xsd:complexType>
-	<xsd:element name="CappingRule" substitutionGroup="PriceableObject_">
+	<xsd:element name="CappingRule" substitutionGroup="PriceableObject_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>Rule about capping for a mode.</xsd:documentation>
 		</xsd:annotation>
@@ -704,7 +706,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="CappingRuleGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="CappingRuleIdType"/>
+					<xsd:attribute name="id" type="CappingRuleIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -737,7 +739,7 @@ Rail transport, Roads and Road transport
 			</xsd:element>
 			<xsd:element name="CappingPeriod" type="CappingPeriodEnumeration" default="day" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Period with which capping accumulation is done. Default is 'day'. A USAGE VALIDITY PERIDO parameter can be used to add a more specific definition.</xsd:documentation>
+					<xsd:documentation>Period with which capping accumulation is done. Default is 'day'. A USAGE VALIDITY PERIOD parameter can be used to add a more specific definition.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element ref="CappedDiscountRightRef" minOccurs="0" maxOccurs="unbounded"/>
@@ -758,7 +760,7 @@ Rail transport, Roads and Road transport
 		<xsd:sequence>
 			<xsd:element name="CappingStartConstraintType" type="CappingPeriodStartConstraintTypeEnumeration" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Indicates if start of cappig period is variable on fixed. +v1.1</xsd:documentation>
+					<xsd:documentation>Indicates if start of capping period is variable or fixed. +v1.1</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element name="startOnlyOn" minOccurs="0">
@@ -799,7 +801,7 @@ Rail transport, Roads and Road transport
 			</xsd:extension>
 		</xsd:complexContent>
 	</xsd:complexType>
-	<xsd:element name="AmountOfPriceUnitProduct" substitutionGroup="FareProduct_">
+	<xsd:element name="AmountOfPriceUnitProduct" substitutionGroup="FareProduct_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A FARE PRODUCT consisting in a stored value of PRICE UNITs: an amount of money on an electronic purse, amount of units on a value card etc.</xsd:documentation>
 		</xsd:annotation>
@@ -826,7 +828,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="AmountOfPriceUnitProductGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="AmountOfPriceUnitProductIdType"/>
+					<xsd:attribute name="id" type="AmountOfPriceUnitProductIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -850,19 +852,26 @@ Rail transport, Roads and Road transport
 		<xsd:sequence>
 			<xsd:element name="ProductType" type="AmountOfPriceUnitEnumeration" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Classification of PEEASSIGNED FARE PRODUCT. +v1.1</xsd:documentation>
+					<xsd:documentation>Classification of PREASSIGNED FARE PRODUCT. +v1.1</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element ref="PriceUnitRef" minOccurs="0"/>
-			<xsd:element name="Amount" type="xsd:decimal" minOccurs="0">
-				<xsd:annotation>
-					<xsd:documentation>Number of units. If only ine. Otherwise use TARIFF with FARE QUALITY FACTOR to specify a range</xsd:documentation>
-				</xsd:annotation>
-			</xsd:element>
+			<xsd:choice minOccurs="0">
+				<xsd:element name="NumberOfUnits" type="xsd:decimal">
+					<xsd:annotation>
+						<xsd:documentation>Number of units, if there is only one. Otherwise use TARIFF with FARE QUALITY FACTOR to specify a range. +v2.1</xsd:documentation>
+					</xsd:annotation>
+				</xsd:element>
+				<xsd:element name="Amount" type="xsd:decimal">
+					<xsd:annotation>
+						<xsd:documentation>DEPRECATED - despite its name this is a number of units, not a monetary amount; use NumberOfUnits instead. -v2.1</xsd:documentation>
+					</xsd:annotation>
+				</xsd:element>
+			</xsd:choice>
 		</xsd:sequence>
 	</xsd:group>
-	<!-- ==== PREASSIGNED FARE PRODUC=============================================== -->
-	<xsd:element name="PreassignedFareProduct" substitutionGroup="FareProduct_">
+	<!-- ==== PREASSIGNED FARE PRODUCT=============================================== -->
+	<xsd:element name="PreassignedFareProduct" substitutionGroup="FareProduct_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A FARE PRODUCT consisting of one or several VALIDABLE ELEMENTs, specific to a CHARGING MOMENT.</xsd:documentation>
 		</xsd:annotation>
@@ -889,7 +898,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="PreassignedFareProductGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="PreassignedFareProductIdType"/>
+					<xsd:attribute name="id" type="PreassignedFareProductIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -913,13 +922,13 @@ Rail transport, Roads and Road transport
 		<xsd:sequence>
 			<xsd:element name="ProductType" type="PreassignedFareProductEnumeration" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Classification of PEEASSIGNED FARE PRODUCT. +v1.1</xsd:documentation>
+					<xsd:documentation>Classification of PREASSIGNED FARE PRODUCT. +v1.1</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 		</xsd:sequence>
 	</xsd:group>
-	<!-- ==== PREASSIGNED FARE PRODUC=============================================== -->
-	<xsd:element name="SupplementProduct" substitutionGroup="FareProduct_">
+	<!-- ==== PREASSIGNED FARE PRODUCT=============================================== -->
+	<xsd:element name="SupplementProduct" substitutionGroup="FareProduct_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A FARE PRODUCT consisting of one or several VALIDABLE ELEMENTs, specific to a CHARGING MOMENT.</xsd:documentation>
 		</xsd:annotation>
@@ -949,7 +958,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="SupplementProductGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="PreassignedFareProductIdType"/>
+					<xsd:attribute name="id" type="PreassignedFareProductIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -978,7 +987,7 @@ Rail transport, Roads and Road transport
 			</xsd:element>
 			<xsd:choice>
 				<xsd:annotation>
-					<xsd:documentation>Optimised multipel choice</xsd:documentation>
+					<xsd:documentation>Optimised multiple choice</xsd:documentation>
 				</xsd:annotation>
 				<xsd:element name="SupplementToFareProductRef" type="FareProductRefStructure" minOccurs="0">
 					<xsd:annotation>
@@ -987,7 +996,7 @@ Rail transport, Roads and Road transport
 				</xsd:element>
 				<xsd:element name="supplementTo" type="fareProductRefs_RelStructure" minOccurs="0">
 					<xsd:annotation>
-						<xsd:documentation>FARE PRODUCTa to which this SUPPLEMENT PRODUCT can be a a supplement.</xsd:documentation>
+						<xsd:documentation>FARE PRODUCTs to which this SUPPLEMENT PRODUCT can be a supplement.</xsd:documentation>
 					</xsd:annotation>
 				</xsd:element>
 			</xsd:choice>
@@ -1007,10 +1016,31 @@ Rail transport, Roads and Road transport
 			</xsd:extension>
 		</xsd:complexContent>
 	</xsd:complexType>
-	<xsd:element name="AccessRightInProduct" type="AccessRightInProduct_VersionedChildStructure" substitutionGroup="VersionedChild">
+	<xsd:element name="AccessRightInProduct" substitutionGroup="VersionedChild">
 		<xsd:annotation>
 			<xsd:documentation>A VALIDABLE ELEMENT as a part of a PRE-ASSIGNED FARE PRODUCT, including its possible order in the set of all VALIDABLE ELEMENTs grouped together to define the access right assigned to that PRE-ASSIGNED FARE PRODUCT.</xsd:documentation>
 		</xsd:annotation>
+		<xsd:complexType>
+			<xsd:complexContent>
+				<xsd:restriction base="AccessRightInProduct_VersionedChildStructure">
+					<xsd:sequence>
+						<xsd:sequence>
+							<xsd:group ref="EntityInVersionGroup" minOccurs="0"/>
+						</xsd:sequence>
+						<xsd:sequence>
+							<xsd:group ref="VersionedChildGroup"/>
+						</xsd:sequence>
+						<xsd:sequence>
+							<xsd:group ref="FareElementInSequenceGroup"/>
+						</xsd:sequence>
+						<xsd:sequence>
+							<xsd:group ref="AccessRightInProductGroup"/>
+						</xsd:sequence>
+					</xsd:sequence>
+					<xsd:attribute name="id" type="AccessRightInProductIdType" use="required"/>
+				</xsd:restriction>
+			</xsd:complexContent>
+		</xsd:complexType>
 	</xsd:element>
 	<xsd:complexType name="AccessRightInProduct_VersionedChildStructure">
 		<xsd:annotation>
@@ -1052,7 +1082,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="TypeOfValueGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="ChargingMomentIdType">
+					<xsd:attribute name="id" type="ChargingMomentIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of CHARGING MOMENT.</xsd:documentation>
 						</xsd:annotation>
@@ -1078,13 +1108,13 @@ Rail transport, Roads and Road transport
 			<xsd:extension base="strictContainmentAggregationStructure">
 				<xsd:choice maxOccurs="unbounded">
 					<xsd:element ref="FareProductPriceRef"/>
-					<xsd:element ref="CellRef_"/>
+					<xsd:element ref="CellRef_Dummy"/>
 					<xsd:element ref="FareProductPrice"/>
 				</xsd:choice>
 			</xsd:extension>
 		</xsd:complexContent>
 	</xsd:complexType>
-	<xsd:element name="FareProductPrice" substitutionGroup="FarePrice_">
+	<xsd:element name="FareProductPrice" substitutionGroup="FarePrice_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A set of all possible price features of a FARE PRODUCT default total price, discount in value or percentage etc.</xsd:documentation>
 		</xsd:annotation>
@@ -1105,7 +1135,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="FareProductPriceGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="FareProductPriceIdType"/>
+					<xsd:attribute name="id" type="FareProductPriceIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -1140,13 +1170,13 @@ Rail transport, Roads and Road transport
 			<xsd:extension base="strictContainmentAggregationStructure">
 				<xsd:choice maxOccurs="unbounded">
 					<xsd:element ref="CappingRulePriceRef"/>
-					<xsd:element ref="CellRef_"/>
+					<xsd:element ref="CellRef_Dummy"/>
 					<xsd:element ref="CappingRulePrice"/>
 				</xsd:choice>
 			</xsd:extension>
 		</xsd:complexContent>
 	</xsd:complexType>
-	<xsd:element name="CappingRulePrice" substitutionGroup="FarePrice_">
+	<xsd:element name="CappingRulePrice" substitutionGroup="FarePrice_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A set of all possible price features of a CAPPING RULE default total price, discount in value or percentage etc.</xsd:documentation>
 		</xsd:annotation>
@@ -1167,7 +1197,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="CappingRulePriceGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="CappingRulePriceIdType"/>
+					<xsd:attribute name="id" type="CappingRulePriceIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>

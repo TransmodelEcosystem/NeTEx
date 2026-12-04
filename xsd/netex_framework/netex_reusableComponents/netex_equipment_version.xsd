@@ -61,7 +61,7 @@ Rail transport, Roads and Road transport
 		</xsd:appinfo>
 		<xsd:documentation>EQUIPMENT types for NeTEx Network Exchange.</xsd:documentation>
 	</xsd:annotation>
-	<!-- ===ENTIITY IN VERSION IN FRAME====Used in RESOURCE FRAME)=================================================== -->
+	<!-- ===ENTITY IN VERSION IN FRAME====Used in RESOURCE FRAME)=================================================== -->
 	<xsd:group name="EquipmentInFrameGroup">
 		<xsd:annotation>
 			<xsd:documentation>Elements for an EQUIPMENT in frame.</xsd:documentation>
@@ -148,7 +148,7 @@ Rail transport, Roads and Road transport
 					<xsd:documentation>Further description or other comment for EQUIPMENT.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
-			<xsd:element name="Note" type="MultilingualString" default="false." minOccurs="0">
+			<xsd:element name="Note" type="MultilingualString" minOccurs="0">
 				<xsd:annotation>
 					<xsd:documentation>Further description or other comment for internal use by OPERATOR.</xsd:documentation>
 				</xsd:annotation>
@@ -252,10 +252,28 @@ Rail transport, Roads and Road transport
 			<xsd:extension base="InstalledEquipment_VersionStructure"/>
 		</xsd:complexContent>
 	</xsd:complexType>
-	<xsd:element name="OtherPlaceEquipment" type="PlaceEquipment_VersionStructure">
+	<xsd:element name="OtherPlaceEquipment">
 		<xsd:annotation>
 			<xsd:documentation>Equipment that may be in a fixed within a SITE.</xsd:documentation>
 		</xsd:annotation>
+		<xsd:complexType>
+			<xsd:complexContent>
+				<xsd:restriction base="PlaceEquipment_VersionStructure">
+					<xsd:sequence>
+						<xsd:sequence>
+							<xsd:group ref="EntityInVersionGroup" minOccurs="0"/>
+						</xsd:sequence>
+						<xsd:sequence>
+							<xsd:group ref="DataManagedObjectGroup"/>
+						</xsd:sequence>
+						<xsd:sequence>
+							<xsd:group ref="EquipmentGroup"/>
+						</xsd:sequence>
+					</xsd:sequence>
+					<xsd:attribute name="id" type="OtherPlaceEquipmentIdType" use="required"/>
+				</xsd:restriction>
+			</xsd:complexContent>
+		</xsd:complexType>
 	</xsd:element>
 	<!-- ======================================================================= -->
 	<xsd:complexType name="typesOfEquipment_RelStructure">
@@ -289,7 +307,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="TypeOfValueGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="TypeOfEquipmentIdType"/>
+					<xsd:attribute name="id" type="TypeOfEquipmentIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>

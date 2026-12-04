@@ -70,7 +70,7 @@ Rail transport, Roads and Road transport
 		</xsd:appinfo>
 		<xsd:documentation>NeTEX INTERCHANGE types.</xsd:documentation>
 	</xsd:annotation>
-	<!-- ===ENTIITY IN VERSION IN FRAME====(Used in SERVICE FRAME)=================================================== -->
+	<!-- ===ENTITY IN VERSION IN FRAME====(Used in SERVICE FRAME)=================================================== -->
 	<xsd:complexType name="journeyMeetingsInFrame_RelStructure">
 		<xsd:annotation>
 			<xsd:documentation>Type for containment in frame of JOURNEY MEETINGs.</xsd:documentation>
@@ -127,7 +127,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="JourneyMeetingGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="JourneyMeetingIdType"/>
+					<xsd:attribute name="id" type="JourneyMeetingIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -263,7 +263,7 @@ Rail transport, Roads and Road transport
 			</xsd:element>
 			<xsd:element name="ConnectingStopPointName" type="MultilingualString" minOccurs="0" maxOccurs="unbounded">
 				<xsd:annotation>
-					<xsd:documentation>Name of CONNETCING STOP POINT.</xsd:documentation>
+					<xsd:documentation>Name of CONNECTING STOP POINT.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:choice>
@@ -347,7 +347,7 @@ Rail transport, Roads and Road transport
 		</xsd:sequence>
 	</xsd:group>
 	<!-- ======================================================================= -->
-	<xsd:element name="DefaultInterchange" substitutionGroup="Interchange_">
+	<xsd:element name="DefaultInterchange" substitutionGroup="Interchange_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A quality parameter fixing the acceptable duration (standard and maximum) for an INTERCHANGE to be planned between two SCHEDULED STOP POINTs. This parameter will be used to control whether any two SERVICE JOURNEYs serving those points may be in connection.</xsd:documentation>
 		</xsd:annotation>
@@ -365,7 +365,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="DefaultInterchangeGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="DefaultInterchangeIdType"/>
+					<xsd:attribute name="id" type="DefaultInterchangeIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -408,9 +408,9 @@ Rail transport, Roads and Road transport
 		</xsd:sequence>
 	</xsd:group>
 	<!-- ======================================================================= -->
-	<xsd:element name="Interchange_" type="DataManagedObjectStructure" abstract="true" substitutionGroup="DataManagedObject">
+	<xsd:element name="Interchange_Dummy" type="DataManagedObjectStructure" abstract="true" substitutionGroup="DataManagedObject">
 		<xsd:annotation>
-			<xsd:documentation>Dummy supertype for INTERCHANGe.</xsd:documentation>
+			<xsd:documentation>Dummy supertype for INTERCHANGE.</xsd:documentation>
 		</xsd:annotation>
 	</xsd:element>
 	<xsd:element name="Interchange" abstract="true" substitutionGroup="DataManagedObject">
@@ -533,6 +533,11 @@ Default is false.</xsd:documentation>
  Default is false.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
+			<xsd:element name="ChangeWithinVehicle" type="xsd:boolean" default="false" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>In case of train splitting, the passenger may have to change to a different part of the train to continue the journey. Default is false. +v2.1</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
 			<xsd:group ref="InterchangeManagementGroup"/>
 		</xsd:sequence>
 	</xsd:group>
@@ -563,7 +568,7 @@ Default is false.</xsd:documentation>
 			</xsd:element>
 			<xsd:element name="ConnectionCertainty" type="ConnectionCertaintyEnumeration" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Nature of gurantee to conenction.</xsd:documentation>
+					<xsd:documentation>Nature of guarantee to connection.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 		</xsd:sequence>
@@ -589,7 +594,7 @@ Default is false.</xsd:documentation>
 			</xsd:extension>
 		</xsd:complexContent>
 	</xsd:complexType>
-	<xsd:element name="ServiceJourneyInterchange" substitutionGroup="Interchange_">
+	<xsd:element name="ServiceJourneyInterchange" substitutionGroup="Interchange_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>The scheduled possibility for transfer of passengers between two SERVICE JOURNEYs at the same or different STOP POINTs.</xsd:documentation>
 		</xsd:annotation>
@@ -610,7 +615,7 @@ Default is false.</xsd:documentation>
 							<xsd:group ref="ServiceJourneyInterchangeGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="ServiceJourneyInterchangeIdType"/>
+					<xsd:attribute name="id" type="ServiceJourneyInterchangeIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -663,7 +668,7 @@ Default is false.</xsd:documentation>
 		</xsd:sequence>
 	</xsd:group>
 	<!-- ======================================================================= -->
-	<xsd:element name="ServiceJourneyPatternInterchange" substitutionGroup="Interchange_">
+	<xsd:element name="ServiceJourneyPatternInterchange" substitutionGroup="Interchange_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A recognised/organised possibility for passengers to change public transport vehicles using two STOP POINTs (which may be identical) on two particular SERVICE JOURNEY PATTERNs, including the maximum wait duration allowed and the standard to be aimed at. These may supersede the times given for the DEFAULT INTERCHANGE. Schedulers may use this entity for synchronisation of journeys.</xsd:documentation>
 		</xsd:annotation>
@@ -682,7 +687,7 @@ Default is false.</xsd:documentation>
 						</xsd:sequence>
 						<xsd:group ref="ServiceJourneyPatternInterchangeGroup"/>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="ServiceJourneyPatternInterchangeIdType" use="optional"/>
+					<xsd:attribute name="id" type="ServiceJourneyPatternInterchangeIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -855,7 +860,7 @@ Default is false.</xsd:documentation>
 				<xsd:sequence>
 					<xsd:element name="ServiceJourneyRef" type="ServiceJourneyRefStructure">
 						<xsd:annotation>
-							<xsd:documentation>Service Journey to which srevice connects.</xsd:documentation>
+							<xsd:documentation>Service Journey to which service connects.</xsd:documentation>
 						</xsd:annotation>
 					</xsd:element>
 					<xsd:choice minOccurs="0">

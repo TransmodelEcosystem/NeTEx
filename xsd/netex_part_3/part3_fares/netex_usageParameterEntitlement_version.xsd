@@ -64,7 +64,7 @@ Rail transport, Roads and Road transport
 		<xsd:documentation>NeTEX: Entitlement USAGE PARAMETER types.</xsd:documentation>
 	</xsd:annotation>
 	<!-- ====ENTITLEMENT GIVEN================================================= -->
-	<xsd:element name="EntitlementGiven" substitutionGroup="UsageParameter_">
+	<xsd:element name="EntitlementGiven" substitutionGroup="UsageParameter_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A right to a SERVICE ACCESS RIGHT is given by a FARE PRODUCT.</xsd:documentation>
 		</xsd:annotation>
@@ -88,7 +88,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="EntitlementGivenGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="EntitlementGivenIdType"/>
+					<xsd:attribute name="id" type="EntitlementGivenIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -120,9 +120,9 @@ Rail transport, Roads and Road transport
 		</xsd:sequence>
 	</xsd:group>
 	<!-- ====ENTITLEMENT REQUIRED================================================= -->
-	<xsd:element name="EntitlementRequired" substitutionGroup="UsageParameter_">
+	<xsd:element name="EntitlementRequired" substitutionGroup="UsageParameter_Dummy">
 		<xsd:annotation>
-			<xsd:documentation>A rerirement to a SERVICE ACCESS RIGHT in order to purchase or use PRODUCT.</xsd:documentation>
+			<xsd:documentation>A requirement to a SERVICE ACCESS RIGHT in order to purchase or use PRODUCT.</xsd:documentation>
 		</xsd:annotation>
 		<xsd:complexType>
 			<xsd:complexContent>
@@ -144,7 +144,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="EntitlementRequiredGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="EntitlementRequiredIdType"/>
+					<xsd:attribute name="id" type="EntitlementRequiredIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -190,7 +190,7 @@ Rail transport, Roads and Road transport
 	</xsd:group>
 	<xsd:complexType name="EntitlementConstraintStructure">
 		<xsd:annotation>
-			<xsd:documentation>Entitlement constraints related product or offe. +v1.1.</xsd:documentation>
+			<xsd:documentation>Entitlement constraints related product or offer. +v1.1.</xsd:documentation>
 		</xsd:annotation>
 		<xsd:sequence>
 			<xsd:group ref="TimeRelativeConstraintGroup">
@@ -218,7 +218,7 @@ Rail transport, Roads and Road transport
 		<xsd:sequence>
 			<xsd:element name="PeriodConstraint" type="SamePeriodEnumeration" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Constraints on valdity period.</xsd:documentation>
+					<xsd:documentation>Constraints on validity period.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 		</xsd:sequence>

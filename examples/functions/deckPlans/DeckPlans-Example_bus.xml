@@ -2,14 +2,14 @@
 <PublicationDelivery xmlns="http://www.netex.org.uk/netex" xmlns:siri="http://www.siri.org.uk/siri" xmlns:gml="http://www.opengis.net/gml/3.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.2.2" xsi:schemaLocation="http://www.netex.org.uk/netex ../../../xsd/NeTEx_publication.xsd">
 	<!-- Example  DECK PLAN of a double decker bus
 
-   A DECK PLAN is provided for a double decker bus with spiral staircase.  
+   A DECK PLAN is provided for a double decker bus with spiral staircase.
      All the seats are individually identified and have seat equipment.
 
-Lower deck   
+Lower deck
     The Entrances have sensors.
-    The lower deck has a compartment for the driver by the entrance door  at the front and an exit door towards the rear. 
-    
-    The lower deck has fold 3 up seats facing inwards either side at the front, and 4 rows of  bench seats at the back, as 2 either side of the aisle) and with an extra seat in the back middle. 
+    The lower deck has a compartment for the driver by the entrance door  at the front and an exit door towards the rear.
+
+    The lower deck has fold 3 up seats facing inwards either side at the front, and 4 rows of  bench seats at the back, as 2 either side of the aisle) and with an extra seat in the back middle.
     The front area seats can be labelled a Columns A and D and rows 1 to 4
     The back area seats can be labelled as Columns A, B, C, D and rows 5 to 8.
     There is a wheelchair space at 4D.
@@ -64,10 +64,10 @@ Lower deck
 @:::::::::+     +:::::::::@
 @ 03A 03B +     + 03C 03D @
 @:::::::::+     @@@@@@@@@@@
-@ 04A 04B +     | [Stairs]@    
-@:::::::::@     | to lower@ 
+@ 04A 04B +     | [Stairs]@
+@:::::::::@     | to lower@
 @ 05A 05B +     @         @
-@:::::::::@     @@@@@@@@@@@ 
+@:::::::::@     @@@@@@@@@@@
 @ 06A 06B +     + 06C 06D @
 @:::::::::+     +:::::::::@
 @ 07A 07B +     + 07C 07D @
@@ -81,23 +81,23 @@ Lower deck
 @@@@@@  Upper Back   @@@@@@
 
      DECK PLAN (Doouble decker bus)
-         DECK (lower)           
+         DECK (lower)
             OTHERSPACE (Driver)
             PASSENGER SPACE Upper Seating
               DECK ENTRANCEs (Front, Rear, Stairwell)
                 ENTRANCE EQUIPMENT
                 ENTRANCE SENSOR
               PASSENGER SPOTs (x25)
- 
+
 			  SPOT ROWs (x8)
 			  SPOT COLUMNs (x5)
             OTHER SPACE (Stairwell)
-        DECK (upper)                
+        DECK (upper)
             PASSENGER SPACE
                DECK ENTRANCE ( Stairwell)
                PASSENGER SPOTs (x41)
                  SEAT EQUIPMENT Bench
-                 SPOT SENSOR  
+                 SPOT SENSOR
 			  SPOT ROWs (x10)
 			  SPOT COLUMNs (x5)
 -->
@@ -330,8 +330,8 @@ Lower deck
 							<Description>Double decker bus with staircase. Wheelchair and luggage spaces on lower deck.</Description>
 							<ReversingDirection>false</ReversingDirection>
 							<SelfPropelled>true</SelfPropelled>
-							<PropulsionType>human</PropulsionType>
-							<FuelType>diesel</FuelType>
+							<PropulsionTypes>human</PropulsionTypes>
+							<FuelTypes>diesel</FuelTypes>
 							<TransportMode>bus</TransportMode>
 							<PassengerCapacity version="any" id="mb:PC-double_decker">
 								<SeatingCapacity>60</SeatingCapacity>
@@ -395,7 +395,7 @@ Lower deck
 											<AccessibilityAssessment version="any" id="mb:AA-ddb_deck_1@seating">
 												<MobilityImpairedAccess>true</MobilityImpairedAccess>
 												<limitations>
-													<AccessibilityLimitation>
+													<AccessibilityLimitation id="mb:AA-ddb_deck_1@seating" version="any">
 														<WheelchairAccess>true</WheelchairAccess>
 														<StepFreeAccess>true</StepFreeAccess>
 														<AudibleSignalsAvailable>true</AudibleSignalsAvailable>
@@ -406,8 +406,8 @@ Lower deck
 											<SmokingAllowed>false</SmokingAllowed>
 											<deckEntrances>
 												<PassengerEntrance version="any" id="mb:PE-ddb_deck_1@seating_area@forward_left_entrance">
-													<Label>D1</Label>
 													<Name>Front Door</Name>
+													<Label>D1</Label>
 													<Width>1.00</Width>
 													<Height>1.90</Height>
 													<actualVehicleEquipments>
@@ -431,8 +431,8 @@ Lower deck
 													</sensorsInEntrance>
 												</PassengerEntrance>
 												<PassengerEntrance version="any" id="mb:PE-ddb_deck_1@seating_area@rear_entrance">
-													<Label>D2</Label>
 													<Name>Rear Door</Name>
+													<Label>D2</Label>
 													<Width>0.95</Width>
 													<Height>1.90</Height>
 													<actualVehicleEquipments>
@@ -459,8 +459,8 @@ Lower deck
 													</sensorsInEntrance>
 												</PassengerEntrance>
 												<PassengerEntrance version="any" id="mb:PE-ddb_deck_1@seating_area@stairs_bottom_entrance">
-													<Label>Ii</Label>
 													<Name>Downstairs Entrance to stairs</Name>
+													<Label>Ii</Label>
 													<Width>0.80</Width>
 													<Height>1.90</Height>
 													<actualVehicleEquipments>
@@ -599,10 +599,6 @@ Lower deck
 													<Label>Wheelchair space</Label>
 													<Orientation>rightwards</Orientation>
 													<actualVehicleEquipments>
-														<ActualVehicleEquipment version="any" id="mb:AVE-ddb_deck_1@seating_area@3D">
-															<Units>1</Units>
-															<WheelchairVehicleEquipmentRef version="any" ref="mb:WVE-ddb_wheelchair_space"/>
-														</ActualVehicleEquipment>
 														<ActualVehicleEquipment version="any" id="mb:AVE-ddb_deck_1@seating_area@3D">
 															<Units>1</Units>
 															<WheelchairVehicleEquipmentRef version="any" ref="mb:WVE-ddb_wheelchair_space"/>
@@ -791,7 +787,7 @@ Lower deck
 													<Label>7D</Label>
 													<Orientation>forwards</Orientation>
 													<actualVehicleEquipments>
-														<ActualVehicleEquipment version="any" id="mb:AVE-ddb_deck_1@seating_area@7C">
+														<ActualVehicleEquipment version="any" id="mb:AVE-ddb_deck_1@seating_area@7D">
 															<SeatEquipmentRef version="any" ref="mb:SEq-ddb_bench_seat"/>
 														</ActualVehicleEquipment>
 													</actualVehicleEquipments>
@@ -887,6 +883,12 @@ Lower deck
 										</PassengerSpace>
 										<PassengerSpace version="any" id="mb:PS-ddb_deck_1@stairwell">
 											<Name>Stairwell to upper deck</Name>
+											<!-- Define exact position of the stair case relative to the DECK -->
+											<Centroid>
+												<Location>
+													<gml:pos srsName="urn:ietf:params:geopriv:relative:2d" srsDimension="2">3 10</gml:pos>
+												</Location>
+											</Centroid>
 											<ServiceFacilitySetRef version="any" ref="mb:SFS-ddb_facilities"/>
 											<actualVehicleEquipments>
 												<ActualVehicleEquipment version="any" id="mb:AVE-ddb_deck_1@seating_area@stairwell@staircase">
@@ -901,16 +903,16 @@ Lower deck
 											<SmokingAllowed>false</SmokingAllowed>
 											<deckEntrances>
 												<PassengerEntrance version="any" id="mb:PE-ddb_deck_1@stairwell@base">
-													<Label>Up</Label>
 													<Name>Bottom of stairwell</Name>
+													<Label>Up</Label>
 													<Width>1.00</Width>
 													<Height>1.90</Height>
 													<DeckEntranceType>internal</DeckEntranceType>
 													<IsAutomatic>true</IsAutomatic>
 												</PassengerEntrance>
 												<PassengerEntrance version="any" id="mb:PE-ddb_deck_1@stairwell@top">
-													<Label>Down</Label>
 													<Name>Top of Stairwell</Name>
+													<Label>Down</Label>
 													<Width>1.00</Width>
 													<Height>1.90</Height>
 													<DeckEntranceType>internal</DeckEntranceType>
@@ -991,7 +993,7 @@ Lower deck
 											<AccessibilityAssessment version="any" id="mb:AA-ddb_deck_2@seating">
 												<MobilityImpairedAccess>false</MobilityImpairedAccess>
 												<limitations>
-													<AccessibilityLimitation>
+													<AccessibilityLimitation id="mb:AA-ddb_deck_2@seating" version="any">
 														<WheelchairAccess>false</WheelchairAccess>
 														<StepFreeAccess>false</StepFreeAccess>
 														<AudibleSignalsAvailable>true</AudibleSignalsAvailable>

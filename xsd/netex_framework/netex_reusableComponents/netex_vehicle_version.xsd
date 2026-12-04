@@ -101,7 +101,7 @@ Rail transport, Roads and Road transport
 	</xsd:group>
 	<xsd:complexType name="vehiclesInFrame_RelStructure">
 		<xsd:annotation>
-			<xsd:documentation>Type for containment in frame of VEHICLEs. NB SLight breaaka v2.0 v2 Vehicle ELement moved to</xsd:documentation>
+			<xsd:documentation>Type for containment in frame of VEHICLEs. NB Slight break v2.0 v2 Vehicle Element moved to</xsd:documentation>
 		</xsd:annotation>
 		<xsd:complexContent>
 			<xsd:extension base="containmentAggregationStructure">
@@ -147,7 +147,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="VehicleGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="VehicleIdType">
+					<xsd:attribute name="id" type="VehicleIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of VEHICLE.</xsd:documentation>
 						</xsd:annotation>
@@ -234,13 +234,13 @@ Rail transport, Roads and Road transport
 			</xsd:element>
 			<xsd:element name="RegistrationDate" type="xsd:date" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Date of registration or commissioning - may be used to determine the age of a vehice.</xsd:documentation>
+					<xsd:documentation>Date of registration or commissioning - may be used to determine the age of a vehicle.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 		</xsd:sequence>
 	</xsd:group>
 	<!-- ==== ROLLING STOCK INVENTORY ================================================= -->
-	<xsd:element name="RollingStockItem_DummyType" type="DataManagedObjectStructure" abstract="true" substitutionGroup="DataManagedObject">
+	<xsd:element name="RollingStockItem_Dummy" type="DataManagedObjectStructure" abstract="true" substitutionGroup="DataManagedObject">
 		<xsd:annotation>
 			<xsd:documentation>A specific instance of an elementary unit of rolling stock (e.g., railcar, wagon, locomotive). Its properties are given by a TRAIN ELEMENT TYPE.</xsd:documentation>
 		</xsd:annotation>
@@ -253,7 +253,7 @@ Rail transport, Roads and Road transport
 			<xsd:extension base="containmentAggregationStructure">
 				<xsd:choice maxOccurs="unbounded">
 					<xsd:element ref="RollingStockItemRef"/>
-					<xsd:element ref="RollingStockItem_DummyType">
+					<xsd:element ref="RollingStockItem_Dummy">
 						<xsd:annotation>
 							<xsd:documentation>An area within a Site. May be connected to Quays by PATH LINKs.</xsd:documentation>
 						</xsd:annotation>
@@ -283,7 +283,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="RollingStockItemGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="RollingStockItemIdType">
+					<xsd:attribute name="id" type="RollingStockItemIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of ROLLING STOCK ITEM.</xsd:documentation>
 						</xsd:annotation>
@@ -311,19 +311,19 @@ Rail transport, Roads and Road transport
 		<xsd:sequence>
 			<xsd:element name="RollingStockType" type="TrainElementTypeTypeEnumeration" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Fixed classication of ROLLING STOCK ITEM.</xsd:documentation>
+					<xsd:documentation>Fixed classification of ROLLING STOCK ITEM.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element ref="TypeOfRollingStockRef" minOccurs="0"/>
 			<xsd:element name="facilities" type="ServiceFacilitySet_VersionStructure" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Faciliies found in ROLLING STOCK ITEM.</xsd:documentation>
+					<xsd:documentation>Facilities found in ROLLING STOCK ITEM.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 		</xsd:sequence>
 	</xsd:group>
 	<!-- ==== TRAILING ROLLING STOCK ITEM ===================================================== -->
-	<xsd:element name="TrailingRollingStockItem" substitutionGroup="RollingStockItem_DummyType">
+	<xsd:element name="TrailingRollingStockItem" substitutionGroup="RollingStockItem_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>An unpowered item of rolling stock such as a specific passenger carriage, luggage van, passenger vehicle carrier wagon or freight wagon. +v2.0</xsd:documentation>
 		</xsd:annotation>
@@ -347,7 +347,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="TrailingRollingStockItemGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="TrailingRollingStockItemIdType" use="optional">
+					<xsd:attribute name="id" type="TrailingRollingStockItemIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of TRAILING ROLLING STOCK ITEM</xsd:documentation>
 						</xsd:annotation>
@@ -377,7 +377,7 @@ Rail transport, Roads and Road transport
 		</xsd:sequence>
 	</xsd:group>
 	<!-- ==== TRACTIVE ROLLING STOCK ITEM ===================================================== -->
-	<xsd:element name="TractiveRollingStockItem" substitutionGroup="RollingStockItem_DummyType">
+	<xsd:element name="TractiveRollingStockItem" substitutionGroup="RollingStockItem_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A powered item of rolling stock, such as a specific locomotive or powered railcar. +v2.0</xsd:documentation>
 		</xsd:annotation>
@@ -401,7 +401,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="TractiveRollingStockItemGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="TractiveRollingStockItemIdType" use="optional">
+					<xsd:attribute name="id" type="TractiveRollingStockItemIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of ENTITY.</xsd:documentation>
 						</xsd:annotation>
@@ -465,7 +465,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="RollingStockInventoryGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="TrailingRollingStockItemIdType">
+					<xsd:attribute name="id" type="TrailingRollingStockItemIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of ROLLING STOCK ITEM.</xsd:documentation>
 						</xsd:annotation>
@@ -499,7 +499,7 @@ Rail transport, Roads and Road transport
 			<xsd:element ref="TransportOrganisationRef" minOccurs="0"/>
 			<xsd:element name="rollingStockItems" type="rollingStockItems_RelStructure" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Faciliies found in ROLLING STOCK ITEM.</xsd:documentation>
+					<xsd:documentation>Facilities found in ROLLING STOCK ITEM.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 		</xsd:sequence>

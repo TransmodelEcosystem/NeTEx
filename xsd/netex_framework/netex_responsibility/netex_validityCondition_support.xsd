@@ -78,6 +78,27 @@ Rail transport, Roads and Road transport
 						<xsd:documentation>Identifier of a VALIDITY CONDITION.</xsd:documentation>
 					</xsd:annotation>
 				</xsd:attribute>
+				<xsd:attribute name="nameOfRefClass" type="NameOfClassValidityConditionRefStructureType" default="ValidityCondition">
+					<xsd:annotation>
+						<xsd:documentation>Automatic reference class for ValidityConditionRefStructure</xsd:documentation>
+					</xsd:annotation>
+				</xsd:attribute>
+				<xsd:attribute name="modification" type="ModificationEnumeration" use="optional">
+					<xsd:annotation>
+						<xsd:documentation>Nature of last modification: new, revise, delete, unchanged.</xsd:documentation>
+					</xsd:annotation>
+				</xsd:attribute>
+				<xsd:attribute name="versionRef" type="VersionIdType" use="optional">
+					<xsd:annotation>
+						<xsd:documentation>Identifier of version of referenced entity. For use when reference is External and a specific version is required. Mutually exclusive with version</xsd:documentation>
+					</xsd:annotation>
+				</xsd:attribute>
+				<xsd:attribute name="uri" type="xsd:anyURI" use="optional">
+					<xsd:annotation>
+						<xsd:documentation>Location of the external entity. +v2.0</xsd:documentation>
+					</xsd:annotation>
+				</xsd:attribute>
+				<xsd:attributeGroup ref="ReferenceModificationDetailsGroup"/>
 			</xsd:restriction>
 		</xsd:simpleContent>
 	</xsd:complexType>
@@ -138,7 +159,7 @@ Rail transport, Roads and Road transport
 	</xsd:simpleType>
 	<xsd:simpleType name="SetOperatorEnumeration">
 		<xsd:annotation>
-			<xsd:documentation>Allowed values for set operations.where there are one or more GROUPs OF ENTITTies of a given type - used to distinguish between selection of a whole group or of an item in the group).  Used  in a  product description  to indicate the range from which a choice may be made and in a sales transaction to record the nature of a choice that has been made.
+			<xsd:documentation>Allowed values for set operations.where there are one or more GROUPs OF ENTITies of a given type - used to distinguish between selection of a whole group or of an item in the group).  Used  in a  product description  to indicate the range from which a choice may be made and in a sales transaction to record the nature of a choice that has been made.
 			              member                                              Set
            AND         AllMembersAllSets                             AllMembersAllSets
            OR           OneItem 											AllMembers Of OnSet
@@ -148,27 +169,27 @@ Rail transport, Roads and Road transport
 		<xsd:restriction base="xsd:NMTOKEN">
 			<xsd:enumeration value="oneOfAnyOneSet">
 				<xsd:annotation>
-					<xsd:documentation>Only one item from all referenced GROUPs OF ENTITTies of a given type may be selected/has been selected.</xsd:documentation>
+					<xsd:documentation>Only one item from all referenced GROUPs OF ENTITies of a given type may be selected/has been selected.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:enumeration>
 			<xsd:enumeration value="oneOfEachSet">
 				<xsd:annotation>
-					<xsd:documentation>One item from each specified referenced GROUP OF ENTITTies of a given type must be selected/has been selected..</xsd:documentation>
+					<xsd:documentation>One item from each specified referenced GROUP OF ENTITies of a given type must be selected/has been selected..</xsd:documentation>
 				</xsd:annotation>
 			</xsd:enumeration>
 			<xsd:enumeration value="someOfAnySet">
 				<xsd:annotation>
-					<xsd:documentation>Multiple items from any referenced GROUP OF ENTITTies of a given type may be selected/have been selected.</xsd:documentation>
+					<xsd:documentation>Multiple items from any referenced GROUP OF ENTITies of a given type may be selected/have been selected.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:enumeration>
 			<xsd:enumeration value="allOfOneSet">
 				<xsd:annotation>
-					<xsd:documentation>All items from one specified referenced GROUP OF ENTITTies of a given type may be selected/have been selected.</xsd:documentation>
+					<xsd:documentation>All items from one specified referenced GROUP OF ENTITies of a given type may be selected/have been selected.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:enumeration>
 			<xsd:enumeration value="allOfAllSets">
 				<xsd:annotation>
-					<xsd:documentation>All items from all referenced GROUPs OF ENTITTies of a given type may be selected/have been selected.</xsd:documentation>
+					<xsd:documentation>All items from all referenced GROUPs OF ENTITies of a given type may be selected/have been selected.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:enumeration>
 		</xsd:restriction>
@@ -233,6 +254,27 @@ Rail transport, Roads and Road transport
 						<xsd:documentation>Identifier of a VALIDITY TRIGGER.</xsd:documentation>
 					</xsd:annotation>
 				</xsd:attribute>
+				<xsd:attribute name="nameOfRefClass" type="NameOfClassValidityTriggerRefStructureType" default="ValidityTrigger">
+					<xsd:annotation>
+						<xsd:documentation>Automatic reference class for ValidityTriggerRefStructure</xsd:documentation>
+					</xsd:annotation>
+				</xsd:attribute>
+				<xsd:attribute name="modification" type="ModificationEnumeration" use="optional">
+					<xsd:annotation>
+						<xsd:documentation>Nature of last modification: new, revise, delete, unchanged.</xsd:documentation>
+					</xsd:annotation>
+				</xsd:attribute>
+				<xsd:attribute name="versionRef" type="VersionIdType" use="optional">
+					<xsd:annotation>
+						<xsd:documentation>Identifier of version of referenced entity. For use when reference is External and a specific version is required. Mutually exclusive with version</xsd:documentation>
+					</xsd:annotation>
+				</xsd:attribute>
+				<xsd:attribute name="uri" type="xsd:anyURI" use="optional">
+					<xsd:annotation>
+						<xsd:documentation>Location of the external entity. +v2.0</xsd:documentation>
+					</xsd:annotation>
+				</xsd:attribute>
+				<xsd:attributeGroup ref="ReferenceModificationDetailsGroup"/>
 			</xsd:restriction>
 		</xsd:simpleContent>
 	</xsd:complexType>
@@ -271,6 +313,27 @@ Rail transport, Roads and Road transport
 						<xsd:documentation>Identifier of a VALIDITY RULE PARAMETER.</xsd:documentation>
 					</xsd:annotation>
 				</xsd:attribute>
+				<xsd:attribute name="nameOfRefClass" type="NameOfClassValidityRuleParameterRefStructureType" default="ValidityRuleParameter">
+					<xsd:annotation>
+						<xsd:documentation>Automatic reference class for ValidityRuleParameterRefStructure</xsd:documentation>
+					</xsd:annotation>
+				</xsd:attribute>
+				<xsd:attribute name="modification" type="ModificationEnumeration" use="optional">
+					<xsd:annotation>
+						<xsd:documentation>Nature of last modification: new, revise, delete, unchanged.</xsd:documentation>
+					</xsd:annotation>
+				</xsd:attribute>
+				<xsd:attribute name="versionRef" type="VersionIdType" use="optional">
+					<xsd:annotation>
+						<xsd:documentation>Identifier of version of referenced entity. For use when reference is External and a specific version is required. Mutually exclusive with version</xsd:documentation>
+					</xsd:annotation>
+				</xsd:attribute>
+				<xsd:attribute name="uri" type="xsd:anyURI" use="optional">
+					<xsd:annotation>
+						<xsd:documentation>Location of the external entity. +v2.0</xsd:documentation>
+					</xsd:annotation>
+				</xsd:attribute>
+				<xsd:attributeGroup ref="ReferenceModificationDetailsGroup"/>
 			</xsd:restriction>
 		</xsd:simpleContent>
 	</xsd:complexType>

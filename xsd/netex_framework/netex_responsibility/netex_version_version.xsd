@@ -57,7 +57,7 @@ Rail transport, Roads and Road transport
 		</xsd:appinfo>
 		<xsd:documentation>NeTEx: VERSION types for NeTEx.</xsd:documentation>
 	</xsd:annotation>
-	<!-- ===ENTIITY IN VERSION IN FRAME====Used in RESOURCE FRAME)=================================================== -->
+	<!-- ===ENTITY IN VERSION IN FRAME====Used in RESOURCE FRAME)=================================================== -->
 	<!--CLOSE COUPLED WITH  netex_responsibility_version-->
 	<xsd:complexType name="versionsInFrame_RelStructure">
 		<xsd:annotation>
@@ -185,7 +185,7 @@ Rail transport, Roads and Road transport
 							</xsd:element>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="VersionIdType"/>
+					<xsd:attribute name="id" type="VersionIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -249,7 +249,7 @@ Rail transport, Roads and Road transport
 						</xsd:sequence>
 						<xsd:group ref="TypeOfVersionGroup"/>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="TypeOfVersionIdType">
+					<xsd:attribute name="id" type="TypeOfVersionIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Reference to a TYPE OF VERSION.</xsd:documentation>
 						</xsd:annotation>

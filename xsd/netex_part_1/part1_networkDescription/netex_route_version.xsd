@@ -67,7 +67,7 @@ Rail transport, Roads and Road transport
 		</xsd:appinfo>
 		<xsd:documentation>NeTEx ROUTE types.</xsd:documentation>
 	</xsd:annotation>
-	<!-- ===ENTIITY IN VERSION IN FRAME====Used in SERVICE FRAME)=================================================== -->
+	<!-- ===ENTITY IN VERSION IN FRAME====Used in SERVICE FRAME)=================================================== -->
 	<xsd:group name="RouteInFrameGroup">
 		<xsd:annotation>
 			<xsd:documentation>ROUTE elements in frame.</xsd:documentation>
@@ -114,7 +114,7 @@ Rail transport, Roads and Road transport
 		<xsd:complexContent>
 			<xsd:extension base="containmentAggregationStructure">
 				<xsd:sequence>
-					<xsd:element ref="Route_" maxOccurs="unbounded"/>
+					<xsd:element ref="Route_Dummy" maxOccurs="unbounded"/>
 				</xsd:sequence>
 			</xsd:extension>
 		</xsd:complexContent>
@@ -165,7 +165,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="DirectionGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="DirectionIdType"/>
+					<xsd:attribute name="id" type="DirectionIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -214,12 +214,12 @@ Rail transport, Roads and Road transport
 			</xsd:extension>
 		</xsd:complexContent>
 	</xsd:complexType>
-	<xsd:element name="Route_" type="LinkSequence_VersionStructure" abstract="true" substitutionGroup="LinkSequence">
+	<xsd:element name="Route_Dummy" type="LinkSequence_VersionStructure" abstract="true" substitutionGroup="LinkSequence">
 		<xsd:annotation>
 			<xsd:documentation>Dummy supertype for Route.</xsd:documentation>
 		</xsd:annotation>
 	</xsd:element>
-	<xsd:element name="Route" substitutionGroup="Route_">
+	<xsd:element name="Route" substitutionGroup="Route_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>An ordered list of located POINTs defining one single path through the Road (or rail) network. A ROUTE may pass through the same POINT more than once.</xsd:documentation>
 		</xsd:annotation>
@@ -240,7 +240,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="RouteGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="RouteIdType"/>
+					<xsd:attribute name="id" type="RouteIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -272,7 +272,7 @@ Rail transport, Roads and Road transport
 			</xsd:element>
 			<xsd:element name="InverseRouteRef" type="RouteRefStructure" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Reference to the corresponding matching ROUTE in the oppositte direction, if any.</xsd:documentation>
+					<xsd:documentation>Reference to the corresponding matching ROUTE in the opposite direction, if any.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 		</xsd:sequence>
@@ -326,7 +326,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="PointOnRouteGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="PointOnRouteIdType"/>
+					<xsd:attribute name="id" type="PointOnRouteIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -383,7 +383,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="RoutePointGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="RoutePointIdType"/>
+					<xsd:attribute name="id" type="RoutePointIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -437,7 +437,7 @@ Rail transport, Roads and Road transport
 						</xsd:sequence>
 						<xsd:group ref="RouteLinkGroup"/>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="RouteLinkIdType"/>
+					<xsd:attribute name="id" type="RouteLinkIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -507,7 +507,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="ModeRestrictionAssessmentGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="ModeRestrictionAssessmentIdType"/>
+					<xsd:attribute name="id" type="ModeRestrictionAssessmentIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
