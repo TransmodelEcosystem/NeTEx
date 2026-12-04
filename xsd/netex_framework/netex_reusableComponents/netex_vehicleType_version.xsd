@@ -109,7 +109,7 @@ Rail transport, Roads and Road transport
 			<xsd:documentation>Dummy type to work around SG limitations</xsd:documentation>
 		</xsd:annotation>
 	</xsd:element>
-	<xsd:element name="TransportType" substitutionGroup="TransportType_Dummy">
+	<xsd:element name="TransportType" abstract="true" substitutionGroup="TransportType_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A classification of any type of VEHICLE according to its properties.</xsd:documentation>
 		</xsd:annotation>
