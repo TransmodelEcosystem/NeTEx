@@ -59,7 +59,7 @@ Rail transport, Roads and Road transport
 	<xsd:include schemaLocation="netex_address_support.xsd"/>
 	<xsd:include schemaLocation="netex_country_support.xsd"/>
 	<!--=============================================================================-->
-	<!-- ===ENTIITY IN VERSION IN FRAME====Used in SERVICE FRAME)=================================================== -->
+	<!-- ===ENTITY IN VERSION IN FRAME====Used in SERVICE FRAME)=================================================== -->
 	<xsd:complexType name="addressesInFrame_RelStructure">
 		<xsd:annotation>
 			<xsd:documentation>Type for containment in frame of ADDRESSes.</xsd:documentation>
@@ -110,7 +110,7 @@ Rail transport, Roads and Road transport
 			<xsd:element ref="CountryRef" minOccurs="0"/>
 			<xsd:element name="CountryName" type="MultilingualString" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Name of Counntry, deriveable from CountryRef.</xsd:documentation>
+					<xsd:documentation>Name of Country, derivable from CountryRef.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 		</xsd:sequence>
@@ -193,7 +193,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="RoadAddressGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="RoadAddressIdType">
+					<xsd:attribute name="id" type="RoadAddressIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of ROAD ADDRESS.</xsd:documentation>
 						</xsd:annotation>
@@ -302,7 +302,7 @@ Rail transport, Roads and Road transport
 							</xsd:element>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="PostalAddressIdType">
+					<xsd:attribute name="id" type="PostalAddressIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of POSTAL ADDRESS.</xsd:documentation>
 						</xsd:annotation>

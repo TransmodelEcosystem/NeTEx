@@ -71,7 +71,7 @@
 |@++++++++++       ++++++++++@|
 |@:::::::::+       +:::::::::@|
 |@ 101+103 +       + 107+105 @| r18  backwards
-|@++++++++++       ++++++++++@|     
+|@++++++++++       ++++++++++@|
 |@:::::::::+       +:::::::::@|
 |@ 102+108 +       + 104+106 @| r19  backwards
 |@++++++++++       ++++++++++@|
@@ -230,7 +230,7 @@
 							<Name> 4 carriage train</Name>
 							<Description>[Seating car 3] [Seating car 3] [Seating car 2] [Seating car 1] [Engine]</Description>
 							<SelfPropelled> true</SelfPropelled>
-							<PropulsionType>electric</PropulsionType>
+							<PropulsionTypes>electric</PropulsionTypes>
 							<capacities>
 								<PassengerCapacity version="any" id="rco:PC-rst_rail_IC_train_1@passenger_capacity">
 									<!-- seated 100 x 4 carriages-->
@@ -339,8 +339,8 @@
 											<deckEntrances>
 												<!-- external doors to  carriage -->
 												<PassengerEntrance version="any" id="rc:PE-bfc_deck_1@seating_area@forward_external_left">
-													<Label>D1</Label>
 													<Name>Front Door</Name>
+													<Label>D1</Label>
 													<Width>0.80</Width>
 													<Height>1.90</Height>
 													<actualVehicleEquipments>
@@ -359,8 +359,8 @@
 													<IsAutomatic>true</IsAutomatic>
 												</PassengerEntrance>
 												<PassengerEntrance version="any" id="rc:PE-bfc_deck_1@seating_area@forward_external_right">
-													<Label>D2</Label>
 													<Name>Front Right  External  Door</Name>
+													<Label>D2</Label>
 													<Width>1.00</Width>
 													<Height>1.90</Height>
 													<actualVehicleEquipments>
@@ -379,8 +379,8 @@
 													<IsAutomatic>true</IsAutomatic>
 												</PassengerEntrance>
 												<PassengerEntrance version="any" id="rc:PE-bfc_deck_1@seating_area@rear_external_left">
-													<Label>D2</Label>
 													<Name>Rear External Door</Name>
+													<Label>D2</Label>
 													<Width>0.95</Width>
 													<Height>1.90</Height>
 													<actualVehicleEquipments>
@@ -399,8 +399,8 @@
 													<IsAutomatic>true</IsAutomatic>
 												</PassengerEntrance>
 												<PassengerEntrance version="any" id="rc:PE-bfc_deck_1@seating_area@rear_external_right">
-													<Label>D2</Label>
 													<Name>Rear Right External Door</Name>
+													<Label>D2</Label>
 													<Width>0.95</Width>
 													<Height>1.90</Height>
 													<actualVehicleEquipments>
@@ -420,8 +420,8 @@
 												</PassengerEntrance>
 												<!-- end doors to next carriage -->
 												<PassengerEntrance version="any" id="rc:PE-bfc_deck_1@seating_area@front_end_connecting">
-													<Label>F1</Label>
 													<Name>Rear end door connecting to next carriage</Name>
+													<Label>F1</Label>
 													<Width>0.80</Width>
 													<Height>1.90</Height>
 													<actualVehicleEquipments>
@@ -437,8 +437,8 @@
 													<IsAutomatic>true</IsAutomatic>
 												</PassengerEntrance>
 												<PassengerEntrance version="any" id="rc:PE-bfc_deck_1@seating_area@back_end_connecting">
-													<Label>Rear</Label>
 													<Name>Rear end door connecting to next carriage</Name>
+													<Label>Rear</Label>
 													<Width>0.80</Width>
 													<Height>1.90</Height>
 													<actualVehicleEquipments>

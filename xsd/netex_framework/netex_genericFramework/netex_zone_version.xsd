@@ -66,7 +66,7 @@ Rail transport, Roads and Road transport
 		</xsd:appinfo>
 		<xsd:documentation>ZONE types for NeTEx.</xsd:documentation>
 	</xsd:annotation>
-	<!-- ===ENTIITY IN VERSION IN FRAME====(Used in RESOURCE FRAME)=================================================== -->
+	<!-- ===ENTITY IN VERSION IN FRAME====(Used in RESOURCE FRAME)=================================================== -->
 	<xsd:complexType name="zonesInFrame_RelStructure">
 		<xsd:annotation>
 			<xsd:documentation>Type for containment in frame of ZONEs.</xsd:documentation>
@@ -79,7 +79,7 @@ Rail transport, Roads and Road transport
 			</xsd:extension>
 		</xsd:complexContent>
 	</xsd:complexType>
-	<!-- ===ENTIITY IN VERSION IN FRAME====(Used in SERVICE FRAME)=================================================== -->
+	<!-- ===ENTITY IN VERSION IN FRAME====(Used in SERVICE FRAME)=================================================== -->
 	<xsd:complexType name="tariffZonesInFrame_RelStructure">
 		<xsd:annotation>
 			<xsd:documentation>Type for containment in frame of TARIFF ZONEs.</xsd:documentation>
@@ -87,7 +87,7 @@ Rail transport, Roads and Road transport
 		<xsd:complexContent>
 			<xsd:extension base="containmentAggregationStructure">
 				<xsd:sequence>
-					<xsd:element ref="TariffZone_" maxOccurs="unbounded"/>
+					<xsd:element ref="TariffZone_Dummy" maxOccurs="unbounded"/>
 				</xsd:sequence>
 			</xsd:extension>
 		</xsd:complexContent>
@@ -169,7 +169,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="ZoneGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="ZoneIdType"/>
+					<xsd:attribute name="id" type="ZoneIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -183,12 +183,12 @@ Rail transport, Roads and Road transport
 		</xsd:complexContent>
 	</xsd:complexType>
 	<!-- ======================================================================= -->
-	<xsd:element name="TariffZone_" type="Zone_VersionStructure" abstract="true" substitutionGroup="Zone">
+	<xsd:element name="TariffZone_Dummy" type="Zone_VersionStructure" abstract="true" substitutionGroup="Zone">
 		<xsd:annotation>
 			<xsd:documentation>Dummy TARIFF ZONE to workaround xML spy Substitution Group limitations</xsd:documentation>
 		</xsd:annotation>
 	</xsd:element>
-	<xsd:element name="TariffZone" substitutionGroup="TariffZone_">
+	<xsd:element name="TariffZone" substitutionGroup="TariffZone_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A ZONE used to define a zonal fare structure in a zone-counting or zone-matrix system.</xsd:documentation>
 		</xsd:annotation>
@@ -215,7 +215,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="TariffZoneGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="TariffZoneIdType">
+					<xsd:attribute name="id" type="TariffZoneIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Reference to a TYPE OF TARIFF ZONE.</xsd:documentation>
 						</xsd:annotation>
@@ -280,7 +280,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="GroupOfTariffZonesGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="GroupOfTariffZonesIdType"/>
+					<xsd:attribute name="id" type="GroupOfTariffZonesIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -309,7 +309,7 @@ Rail transport, Roads and Road transport
 			</xsd:element>
 		</xsd:sequence>
 	</xsd:group>
-	<xsd:element name="GroupOfTariffZonesRef" type="GroupOfTariffZonesRefStructure" substitutionGroup="GroupOfEntitiesRef_">
+	<xsd:element name="GroupOfTariffZonesRef" type="GroupOfTariffZonesRefStructure" substitutionGroup="GroupOfEntitiesRef_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>Reference to a GROUP OF TARIFF ZONEs.</xsd:documentation>
 		</xsd:annotation>
@@ -325,13 +325,34 @@ Rail transport, Roads and Road transport
 						<xsd:documentation>Identifier of a GROUP OF TARIFF ZONEs.</xsd:documentation>
 					</xsd:annotation>
 				</xsd:attribute>
+				<xsd:attribute name="nameOfRefClass" type="NameOfClassGroupOfTariffZonesRefStructureType" default="GroupOfTariffZones">
+					<xsd:annotation>
+						<xsd:documentation>Automatic reference class for GroupOfTariffZonesRefStructure</xsd:documentation>
+					</xsd:annotation>
+				</xsd:attribute>
+				<xsd:attribute name="modification" type="ModificationEnumeration" use="optional">
+					<xsd:annotation>
+						<xsd:documentation>Nature of last modification: new, revise, delete, unchanged.</xsd:documentation>
+					</xsd:annotation>
+				</xsd:attribute>
+				<xsd:attribute name="versionRef" type="VersionIdType" use="optional">
+					<xsd:annotation>
+						<xsd:documentation>Identifier of version of referenced entity. For use when reference is External and a specific version is required. Mutually exclusive with version</xsd:documentation>
+					</xsd:annotation>
+				</xsd:attribute>
+				<xsd:attribute name="uri" type="xsd:anyURI" use="optional">
+					<xsd:annotation>
+						<xsd:documentation>Location of the external entity. +v2.0</xsd:documentation>
+					</xsd:annotation>
+				</xsd:attribute>
+				<xsd:attributeGroup ref="ReferenceModificationDetailsGroup"/>
 			</xsd:restriction>
 		</xsd:simpleContent>
 	</xsd:complexType>
 	<!-- ======================================================================= -->
 	<xsd:element name="TypeOfZone" substitutionGroup="TypeOfEntity">
 		<xsd:annotation>
-			<xsd:documentation>Classification of a ZONe.</xsd:documentation>
+			<xsd:documentation>Classification of a ZONE.</xsd:documentation>
 		</xsd:annotation>
 		<xsd:complexType>
 			<xsd:complexContent>
@@ -347,7 +368,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="TypeOfValueGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="TypeOfZoneIdType">
+					<xsd:attribute name="id" type="TypeOfZoneIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Reference to a TYPE OF ZONE.</xsd:documentation>
 						</xsd:annotation>
@@ -367,7 +388,7 @@ Rail transport, Roads and Road transport
 	<!-- ======================================================================= -->
 	<xsd:element name="ZoneView" type="Zone_DerivedViewStructure" substitutionGroup="DerivedView">
 		<xsd:annotation>
-			<xsd:documentation>Simplified view of SCHEDULED STOP POINT. Includes derived some propertries of a stop.</xsd:documentation>
+			<xsd:documentation>Simplified view of SCHEDULED STOP POINT. Includes some derived properties of a stop.</xsd:documentation>
 		</xsd:annotation>
 	</xsd:element>
 	<xsd:complexType name="Zone_DerivedViewStructure">

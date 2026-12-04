@@ -56,7 +56,7 @@
 		<xsd:documentation>SPOT EQUIPMENT types for NeTEx.</xsd:documentation>
 	</xsd:annotation>
 	<!-- === SPOT EQUIPMENT ============================================ -->
-	<xsd:element name="SpotEquipment_" abstract="true" substitutionGroup="InstalledEquipment">
+	<xsd:element name="SpotEquipment_Dummy" abstract="true" substitutionGroup="InstalledEquipment">
 		<xsd:annotation>
 			<xsd:documentation>An abstract EQUIPMENT in a LOCATABLE SPOT providing a onboard seat, bed or other amenity. +V2.0</xsd:documentation>
 		</xsd:annotation>
@@ -74,7 +74,7 @@
 							<xsd:group ref="EquipmentGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="SpotEquipmentIdType" use="optional">
+					<xsd:attribute name="id" type="SpotEquipmentIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of ENTITY.</xsd:documentation>
 						</xsd:annotation>
@@ -104,7 +104,7 @@
 							<xsd:group ref="SpotEquipmentGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="SpotEquipmentIdType" use="optional">
+					<xsd:attribute name="id" type="SpotEquipmentIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of ENTITY.</xsd:documentation>
 						</xsd:annotation>
@@ -137,7 +137,7 @@
 			</xsd:element>
 			<xsd:element name="Length" type="LengthType" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Length deont to back of SPOT EQUIPMENT.</xsd:documentation>
+					<xsd:documentation>Length front to back of SPOT EQUIPMENT.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element name="Height" type="LengthType" minOccurs="0">
@@ -187,7 +187,7 @@
 							<xsd:group ref="SeatEquipmentGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="SeatEquipmentIdType" use="optional">
+					<xsd:attribute name="id" type="SeatEquipmentIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of ENTITY.</xsd:documentation>
 						</xsd:annotation>
@@ -220,7 +220,7 @@
 			</xsd:element>
 			<xsd:element name="SeatDepth" type="LengthType" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Depgth of Seat from front to back.</xsd:documentation>
+					<xsd:documentation>Depth of Seat from front to back.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element name="IsFoldup" type="xsd:boolean" default="false" minOccurs="0">
@@ -275,7 +275,7 @@
 							<xsd:group ref="BedEquipmentGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="BedEquipmentIdType" use="optional">
+					<xsd:attribute name="id" type="BedEquipmentIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of ENTITY.</xsd:documentation>
 						</xsd:annotation>
@@ -348,7 +348,7 @@
 							<xsd:group ref="LuggageSpotEquipmentGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="LuggageSpotEquipmentIdType" use="optional">
+					<xsd:attribute name="id" type="LuggageSpotEquipmentIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of ENTITY.</xsd:documentation>
 						</xsd:annotation>
@@ -376,12 +376,12 @@
 		<xsd:sequence>
 			<xsd:element name="LuggageSpotType" type="LuggageSpotTypeEnumeration" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>TYPE OF LUGGAGE SPOTn</xsd:documentation>
+					<xsd:documentation>TYPE OF LUGGAGE SPOT</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element name="HeadroomForLuggage" type="LengthType" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Height avilable for LUGGAGE</xsd:documentation>
+					<xsd:documentation>Height available for LUGGAGE</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element name="IsLockable" type="xsd:boolean" minOccurs="0">

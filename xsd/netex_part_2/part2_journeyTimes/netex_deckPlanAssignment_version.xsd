@@ -81,7 +81,7 @@
 			</xsd:extension>
 		</xsd:complexContent>
 	</xsd:complexType>
-	<xsd:element name="DeckPlanAssignment" substitutionGroup="Assignment_">
+	<xsd:element name="DeckPlanAssignment" substitutionGroup="Assignment_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>The allocation of a DECK PLAN to all or part of a specific VEHICLE JOURNEY and /or VEHICLE TYPE and/or TRAIN ELEMENT. +v2.0</xsd:documentation>
 		</xsd:annotation>
@@ -104,7 +104,7 @@
 							<xsd:group ref="DeckPlanAssignmentGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="DeckPlanAssignmentIdType">
+					<xsd:attribute name="id" type="DeckPlanAssignmentIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of DECK PLAN ASSIGNMENT.</xsd:documentation>
 						</xsd:annotation>
@@ -135,7 +135,7 @@
 			<xsd:group ref="DeckPlanAssignToServiceJourneyGroup"/>
 			<xsd:element name="configurationConditions" type="validityConditionRefs_RelStructure" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Validity coniditions in effect for JOURNEY or JOURNEY PART.</xsd:documentation>
+					<xsd:documentation>Validity conditions in effect for JOURNEY or JOURNEY PART.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 		</xsd:sequence>

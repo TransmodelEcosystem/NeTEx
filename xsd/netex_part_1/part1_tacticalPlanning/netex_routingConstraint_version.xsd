@@ -75,7 +75,7 @@ Rail transport, Roads and Road transport
 				</Date>
 				<Date><Modified>2011-02-05</Modified>Name Space changes
 				</Date>
-				<Date><Modified>2023-12-13</Modified>#391 https://github.com/NeTEx-CEN/NeTEx/issues/391
+				<Date><Modified>2023-12-13</Modified>#391 https://github.com/TransmodelEcosystem/NeTEx/issues/391
 					           Enhancements: Add constraints of LINE to SERVICE EXCLUSION
 					           Add constraints of LINE DIRECTION to ROUTING CONSTRAINT ZONE.
 				</Date>
@@ -120,7 +120,7 @@ Rail transport, Roads and Road transport
 		</xsd:appinfo>
 		<xsd:documentation>NeTEX: ROUTING CONSTRAINT types.</xsd:documentation>
 	</xsd:annotation>
-	<!-- ===ENTIITY IN VERSION IN FRAME====(Used in SERVICE FRAME)=================================================== -->
+	<!-- ===ENTITY IN VERSION IN FRAME====(Used in SERVICE FRAME)=================================================== -->
 	<xsd:group name="RoutingConstraintInFrameGroup">
 		<xsd:annotation>
 			<xsd:documentation>ROUTING CONSTRAINT related elements in frame.</xsd:documentation>
@@ -184,7 +184,7 @@ Rail transport, Roads and Road transport
 		</xsd:complexContent>
 	</xsd:complexType>
 	<!-- ======================== =============================================== -->
-	<xsd:element name="ServiceExclusion" substitutionGroup="Assignment_">
+	<xsd:element name="ServiceExclusion" substitutionGroup="Assignment_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A constraint on the use of a service. The service, on this specific JOURNEY PATTERN (usually a FTS JOURNEY PATTERN) cannot operate when another (regular) service operates. This may occur only on subpart of the JOURNEY PATTERN, or only on one or some specific SCHEDULED STOP POINTs within the pattern.</xsd:documentation>
 		</xsd:annotation>
@@ -207,7 +207,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="ServiceExclusionGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="ServiceExclusionIdType"/>
+					<xsd:attribute name="id" type="ServiceExclusionIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -257,7 +257,7 @@ Rail transport, Roads and Road transport
 		</xsd:sequence>
 	</xsd:group>
 	<!-- ======================================================================= -->
-	<xsd:element name="TransferRestriction" substitutionGroup="Assignment_">
+	<xsd:element name="TransferRestriction" substitutionGroup="Assignment_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A CONSTRAINT that can be applied on a CONNECTION or INTERCHANGE between two SCHEDULED STOP POINT, preventing or forbidding the passenger to use it.</xsd:documentation>
 		</xsd:annotation>
@@ -280,7 +280,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="TransferRestrictionGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="TransferRestrictionIdType" use="optional">
+					<xsd:attribute name="id" type="TransferRestrictionIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of ENTITY.</xsd:documentation>
 						</xsd:annotation>
@@ -357,7 +357,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="RoutingConstraintZoneGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="RoutingConstraintZoneIdType" use="optional">
+					<xsd:attribute name="id" type="RoutingConstraintZoneIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of ENTITY.</xsd:documentation>
 						</xsd:annotation>

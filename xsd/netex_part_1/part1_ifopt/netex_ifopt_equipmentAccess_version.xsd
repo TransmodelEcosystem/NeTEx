@@ -221,7 +221,7 @@ Rail transport, Roads and Road transport
 							</xsd:group>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="RoughSurfaceIdType"/>
+					<xsd:attribute name="id" type="RoughSurfaceIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -293,7 +293,7 @@ Rail transport, Roads and Road transport
 							</xsd:group>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="PlaceLightingIdType"/>
+					<xsd:attribute name="id" type="PlaceLightingIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -467,7 +467,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="EscalatorGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="EscalatorEquipmentIdType"/>
+					<xsd:attribute name="id" type="EscalatorEquipmentIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -546,7 +546,7 @@ Rail transport, Roads and Road transport
 						</xsd:sequence>
 						<xsd:group ref="StaircaseGroup"/>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="StaircaseEquipmentIdType"/>
+					<xsd:attribute name="id" type="StaircaseEquipmentIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -611,7 +611,7 @@ Rail transport, Roads and Road transport
 	</xsd:complexType>
 	<xsd:element name="StairFlight" substitutionGroup="VersionedChild">
 		<xsd:annotation>
-			<xsd:documentation>SAn individual flight of a STAIR CASE.</xsd:documentation>
+			<xsd:documentation>An individual flight of a STAIR CASE.</xsd:documentation>
 		</xsd:annotation>
 		<xsd:complexType>
 			<xsd:complexContent>
@@ -629,7 +629,7 @@ Rail transport, Roads and Road transport
 							</xsd:element>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="StairFlighttIdType"/>
+					<xsd:attribute name="id" type="StairFlighttIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -702,7 +702,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="TravelatorGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="TravelatorEquipmentIdType"/>
+					<xsd:attribute name="id" type="TravelatorEquipmentIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -789,7 +789,7 @@ Rail transport, Roads and Road transport
 							</xsd:group>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="LiftEquipmentIdType"/>
+					<xsd:attribute name="id" type="LiftEquipmentIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -892,32 +892,32 @@ Rail transport, Roads and Road transport
 		<xsd:sequence>
 			<xsd:element name="CallButtonHeight" type="LengthType" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Height of call button from ground.</xsd:documentation>
+					<xsd:documentation>Height of call button from ground (outside the cabin).</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element name="DirectionButtonHeight" type="LengthType" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Height of direction call button from ground.</xsd:documentation>
+					<xsd:documentation>Height of direction call button from ground (outside the cabin).</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element name="RaisedButtons" type="xsd:boolean" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Whether buttons are raised.</xsd:documentation>
+					<xsd:documentation>Whether buttons are raised (inside and outside the cabin).</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element name="BrailleButtons" type="xsd:boolean" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Whether buttons have braille.</xsd:documentation>
+					<xsd:documentation>Whether buttons have braille (inside and outside the cabin).</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element name="TactileGroundFloorButton" type="xsd:boolean" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Indicates whether there is a tactile marker on the go to ground floor button. +v1.1</xsd:documentation>
+					<xsd:documentation>Indicates whether there is a tactile marker on the go to ground floor button (inside the cabin). +v1.1</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element name="GroundMarkAlignedWithButton" type="xsd:boolean" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Indicates a tactile marker on floor under the buttons (or aligned with) +v1.1 .</xsd:documentation>
+					<xsd:documentation>Indicates a tactile marker on the floor under, or aligned with, the buttons (outside the cabin). +v1.1</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 		</xsd:sequence>
@@ -969,7 +969,7 @@ Rail transport, Roads and Road transport
 			</xsd:element>
 			<xsd:element name="AccousticAnnouncements" type="xsd:boolean" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>DEPRECATED - Spelling correction renamed to audio announcements. THis value will be dropped at - so</xsd:documentation>
+					<xsd:documentation>DEPRECATED - Spelling correction renamed to audio announcements. THIS value will be dropped at - so</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element name="ReachedFloorAnnouncement" type="ReachedFloorAnnouncementEnumeration" default="visual" minOccurs="0">
@@ -1032,7 +1032,7 @@ Rail transport, Roads and Road transport
 							</xsd:group>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="LiftCallEquipmentIdType"/>
+					<xsd:attribute name="id" type="LiftCallEquipmentIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -1048,7 +1048,7 @@ Rail transport, Roads and Road transport
 	</xsd:complexType>
 	<xsd:group name="LiftCallEquipmentGroup">
 		<xsd:annotation>
-			<xsd:documentation>Elements for LIFT call EQUIPMENT type.</xsd:documentation>
+			<xsd:documentation>Elements for LIFT call EQUIPMENT type, outside the cabin and specific to a floor.</xsd:documentation>
 		</xsd:annotation>
 		<xsd:sequence>
 			<xsd:element name="CallButtonHeight" type="LengthType" minOccurs="0">
@@ -1068,7 +1068,7 @@ Rail transport, Roads and Road transport
 			</xsd:element>
 			<xsd:element name="GroundMarkAlignedWithButton" type="xsd:boolean" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Indicates a tactile marker on floor under the buttons (or aligned with).</xsd:documentation>
+					<xsd:documentation>Indicates a tactile marker on floor under the buttons (or aligned with). +v1.1</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element name="AudioAnnouncements" type="xsd:boolean" minOccurs="0">
@@ -1078,7 +1078,7 @@ Rail transport, Roads and Road transport
 			</xsd:element>
 			<xsd:element name="MagneticInductionLoop" type="xsd:boolean" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Indicates existence of a magnetic induction loop.</xsd:documentation>
+					<xsd:documentation>Indicates existence of a magnetic induction loop. +v1.1</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element name="DoorOrientation" type="CompassBearing8Enumeration" minOccurs="0" maxOccurs="2">
@@ -1126,7 +1126,7 @@ Rail transport, Roads and Road transport
 							</xsd:group>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="RampEquipmentIdType"/>
+					<xsd:attribute name="id" type="RampEquipmentIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -1145,7 +1145,7 @@ Rail transport, Roads and Road transport
 	</xsd:complexType>
 	<xsd:group name="RampEquipmentGroup">
 		<xsd:annotation>
-			<xsd:documentation>Elements for RAMP EQUIPMEN/</xsd:documentation>
+			<xsd:documentation>Elements for RAMP EQUIPMENT/</xsd:documentation>
 		</xsd:annotation>
 		<xsd:sequence>
 			<xsd:element name="Length" type="LengthType" minOccurs="0">
@@ -1255,7 +1255,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="EntranceEquipmentGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="EntranceEquipmentIdType"/>
+					<xsd:attribute name="id" type="EntranceEquipmentIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -1284,7 +1284,7 @@ Rail transport, Roads and Road transport
 	</xsd:group>
 	<xsd:group name="EntrancePropertiesGroup">
 		<xsd:annotation>
-			<xsd:documentation>Property lements for ENTRANCE EQUIPMENT type.</xsd:documentation>
+			<xsd:documentation>Property elements for ENTRANCE EQUIPMENT type.</xsd:documentation>
 		</xsd:annotation>
 		<xsd:sequence>
 			<xsd:element name="Door" type="xsd:boolean" minOccurs="0">
@@ -1487,7 +1487,7 @@ Rail transport, Roads and Road transport
 							</xsd:group>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="QueueingEquipmentIdType"/>
+					<xsd:attribute name="id" type="QueueingEquipmentIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -1561,7 +1561,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="CrossingEquipmentGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="CrossingEquipmentIdType"/>
+					<xsd:attribute name="id" type="CrossingEquipmentIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>

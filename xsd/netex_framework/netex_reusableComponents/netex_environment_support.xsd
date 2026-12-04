@@ -126,7 +126,7 @@ Rail transport, Roads and Road transport
 			</xsd:element>
 			<xsd:element name="TiltType" type="TiltTypeEnumeration" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Coded value of the maximum tilt. See allowed va;ues. +v1.1</xsd:documentation>
+					<xsd:documentation>Coded value of the maximum tilt. See allowed values. +v1.1</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 		</xsd:sequence>
@@ -451,12 +451,12 @@ Rail transport, Roads and Road transport
 			<xsd:enumeration value="unknown"/>
 			<xsd:enumeration value="true">
 				<xsd:annotation>
-					<xsd:documentation>Value to be used, if covered is used as a "boolean". Equals covered. Depreciated.+v2.0</xsd:documentation>
+					<xsd:documentation>Value to be used, if covered is used as a "boolean". Equals covered. Deprecated. -v2.0</xsd:documentation>
 				</xsd:annotation>
 			</xsd:enumeration>
 			<xsd:enumeration value="false">
 				<xsd:annotation>
-					<xsd:documentation>Value to be used, if covered is used as a "boolean". Equals outdoors. Depreciated. +v2.0</xsd:documentation>
+					<xsd:documentation>Value to be used, if covered is used as a "boolean". Equals outdoors. Deprecated. -v2.0</xsd:documentation>
 				</xsd:annotation>
 			</xsd:enumeration>
 		</xsd:restriction>

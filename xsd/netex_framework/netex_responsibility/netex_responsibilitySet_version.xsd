@@ -67,7 +67,7 @@ Rail transport, Roads and Road transport
 		</xsd:appinfo>
 		<xsd:documentation>RESPONSIBILITY SET types for NeTEx.</xsd:documentation>
 	</xsd:annotation>
-	<!-- ===ENTIITY IN VERSION IN FRAME====Used in SERVICE FRAME)=================================================== -->
+	<!-- ===ENTITY IN VERSION IN FRAME====Used in SERVICE FRAME)=================================================== -->
 	<xsd:complexType name="codespacesInFrame_RelStructure">
 		<xsd:annotation>
 			<xsd:documentation>Type for containment in frame of CODESPACEs.</xsd:documentation>
@@ -134,7 +134,7 @@ Rail transport, Roads and Road transport
 						</xsd:sequence>
 						<xsd:group ref="ResponsibilitySetGroup"/>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="ResponsibilitySetIdType" use="optional">
+					<xsd:attribute name="id" type="ResponsibilitySetIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of RESPONSIBILITY SET.</xsd:documentation>
 						</xsd:annotation>
@@ -202,7 +202,7 @@ Rail transport, Roads and Road transport
 						</xsd:sequence>
 						<xsd:group ref="ResponsibilityRoleGroup"/>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="ResponsibilityRoleIdType" use="optional">
+					<xsd:attribute name="id" type="ResponsibilityRoleIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of RESPONSIBILITY SET.</xsd:documentation>
 						</xsd:annotation>
@@ -236,11 +236,40 @@ Rail transport, Roads and Road transport
 			<xsd:element ref="TypeOfResponsibilityRoleRef" minOccurs="0"/>
 		</xsd:sequence>
 	</xsd:group>
-	<!-- ==== RESPONSIBILITY ROLE ASSIGNEMNT ============================================================ -->
-	<xsd:element name="ResponsibilityRoleAssignment" type="ResponsibilityRoleAssignment_VersionedChildStructure">
+	<!-- ==== RESPONSIBILITY ROLE ASSIGNMENT ============================================================ -->
+	<xsd:element name="ResponsibilityRoleAssignment">
 		<xsd:annotation>
 			<xsd:documentation>Assignment of a specific RESPONSIBILITY ROLE to a specific organisation and/or subdivision.</xsd:documentation>
 		</xsd:annotation>
+		<xsd:complexType>
+			<xsd:complexContent>
+				<xsd:restriction base="ResponsibilityRoleAssignment_VersionedChildStructure">
+					<xsd:sequence>
+						<xsd:sequence>
+							<xsd:group ref="EntityInVersionGroup" minOccurs="0"/>
+						</xsd:sequence>
+						<xsd:sequence>
+							<xsd:group ref="VersionedChildGroup"/>
+						</xsd:sequence>
+						<xsd:sequence>
+							<xsd:element ref="ResponsibilitySetRef" minOccurs="0"/>
+							<xsd:element name="Description" type="MultilingualString" minOccurs="0">
+								<xsd:annotation>
+									<xsd:documentation>Description of RESPONSIBILITY ROLE ASSIGNMENT.</xsd:documentation>
+								</xsd:annotation>
+							</xsd:element>
+							<xsd:group ref="ResponsibilityRolesGroup"/>
+							<xsd:group ref="ResponsiblePartiesGroup">
+								<xsd:annotation>
+									<xsd:documentation>Identification of holder of responsibility. May be specified to different levels of specificity.</xsd:documentation>
+								</xsd:annotation>
+							</xsd:group>
+						</xsd:sequence>
+					</xsd:sequence>
+					<xsd:attribute name="id" type="ResponsibilityRoleAssignmentIdType" use="required"/>
+				</xsd:restriction>
+			</xsd:complexContent>
+		</xsd:complexType>
 	</xsd:element>
 	<xsd:complexType name="ResponsibilityRoleAssignment_VersionedChildStructure">
 		<xsd:annotation>
@@ -344,7 +373,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="TypeOfValueGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="ResponsibilityRoleIdType" use="optional">
+					<xsd:attribute name="id" type="ResponsibilityRoleIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of ENTITY.</xsd:documentation>
 						</xsd:annotation>

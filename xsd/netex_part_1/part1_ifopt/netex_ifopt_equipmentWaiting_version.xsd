@@ -75,7 +75,7 @@ Rail transport, Roads and Road transport
 			<xsd:element ref="TrolleyStandEquipment" minOccurs="0"/>
 			<xsd:element ref="WaitingRoomEquipment" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Specialisation of WAITING EQUIPMENTfor waiting rooms, classified by TYPE OF WAITING ROOM.</xsd:documentation>
+					<xsd:documentation>Specialisation of WAITING EQUIPMENT for waiting rooms, classified by TYPE OF WAITING ROOM.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 		</xsd:sequence>
@@ -95,7 +95,7 @@ Rail transport, Roads and Road transport
 		</xsd:complexContent>
 	</xsd:complexType>
 	<!-- ======================================================================= -->
-	<xsd:element name="LuggageLockerEquipment" abstract="true" substitutionGroup="SiteEquipment">
+	<xsd:element name="LuggageLockerEquipment" abstract="false" substitutionGroup="SiteEquipment">
 		<xsd:annotation>
 			<xsd:documentation>Specialisation of SITE EQUIPMENT for LUGGAGE LOCKERs.</xsd:documentation>
 		</xsd:annotation>
@@ -116,7 +116,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="LuggageLockerEquipmentGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="LuggageLockerIdType" use="optional">
+					<xsd:attribute name="id" type="LuggageLockerIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of ENTITY.</xsd:documentation>
 						</xsd:annotation>
@@ -139,7 +139,7 @@ Rail transport, Roads and Road transport
 	</xsd:complexType>
 	<xsd:group name="LuggageLockerEquipmentGroup">
 		<xsd:annotation>
-			<xsd:documentation>Eements for Luggage Locker EQUIPMENT type.</xsd:documentation>
+			<xsd:documentation>Elements for Luggage Locker EQUIPMENT type.</xsd:documentation>
 		</xsd:annotation>
 		<xsd:sequence>
 			<xsd:element name="NumberOfLockers" type="xsd:integer" minOccurs="0">
@@ -210,7 +210,7 @@ Rail transport, Roads and Road transport
 							</xsd:group>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="WaitingEquipmentIdType" use="optional">
+					<xsd:attribute name="id" type="WaitingEquipmentIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of ENTITY.</xsd:documentation>
 						</xsd:annotation>
@@ -287,7 +287,7 @@ Rail transport, Roads and Road transport
 			</xsd:element>
 			<xsd:element name="AirConditioned" type="xsd:boolean" default="false" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Whether shelter has air conditioining.</xsd:documentation>
+					<xsd:documentation>Whether shelter has air conditioning.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 		</xsd:sequence>
@@ -321,7 +321,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="WaitingRoomGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="WaitingRoomEquipmentIdType" use="optional">
+					<xsd:attribute name="id" type="WaitingRoomEquipmentIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of ENTITY.</xsd:documentation>
 						</xsd:annotation>
@@ -387,7 +387,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="TrolleyStandGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="TrolleyStandEquipmentIdType" use="optional">
+					<xsd:attribute name="id" type="TrolleyStandEquipmentIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of ENTITY.</xsd:documentation>
 						</xsd:annotation>
@@ -464,7 +464,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="ShelterEquipmentGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="ShelterEquipmentIdType" use="optional">
+					<xsd:attribute name="id" type="ShelterEquipmentIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of ENTITY.</xsd:documentation>
 						</xsd:annotation>
@@ -531,7 +531,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="SeatingEquipmentGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="SeatingEquipmentIdType" use="optional">
+					<xsd:attribute name="id" type="SeatingEquipmentIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of ENTITY.</xsd:documentation>
 						</xsd:annotation>

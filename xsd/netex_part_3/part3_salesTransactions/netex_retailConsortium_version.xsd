@@ -68,7 +68,7 @@ Rail transport, Roads and Road transport
 		</xsd:appinfo>
 		<xsd:documentation>NeTEx: RETAIL CONSORTIUM types.</xsd:documentation>
 	</xsd:annotation>
-	<!-- ===ENTIITY IN VERSION IN FRAME====Used in SERVICE FRAME)=================================================== -->
+	<!-- ===ENTITY IN VERSION IN FRAME====Used in SERVICE FRAME)=================================================== -->
 	<xsd:group name="RetailConsortiumInFrameGroup">
 		<xsd:annotation>
 			<xsd:documentation>Elements for RETAIL CONSORTIUM in Frame.</xsd:documentation>
@@ -129,7 +129,7 @@ Rail transport, Roads and Road transport
 			</xsd:extension>
 		</xsd:complexContent>
 	</xsd:complexType>
-	<xsd:element name="RetailConsortium" substitutionGroup="Organisation_">
+	<xsd:element name="RetailConsortium" substitutionGroup="Organisation_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A group of ORGANISATIONs formally incorporated as a retailer of fare products.</xsd:documentation>
 		</xsd:annotation>
@@ -154,7 +154,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="RetailConsortiumGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="RetailConsortiumIdType" use="optional">
+					<xsd:attribute name="id" type="RetailConsortiumIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of RETAIL CONSORTIUM.</xsd:documentation>
 						</xsd:annotation>
@@ -238,7 +238,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="RetailDeviceGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="RetailDeviceIdType" use="optional">
+					<xsd:attribute name="id" type="RetailDeviceIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of RETAIL DEVICE.</xsd:documentation>
 						</xsd:annotation>
@@ -269,7 +269,7 @@ Rail transport, Roads and Road transport
 					<xsd:documentation>Status of Retail device.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
-			<xsd:element ref="OrganisationRef_" minOccurs="0"/>
+			<xsd:element ref="OrganisationRef_Dummy" minOccurs="0"/>
 			<xsd:element ref="TypeOfRetailDeviceRef" minOccurs="0"/>
 		</xsd:sequence>
 	</xsd:group>
@@ -313,13 +313,13 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="TypeOfValueGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="TypeOfRetailDeviceIdType"/>
+					<xsd:attribute name="id" type="TypeOfRetailDeviceIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
 	</xsd:element>
 	<!-- ====CUSTOMER SECURITY LISTING ======================================== -->
-	<xsd:element name="RetailDeviceSecurityListing" substitutionGroup="SecurityListing_">
+	<xsd:element name="RetailDeviceSecurityListing" substitutionGroup="SecurityListing_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A listing of a RETAIL DEVICE on a sSECURITY LIST.</xsd:documentation>
 		</xsd:annotation>
@@ -344,7 +344,7 @@ Rail transport, Roads and Road transport
 							</xsd:group>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="RetailDeviceSecurityListingIdType" use="optional">
+					<xsd:attribute name="id" type="RetailDeviceSecurityListingIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of RETAIL DEVICE SECURITY LISTING.</xsd:documentation>
 						</xsd:annotation>

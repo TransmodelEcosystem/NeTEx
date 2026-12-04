@@ -70,7 +70,7 @@ Rail transport, Roads and Road transport
 		</xsd:appinfo>
 		<xsd:documentation>NeTEX FARE STRUCTURE ELEMENT types.</xsd:documentation>
 	</xsd:annotation>
-	<!-- ===ENTIITY IN VERSION IN FRAME==== ================================================== -->
+	<!-- ===ENTITY IN VERSION IN FRAME==== ================================================== -->
 	<xsd:group name="FareFactorsInFrameGroup">
 		<xsd:annotation>
 			<xsd:documentation>Fare factors in FRAME.</xsd:documentation>
@@ -100,7 +100,7 @@ Rail transport, Roads and Road transport
 	</xsd:group>
 	<xsd:complexType name="fareStructureElementsInFrame_RelStructure">
 		<xsd:annotation>
-			<xsd:documentation>Type for containment in frame of FARE STUCTURE ELEMENTs.</xsd:documentation>
+			<xsd:documentation>Type for containment in frame of FARE STRUCTURE ELEMENTs.</xsd:documentation>
 		</xsd:annotation>
 		<xsd:complexContent>
 			<xsd:extension base="frameContainmentStructure">
@@ -141,7 +141,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="TariffGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="TariffIdType"/>
+					<xsd:attribute name="id" type="TariffIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -199,7 +199,7 @@ Rail transport, Roads and Road transport
 			</xsd:element>
 			<xsd:element name="alternativeNames" type="alternativeNames_RelStructure" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>ATERNATIVE NAMEs for TARIFF.</xsd:documentation>
+					<xsd:documentation>ALTERNATIVE NAMEs for TARIFF.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element name="Description" type="MultilingualString" minOccurs="0">
@@ -227,7 +227,7 @@ Rail transport, Roads and Road transport
 			<xsd:element ref="TypeOfTariffRef" minOccurs="0"/>
 			<xsd:element name="TariffBasis" type="TariffBasisEnumeration" default="route" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Classification of Tariff Butasis. Defaut is Route (Tap TSI)</xsd:documentation>
+					<xsd:documentation>Classification of TariffBasis. Default is Route (Tap TSI).</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element name="ReturnFareTwiceSingle" type="xsd:boolean" default="true" minOccurs="0">
@@ -242,7 +242,7 @@ Rail transport, Roads and Road transport
 			<xsd:documentation>Calculation Elements for TARIFF.</xsd:documentation>
 		</xsd:annotation>
 		<xsd:choice>
-			<xsd:element ref="OrganisationRef_"/>
+			<xsd:element ref="OrganisationRef_Dummy"/>
 			<xsd:element ref="GroupOfOperatorsRef"/>
 		</xsd:choice>
 	</xsd:group>
@@ -371,8 +371,8 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="TypeOfValueGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="TypeOfTariffIdType"/>
-					<xsd:attribute name="nameOfClassifiedEntityClass" type="NameOfClass" use="optional" fixed="Tariff">
+					<xsd:attribute name="id" type="TypeOfTariffIdType" use="required"/>
+					<xsd:attribute name="nameOfClassifiedEntityClass" type="NameOfClass" use="optional">
 						<xsd:annotation>
 							<xsd:documentation>Name of Class of the ENTITY. Allows reflection. Fixed for each ENTITY type.</xsd:documentation>
 						</xsd:annotation>
@@ -428,7 +428,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="FareStructureElementGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="FareStructureElementIdType"/>
+					<xsd:attribute name="id" type="FareStructureElementIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -476,7 +476,7 @@ Rail transport, Roads and Road transport
 	</xsd:group>
 	<xsd:group name="FareStructureElementFactorGroup">
 		<xsd:annotation>
-			<xsd:documentation>FARE STRCUTURE FACTOR Elements for a FARE STRUCTURE ELEMENT.</xsd:documentation>
+			<xsd:documentation>FARE STRUCTURE FACTOR elements for a FARE STRUCTURE ELEMENT.</xsd:documentation>
 		</xsd:annotation>
 		<xsd:sequence>
 			<xsd:choice minOccurs="0">
@@ -570,7 +570,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="FareStructureElementInSequenceGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="FareStructureElementInSequenceIdType" use="optional"/>
+					<xsd:attribute name="id" type="FareStructureElementInSequenceIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -611,12 +611,12 @@ Rail transport, Roads and Road transport
 							<xsd:documentation>A set of all possible price features of a FARE STRUCTURE ELEMENT: default total price, discount in value or percentage etc.</xsd:documentation>
 						</xsd:annotation>
 					</xsd:element>
-					<xsd:element ref="CellRef_"/>
+					<xsd:element ref="CellRef_Dummy"/>
 				</xsd:choice>
 			</xsd:extension>
 		</xsd:complexContent>
 	</xsd:complexType>
-	<xsd:element name="FareStructureElementPrice" substitutionGroup="FarePrice_">
+	<xsd:element name="FareStructureElementPrice" substitutionGroup="FarePrice_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A set of all possible price features of a FARE STRUCTURE ELEMENT: default total price, discount in value or percentage etc.</xsd:documentation>
 		</xsd:annotation>
@@ -634,7 +634,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="FareStructureElementPriceGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="FareStructureElementPriceIdType"/>
+					<xsd:attribute name="id" type="FareStructureElementPriceIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -679,7 +679,7 @@ Rail transport, Roads and Road transport
 						</xsd:sequence>
 						<xsd:sequence/>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="TypeOfFareStructureElementIdType"/>
+					<xsd:attribute name="id" type="TypeOfFareStructureElementIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
