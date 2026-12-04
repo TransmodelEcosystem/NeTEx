@@ -77,7 +77,7 @@
 			</xsd:extension>
 		</xsd:complexContent>
 	</xsd:complexType>
-	<xsd:element name="DeckEntranceAssignment" substitutionGroup="PassengerBoardingPositionAssignment_">
+	<xsd:element name="DeckEntranceAssignment" substitutionGroup="PassengerBoardingPositionAssignment_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>The association of a DECK ENTRANCE of a VEHICLE's DECK PLAN with a TRAIN and TRAIN COMPONENT and a specific STOP PLACE, QUAY and possibly BOARDING POSITION. NOTE: may indicate which side of VEHICLE door is. +v2.0</xsd:documentation>
 		</xsd:annotation>
@@ -106,7 +106,7 @@
 							<xsd:group ref="DeckEntranceAssignmentGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="deckEntranceAssignmentIdType">
+					<xsd:attribute name="id" type="deckEntranceAssignmentIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of DECK ENTRANCE ASSIGNMENT.</xsd:documentation>
 						</xsd:annotation>
@@ -177,7 +177,7 @@
 							<xsd:group ref="TrainComponentStopAssignmentGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="TrainComponentStopAssignmentIdType">
+					<xsd:attribute name="id" type="TrainComponentStopAssignmentIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of TRAIN COMPONENT STOP ASSIGNMENT.</xsd:documentation>
 						</xsd:annotation>

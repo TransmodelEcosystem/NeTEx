@@ -65,7 +65,7 @@ Rail transport, Roads and Road transport
 	</xsd:annotation>
 	<!--CLOSE COUPLED WITH ServicePattern_version-->
 	<!-- ======================================================================= -->
-	<!-- ===ENTIITY IN VERSION IN FRAME====(Used in SERVICE FRAME)=================================================== -->
+	<!-- ===ENTITY IN VERSION IN FRAME====(Used in SERVICE FRAME)=================================================== -->
 	<xsd:group name="JourneyPatternInFrameGroup">
 		<xsd:annotation>
 			<xsd:documentation>Elements for a JOURNEY PATTERN in a frame.</xsd:documentation>
@@ -85,18 +85,18 @@ Rail transport, Roads and Road transport
 		<xsd:complexContent>
 			<xsd:extension base="containmentAggregationStructure">
 				<xsd:sequence>
-					<xsd:element ref="JourneyPattern_" maxOccurs="unbounded"/>
+					<xsd:element ref="JourneyPattern_Dummy" maxOccurs="unbounded"/>
 				</xsd:sequence>
 			</xsd:extension>
 		</xsd:complexContent>
 	</xsd:complexType>
 	<!-- ===Journey Pattern===================================================== -->
-	<xsd:element name="JourneyPattern_" type="LinkSequence_VersionStructure" abstract="true" substitutionGroup="LinkSequence">
+	<xsd:element name="JourneyPattern_Dummy" type="LinkSequence_VersionStructure" abstract="true" substitutionGroup="LinkSequence">
 		<xsd:annotation>
 			<xsd:documentation>Dummy Supertype for JOURNEY PATTERN.</xsd:documentation>
 		</xsd:annotation>
 	</xsd:element>
-	<xsd:element name="JourneyPattern" substitutionGroup="JourneyPattern_">
+	<xsd:element name="JourneyPattern" substitutionGroup="JourneyPattern_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>An ordered list of SCHEDULED STOP POINTs and TIMING POINTs on a single ROUTE, describing the pattern of working for public transport vehicles. A JOURNEY PATTERN may pass through the same POINT more than once. The first point of a JOURNEY PATTERN is the origin. The last point is the destination.</xsd:documentation>
 		</xsd:annotation>
@@ -117,7 +117,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="JourneyPatternGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="JourneyPatternIdType"/>
+					<xsd:attribute name="id" type="JourneyPatternIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -234,7 +234,7 @@ Rail transport, Roads and Road transport
 		</xsd:sequence>
 	</xsd:group>
 	<!-- ======================================================================= -->
-	<xsd:element name="DeadRunJourneyPattern" substitutionGroup="JourneyPattern_">
+	<xsd:element name="DeadRunJourneyPattern" substitutionGroup="JourneyPattern_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A JOURNEY PATTERN to be used for DEAD RUNs.</xsd:documentation>
 		</xsd:annotation>
@@ -255,7 +255,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="JourneyPatternGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="DeadRunJourneyPatternIdType"/>
+					<xsd:attribute name="id" type="DeadRunJourneyPatternIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -304,7 +304,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="PointInJourneyPatternGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="PointInJourneyPatternIdType"/>
+					<xsd:attribute name="id" type="PointInJourneyPatternIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -406,7 +406,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="LinkInJourneyPatternGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="LinkInSequenceIdType" use="optional">
+					<xsd:attribute name="id" type="LinkInSequenceIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of ENTITY.</xsd:documentation>
 						</xsd:annotation>
@@ -475,7 +475,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="TypeOfValueGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="TypeOfJourneyPatternIdType"/>
+					<xsd:attribute name="id" type="TypeOfJourneyPatternIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>

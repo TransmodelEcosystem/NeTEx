@@ -98,7 +98,7 @@ Rail transport, Roads and Road transport
 			</xsd:element>
 		</xsd:sequence>
 	</xsd:group>
-	<!-- ===ENTIITY IN VERSION IN FRAME====(Used in SERVICE FRAME)======================= -->
+	<!-- ===ENTITY IN VERSION IN FRAME====(Used in SERVICE FRAME)======================= -->
 	<xsd:group name="VehicleTypeInFrameGroup">
 		<xsd:annotation>
 			<xsd:documentation>Elements for a VEHICLE TYPEs in frame.</xsd:documentation>
@@ -118,7 +118,7 @@ Rail transport, Roads and Road transport
 		<xsd:complexContent>
 			<xsd:extension base="containmentAggregationStructure">
 				<xsd:choice minOccurs="0">
-					<xsd:element ref="TransportType_DummyType" maxOccurs="unbounded"/>
+					<xsd:element ref="TransportType_Dummy" maxOccurs="unbounded"/>
 				</xsd:choice>
 			</xsd:extension>
 		</xsd:complexContent>
@@ -168,12 +168,12 @@ Rail transport, Roads and Road transport
 		</xsd:complexContent>
 	</xsd:complexType>
 	<!-- =======TRAIN ======================================================= -->
-	<xsd:element name="Train_DummyType" type="DataManagedObjectStructure" abstract="true" substitutionGroup="TransportType_DummyType">
+	<xsd:element name="Train_Dummy" type="DataManagedObjectStructure" abstract="true" substitutionGroup="TransportType_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>Dummy type to work around SG limitations</xsd:documentation>
 		</xsd:annotation>
 	</xsd:element>
-	<xsd:element name="Train" substitutionGroup="Train_DummyType">
+	<xsd:element name="Train" substitutionGroup="Train_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A vehicle composed of TRAIN ELEMENTs in a certain order, i.e. of wagons assembled together and propelled by a locomotive or one of the wagons.</xsd:documentation>
 		</xsd:annotation>
@@ -195,7 +195,7 @@ Rail transport, Roads and Road transport
 						</xsd:sequence>
 						<xsd:group ref="TrainGroup"/>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="TrainIdType"/>
+					<xsd:attribute name="id" type="TrainIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -226,7 +226,7 @@ Rail transport, Roads and Road transport
 	<!-- ====== TRAIN SIZE ====================================================== -->
 	<xsd:element name="TrainSize" type="TrainSizeStructure">
 		<xsd:annotation>
-			<xsd:documentation>Requirements for TRAIN SIZe.</xsd:documentation>
+			<xsd:documentation>Requirements for TRAIN SIZE.</xsd:documentation>
 		</xsd:annotation>
 	</xsd:element>
 	<xsd:complexType name="TrainSizeStructure">
@@ -247,7 +247,7 @@ Rail transport, Roads and Road transport
 		</xsd:sequence>
 	</xsd:complexType>
 	<!-- ====== COMPOUND TRAIN ==================================================== -->
-	<xsd:element name="CompoundTrain" substitutionGroup="TransportType_DummyType">
+	<xsd:element name="CompoundTrain" substitutionGroup="TransportType_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A vehicle composed of COMPOUND TRAIN ELEMENTs in a certain order, i.e. of wagons assembled together and propelled by a locomotive or one of the wagons.</xsd:documentation>
 		</xsd:annotation>
@@ -269,7 +269,7 @@ Rail transport, Roads and Road transport
 						</xsd:sequence>
 						<xsd:group ref="CompoundTrainGroup"/>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="CompoundTrainIdType"/>
+					<xsd:attribute name="id" type="CompoundTrainIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -297,9 +297,9 @@ Rail transport, Roads and Road transport
 		</xsd:sequence>
 	</xsd:group>
 	<!-- ====== TRAIN ELEMENT =================================================== -->
-	<xsd:element name="TrainElementType_DummyType" substitutionGroup="DataManagedObject">
+	<xsd:element name="TrainElementType_Dummy" substitutionGroup="DataManagedObject">
 		<xsd:annotation>
-			<xsd:documentation> Dummy Tpe for Train Element substitution</xsd:documentation>
+			<xsd:documentation> Dummy Type for Train Element substitution</xsd:documentation>
 		</xsd:annotation>
 		<xsd:complexType>
 			<xsd:complexContent>
@@ -312,7 +312,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="DataManagedObjectGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="TrainElementTypeIdType" use="optional">
+					<xsd:attribute name="id" type="TrainElementTypeIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of ENTITY.</xsd:documentation>
 						</xsd:annotation>
@@ -323,7 +323,7 @@ Rail transport, Roads and Road transport
 	</xsd:element>
 	<xsd:element name="TrainElement" substitutionGroup="DataManagedObject">
 		<xsd:annotation>
-			<xsd:documentation> According to Transmodel 6.2 This shoud really be called TRAIN ELEMENT TYPE and be abstract . Use as concrete element DEPRECATED - use more specific TRAILING ELEMENT TYPE or TRACTIVE ELEMENT TYPE subtypes, Shoul dbe renmaed and removed in V3.0</xsd:documentation>
+			<xsd:documentation>According to Transmodel v6.2, this should really be called TRAIN ELEMENT TYPE and be abstract . Use as concrete element DEPRECATED. Instead, use more specific TRAILING ELEMENT TYPE or TRACTIVE ELEMENT TYPE subtypes. Note: should be renamed and removed in v3.0</xsd:documentation>
 		</xsd:annotation>
 		<xsd:complexType>
 			<xsd:complexContent>
@@ -339,7 +339,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="TrainElementTypeGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="TrainElementTypeIdType"/>
+					<xsd:attribute name="id" type="TrainElementTypeIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -447,7 +447,7 @@ Rail transport, Roads and Road transport
 				</xsd:element>
 				<xsd:element name="TrainElementType" type="TrainElementTypeTypeEnumeration" minOccurs="0">
 					<xsd:annotation>
-						<xsd:documentation>Type of TRAIN ELEMENT. DEPRECATED 2.0 Renamed to TYPE OF TRAIN ELEMENG TYPE</xsd:documentation>
+						<xsd:documentation>Type of TRAIN ELEMENT. DEPRECATED 2.0 Renamed to TYPE OF TRAIN ELEMENT TYPE</xsd:documentation>
 					</xsd:annotation>
 				</xsd:element>
 			</xsd:choice>
@@ -487,7 +487,7 @@ Rail transport, Roads and Road transport
 						</xsd:sequence>
 						<xsd:group ref="TrainComponentGroup"/>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="TrainComponentIdType"/>
+					<xsd:attribute name="id" type="TrainComponentIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -618,8 +618,8 @@ Rail transport, Roads and Road transport
 						<xsd:documentation>Reference to a TRAIN.</xsd:documentation>
 					</xsd:annotation>
 				</xsd:element>
-				<xsd:element ref="Train_DummyType"/>
-				<xsd:element ref="TrainElementType_DummyType"/>
+				<xsd:element ref="Train_Dummy"/>
+				<xsd:element ref="TrainElementType_Dummy"/>
 			</xsd:choice>
 			<xsd:element name="Label" type="MultilingualString" minOccurs="0">
 				<xsd:annotation>

@@ -220,8 +220,8 @@
 							<Name>Strech limo</Name>
 							<ReversingDirection>true</ReversingDirection>
 							<SelfPropelled>true</SelfPropelled>
-							<PropulsionType>combustion electric</PropulsionType>
-							<FuelType>petrol battery</FuelType>
+							<PropulsionTypes>combustion electric</PropulsionTypes>
+							<FuelTypes>petrol battery</FuelTypes>
 							<TransportMode>selfDrive</TransportMode>
 							<PassengerCapacity version="any" id="stretch_limo">
 								<SeatingCapacity>7</SeatingCapacity>
@@ -588,11 +588,21 @@
 						<VehiclePoolingMeetingPlace version="any" id="alphaville_airport_set_down">
 							<Name>Alphaville pick up</Name>
 							<TopographicPlaceRef version="any" ref="belaire"> </TopographicPlaceRef>
-							<QuayRef version="any" ref="alphaville_gare@taxi_set_down"/>
+							<QuayRef version="any" ref="alphaville_aeroport@taxi_set_down"/>
 						</VehiclePoolingMeetingPlace>
 						<VehiclePoolingMeetingPlace version="any" id="alphaville_airport_pick_up">
 							<Name>Alphaville pick up</Name>
 							<TopographicPlaceRef version="any" ref="belaire"> </TopographicPlaceRef>
+							<QuayRef version="any" ref="alphaville_aeroport@taxi_pick_up"/>
+						</VehiclePoolingMeetingPlace>
+						<VehiclePoolingMeetingPlace version="any" id="alphaville_gare_set_down">
+							<Name>Alphaville gare pick up</Name>
+							<TopographicPlaceRef version="any" ref="alphaville"> </TopographicPlaceRef>
+							<QuayRef version="any" ref="alphaville_gare@taxi_set_down"/>
+						</VehiclePoolingMeetingPlace>
+						<VehiclePoolingMeetingPlace version="any" id="alphaville_gare_pick_up">
+							<Name>Alphaville gare pick up</Name>
+							<TopographicPlaceRef version="any" ref="alphaville"> </TopographicPlaceRef>
 							<QuayRef version="any" ref="alphaville_gare@taxi_pick_up"/>
 						</VehiclePoolingMeetingPlace>
 					</vehicleMeetingPlaces>

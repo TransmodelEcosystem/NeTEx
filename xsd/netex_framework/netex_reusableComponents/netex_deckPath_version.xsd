@@ -70,7 +70,7 @@ Rail transport, Roads and Road transport
 	<!-- ============================================== -->
 	<xsd:group name="DeckPathGroup">
 		<xsd:annotation>
-			<xsd:documentation>Deck Path elemenst fro DECK</xsd:documentation>
+			<xsd:documentation>Deck Path elements for DECK</xsd:documentation>
 		</xsd:annotation>
 		<xsd:sequence>
 			<xsd:element name="deckPathJunctions" type="deckPathJunctionRefs_RelStructure" minOccurs="0">
@@ -134,7 +134,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="DeckPathLinkGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="DeckGenericPathLinkIdType" use="optional">
+					<xsd:attribute name="id" type="DeckGenericPathLinkIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of ENTITY.</xsd:documentation>
 						</xsd:annotation>
@@ -264,7 +264,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="DeckPathJunctionGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="DeckPathJunctionIdType" use="optional"/>
+					<xsd:attribute name="id" type="DeckPathJunctionIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -347,7 +347,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="DeckPlaceInSequenceGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="DeckPlaceInSequenceIdType" use="optional">
+					<xsd:attribute name="id" type="DeckPlaceInSequenceIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of ENTITY.</xsd:documentation>
 						</xsd:annotation>
@@ -428,7 +428,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="DeckNavigationPathGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="DeckNavigationPathIdType" use="optional">
+					<xsd:attribute name="id" type="DeckNavigationPathIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of ENTITY.</xsd:documentation>
 						</xsd:annotation>
@@ -499,7 +499,7 @@ Rail transport, Roads and Road transport
 	<!-- ======================================================================= -->
 	<xsd:group name="DeckElementPropertiesGroup">
 		<xsd:annotation>
-			<xsd:documentation>Detailed properties of a DECK ELEMENT, these are simialr to properties of a SITE ELEMENT.</xsd:documentation>
+			<xsd:documentation>Detailed properties of a DECK ELEMENT, these are similar to properties of a SITE ELEMENT.</xsd:documentation>
 		</xsd:annotation>
 		<xsd:sequence>
 			<xsd:group ref="EnvironmentPropertiesGroup"/>
@@ -510,7 +510,7 @@ Rail transport, Roads and Road transport
 			</xsd:element>
 			<xsd:element name="facilities" type="serviceFacilitySets_RelStructure" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Facilities available at SITe.</xsd:documentation>
+					<xsd:documentation>Facilities available at SITE.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 		</xsd:sequence>

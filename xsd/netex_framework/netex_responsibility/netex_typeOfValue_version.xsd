@@ -171,7 +171,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="ValueSetGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="ValueSetIdType"/>
+					<xsd:attribute name="id" type="ValueSetIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -226,7 +226,7 @@ Rail transport, Roads and Road transport
 	</xsd:element>
 	<xsd:complexType name="TypeOfEntity_VersionStructure">
 		<xsd:annotation>
-			<xsd:documentation>Type for a TYPE OFENTITY. Abstract supertype used to define open classifications of value types.</xsd:documentation>
+			<xsd:documentation>Type for a TYPE OF ENTITY. Abstract supertype used to define open classifications of value types.</xsd:documentation>
 		</xsd:annotation>
 		<xsd:complexContent>
 			<xsd:extension base="TypeOfValue_VersionStructure">

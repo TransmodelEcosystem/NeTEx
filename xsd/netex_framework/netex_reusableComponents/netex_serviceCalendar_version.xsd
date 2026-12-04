@@ -57,7 +57,7 @@ Rail transport, Roads and Road transport
 		</xsd:appinfo>
 		<xsd:documentation>NetEX:SERVICE CALENDAR types for NeTEx Network Exchange.</xsd:documentation>
 	</xsd:annotation>
-	<!-- ===ENTIITY IN VERSION IN FRAME====Used in SERVICE FRAME)=================================================== -->
+	<!-- ===ENTITY IN VERSION IN FRAME====Used in SERVICE FRAME)=================================================== -->
 	<xsd:group name="ServiceCalendarFrameGroup">
 		<xsd:annotation>
 			<xsd:documentation>Elements for a SERVICE CALENDAR.</xsd:documentation>
@@ -156,7 +156,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="ServiceCalendarGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="ServiceCalendarIdType"/>
+					<xsd:attribute name="id" type="ServiceCalendarIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -180,12 +180,12 @@ Rail transport, Roads and Road transport
 		<xsd:sequence>
 			<xsd:element name="Name" type="MultilingualString" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Name of SERVIC CALENDAR.</xsd:documentation>
+					<xsd:documentation>Name of SERVICE CALENDAR.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element name="ShortName" type="MultilingualString" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Short Name of SERVIC CALENDAR.</xsd:documentation>
+					<xsd:documentation>Short Name of SERVICE CALENDAR.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element name="FromDate" type="xsd:date" minOccurs="0">
@@ -288,7 +288,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="OperatingDayGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="OperatingDayIdType"/>
+					<xsd:attribute name="id" type="OperatingDayIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -385,12 +385,12 @@ Rail transport, Roads and Road transport
 			</xsd:extension>
 		</xsd:complexContent>
 	</xsd:complexType>
-	<xsd:element name="OperatingPeriod_" type="DataManagedObjectStructure" abstract="true" substitutionGroup="DataManagedObject">
+	<xsd:element name="OperatingPeriod_Dummy" type="DataManagedObjectStructure" abstract="true" substitutionGroup="DataManagedObject">
 		<xsd:annotation>
 			<xsd:documentation>Dummy Operating Period</xsd:documentation>
 		</xsd:annotation>
 	</xsd:element>
-	<xsd:element name="OperatingPeriod" substitutionGroup="OperatingPeriod_">
+	<xsd:element name="OperatingPeriod" substitutionGroup="OperatingPeriod_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A continuous interval of time between two OPERATING DAYs which will be used to define validities.</xsd:documentation>
 		</xsd:annotation>
@@ -408,7 +408,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="OperatingPeriodGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="OperatingPeriodIdType"/>
+					<xsd:attribute name="id" type="OperatingPeriodIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -482,7 +482,7 @@ Rail transport, Roads and Road transport
 		</xsd:sequence>
 	</xsd:group>
 	<!-- ======================================================================= -->
-	<xsd:element name="UicOperatingPeriod" substitutionGroup="OperatingPeriod_">
+	<xsd:element name="UicOperatingPeriod" substitutionGroup="OperatingPeriod_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>An OPERATING PERIOD coded in UIC style as a bit string between two dates.</xsd:documentation>
 		</xsd:annotation>
@@ -500,7 +500,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="UicOperatingPeriodGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="UicOperatingPeriodIdType" use="optional">
+					<xsd:attribute name="id" type="UicOperatingPeriodIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of ENTITY.</xsd:documentation>
 						</xsd:annotation>
@@ -555,7 +555,7 @@ Rail transport, Roads and Road transport
 			</xsd:extension>
 		</xsd:complexContent>
 	</xsd:complexType>
-	<xsd:element name="DayTypeAssignment" substitutionGroup="Assignment_">
+	<xsd:element name="DayTypeAssignment" substitutionGroup="Assignment_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>Associates a DAY TYPE with an OPERATING DAY within a specific Calendar. A specification of a particular DAY TYPE which will be valid during a TIME BAND on an OPERATING DAY.</xsd:documentation>
 		</xsd:annotation>
@@ -578,7 +578,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="DayTypeAssignmentGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="DayTypeAssignmentIdType"/>
+					<xsd:attribute name="id" type="DayTypeAssignmentIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -618,7 +618,7 @@ Rail transport, Roads and Road transport
 			<xsd:element ref="TimebandRef" minOccurs="0" maxOccurs="5"/>
 			<xsd:element name="isAvailable" type="xsd:boolean" default="true" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Whether availabel on assigned day</xsd:documentation>
+					<xsd:documentation>Whether available on assigned day</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 		</xsd:sequence>

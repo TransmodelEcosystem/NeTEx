@@ -116,8 +116,8 @@ Rail transport, Roads and Road transport
 		<xsd:documentation>NeTEx: FARE TABLE types.</xsd:documentation>
 	</xsd:annotation>
 	<!-- ======================================================================= -->
-	<!-- ===ENTIITY IN VERSION IN FRAME====Used in SERVICE FRAME)=================================================== -->
-	<!-- ===ENTIITY IN VERSION IN FRAME====Used in SERVICE FRAME)=================================================== -->
+	<!-- ===ENTITY IN VERSION IN FRAME====Used in SERVICE FRAME)=================================================== -->
+	<!-- ===ENTITY IN VERSION IN FRAME====Used in SERVICE FRAME)=================================================== -->
 	<xsd:group name="FarePricesInFrameGroup">
 		<xsd:annotation>
 			<xsd:documentation>FARE TABLEs in frame.</xsd:documentation>
@@ -142,14 +142,14 @@ Rail transport, Roads and Road transport
 		<xsd:complexContent>
 			<xsd:extension base="frameContainmentStructure">
 				<xsd:sequence>
-					<xsd:element ref="FareTable_" maxOccurs="unbounded"/>
+					<xsd:element ref="FareTable_Dummy" maxOccurs="unbounded"/>
 				</xsd:sequence>
 			</xsd:extension>
 		</xsd:complexContent>
 	</xsd:complexType>
 	<!-- == CELL ================================ -->
 	<!-- ===CELL================================================= -->
-	<xsd:element name="Cell_" type="VersionedChildStructure" abstract="true" substitutionGroup="VersionedChild">
+	<xsd:element name="Cell_Dummy" type="VersionedChildStructure" abstract="true" substitutionGroup="VersionedChild">
 		<xsd:annotation>
 			<xsd:documentation>Dummy Abstract CELL.</xsd:documentation>
 		</xsd:annotation>
@@ -167,7 +167,7 @@ Rail transport, Roads and Road transport
 	<!-- ======================================================================= -->
 	<!-- ======================================================================= -->
 	<!-- ==  FARE TABLE============================= -->
-	<xsd:element name="FareTable" substitutionGroup="FareTable_">
+	<xsd:element name="FareTable" substitutionGroup="FareTable_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A grouping of prices that may be associated with a DISTANCE MATRIX ELEMENT, FARE STRUCTURE ELEMENT or other PRICEABLE OBJECT.</xsd:documentation>
 		</xsd:annotation>
@@ -186,7 +186,7 @@ Rail transport, Roads and Road transport
 						</xsd:sequence>
 						<xsd:group ref="FareTableGroup"/>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="FareTableIdType"/>
+					<xsd:attribute name="id" type="FareTableIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -276,7 +276,7 @@ Rail transport, Roads and Road transport
 					<xsd:documentation>Elements that use FARE TABLE that are not PRICEABLE OBJECTs.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
-			<xsd:element ref="OrganisationRef_" minOccurs="0"/>
+			<xsd:element ref="OrganisationRef_Dummy" minOccurs="0"/>
 		</xsd:sequence>
 	</xsd:group>
 	<xsd:group name="FareTableCommonAssignmentsGroup">
@@ -303,7 +303,7 @@ Rail transport, Roads and Road transport
 	</xsd:group>
 	<xsd:group name="FareTableHeadingsGroup">
 		<xsd:annotation>
-			<xsd:documentation>PriceHeading lements for a FARE TABLE.</xsd:documentation>
+			<xsd:documentation>PriceHeading elements for a FARE TABLE.</xsd:documentation>
 		</xsd:annotation>
 		<xsd:sequence>
 			<xsd:element name="columns" type="fareTableColumns_RelStructure" minOccurs="0">
@@ -337,13 +337,32 @@ Rail transport, Roads and Road transport
 			</xsd:extension>
 		</xsd:complexContent>
 	</xsd:complexType>
-	<xsd:element name="FareTableInContext" type="FareTable_VersionStructure" substitutionGroup="FareTable_">
+	<xsd:element name="FareTableInContext" substitutionGroup="FareTable_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A grouping of prices that may be associated with a DISTANCE MATRIX ELEMENT, FARE STRUCTURE ELEMENT or other PRICEABLE OBJECT. OPTIMIZATION - Alias for FARE TABLE That does not require an ID to be present.</xsd:documentation>
 		</xsd:annotation>
+		<xsd:complexType>
+			<xsd:complexContent>
+				<xsd:restriction base="FareTable_VersionStructure">
+					<xsd:sequence>
+						<xsd:sequence>
+							<xsd:group ref="EntityInVersionGroup" minOccurs="0"/>
+						</xsd:sequence>
+						<xsd:sequence>
+							<xsd:group ref="DataManagedObjectGroup"/>
+						</xsd:sequence>
+						<xsd:sequence>
+							<xsd:group ref="GroupOfEntitiesGroup"/>
+						</xsd:sequence>
+						<xsd:group ref="FareTableGroup"/>
+					</xsd:sequence>
+					<xsd:attribute name="id" type="FareTableIdType" use="required"/>
+				</xsd:restriction>
+			</xsd:complexContent>
+		</xsd:complexType>
 	</xsd:element>
 	<!-- ===== STANDARD FARE TABLE =================================================== -->
-	<xsd:element name="StandardFareTable" substitutionGroup="FareTable_">
+	<xsd:element name="StandardFareTable" substitutionGroup="FareTable_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A set of price for a combination of price features in a Tariff.</xsd:documentation>
 		</xsd:annotation>
@@ -362,7 +381,7 @@ Rail transport, Roads and Road transport
 						</xsd:sequence>
 						<xsd:group ref="StandardFareTableGroup"/>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="StandardFareTableIdType"/>
+					<xsd:attribute name="id" type="StandardFareTableIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -389,7 +408,7 @@ Rail transport, Roads and Road transport
 	</xsd:group>
 	<xsd:group name="StandardFareTablePricesGroup">
 		<xsd:annotation>
-			<xsd:documentation>PRice Elements for a STANDARD FARE TABLE PRICE GROUP.Group.</xsd:documentation>
+			<xsd:documentation>Price Elements for a STANDARD FARE TABLE PRICE GROUP.Group.</xsd:documentation>
 		</xsd:annotation>
 		<xsd:sequence>
 			<xsd:element name="FirstClassSingle" type="CurrencyAmountType" minOccurs="0">
@@ -425,7 +444,7 @@ Rail transport, Roads and Road transport
 					<xsd:element ref="Cell" maxOccurs="unbounded"/>
 					<xsd:element name="CellInContext" maxOccurs="unbounded">
 						<xsd:annotation>
-							<xsd:documentation>An individual combination of features in a FARE TABLE, used to associate a FARE PRICE. An optimisation of CELL that can be used in a Faretable without a cell id. SHould have a unique identity through its other attributes.</xsd:documentation>
+							<xsd:documentation>An individual combination of features in a FARE TABLE, used to associate a FARE PRICE. An optimisation of CELL that can be used in a Faretable without a cell id. Should have a unique identity through its other attributes.</xsd:documentation>
 						</xsd:annotation>
 						<xsd:complexType>
 							<xsd:complexContent>
@@ -446,7 +465,7 @@ Rail transport, Roads and Road transport
 							</xsd:complexContent>
 						</xsd:complexType>
 					</xsd:element>
-					<xsd:element ref="FarePrice_"/>
+					<xsd:element ref="FarePrice_Dummy"/>
 					<xsd:element ref="FarePriceRef"/>
 					<xsd:element ref="CellRef"/>
 				</xsd:choice>
@@ -492,7 +511,7 @@ Rail transport, Roads and Road transport
 			<xsd:group ref="CellHeadingsGroup"/>
 		</xsd:sequence>
 	</xsd:group>
-	<xsd:element name="Cell" substitutionGroup="Cell_">
+	<xsd:element name="Cell" substitutionGroup="Cell_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>An individual combination of features in a FARE TABLE, used to associate a FARE PRICE.</xsd:documentation>
 		</xsd:annotation>
@@ -507,7 +526,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="CellGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="CellIdType"/>
+					<xsd:attribute name="id" type="CellIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -558,7 +577,7 @@ Rail transport, Roads and Road transport
 					</xsd:annotation>
 				</xsd:element>
 				<xsd:element ref="FarePriceRef"/>
-				<xsd:element ref="FarePrice_"/>
+				<xsd:element ref="FarePrice_Dummy"/>
 				<xsd:element ref="PriceGroupRef"/>
 			</xsd:choice>
 			<xsd:group ref="CellReferencesGroup">
@@ -569,7 +588,7 @@ Rail transport, Roads and Road transport
 			<xsd:group ref="CellHeadingsGroup"/>
 			<xsd:element name="noticeAssignments" type="noticeAssignments_RelStructure" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>NOTICE relating to CElll</xsd:documentation>
+					<xsd:documentation>NOTICE relating to CELL</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 		</xsd:sequence>
@@ -664,7 +683,7 @@ Rail transport, Roads and Road transport
 		<xsd:sequence>
 			<xsd:element name="DirectionType" type="RelativeDirectionEnumeration" default="both" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>For fares for DISTANCE MATRIXE LEMENTs, DIRECTION in which price applies.</xsd:documentation>
+					<xsd:documentation>For fares for DISTANCE MATRIX ELEMENTs, DIRECTION to which price applies.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element name="RoutingType" type="RoutingTypeEnumeration" default="both" minOccurs="0">
@@ -754,7 +773,7 @@ Rail transport, Roads and Road transport
 			</xsd:element>
 		</xsd:sequence>
 	</xsd:group>
-	<!-- === CFARE TABLE COLUMN  HEADING ======================================= -->
+	<!-- === FARE TABLE COLUMN  HEADING ======================================= -->
 	<xsd:complexType name="fareTableColumns_RelStructure">
 		<xsd:annotation>
 			<xsd:documentation>Type for a list of FARE FARE TABLE COLUMN HEADINGs.</xsd:documentation>
@@ -795,7 +814,7 @@ Rail transport, Roads and Road transport
 							<xsd:documentation>Order in which FARE TABLE COLUMN HEADING is to appear in a view. -v2.0</xsd:documentation>
 						</xsd:annotation>
 					</xsd:attribute>
-					<xsd:attribute name="id" type="FareTableColumnIdType"/>
+					<xsd:attribute name="id" type="FareTableColumnIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -882,7 +901,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="FareTableRowGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="FareTableRowIdType"/>
+					<xsd:attribute name="id" type="FareTableRowIdType" use="required"/>
 					<xsd:attribute name="order" type="xsd:positiveInteger" use="optional">
 						<xsd:annotation>
 							<xsd:documentation>Order in which FARE TABLE ROW is to appear in a view. -v2.0</xsd:documentation>
@@ -941,7 +960,7 @@ Rail transport, Roads and Road transport
 			</xsd:element>
 			<xsd:element name="rows" type="fareTableRows_RelStructure" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Rowheadings to use when presenting table.</xsd:documentation>
+					<xsd:documentation>Row headings to use when presenting table.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 		</xsd:sequence>
@@ -965,7 +984,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="TypeOfValueGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="TypeOfFareTableIdType"/>
+					<xsd:attribute name="id" type="TypeOfFareTableIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>

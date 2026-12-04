@@ -112,7 +112,7 @@ Roads and road transport
 				<xsd:sequence>
 					<xsd:group ref="NetworkFilterByValueGroup">
 						<xsd:annotation>
-							<xsd:documentation>Values for selcting by value. Return objuects that satisfy alll of the follwoing.</xsd:documentation>
+							<xsd:documentation>Filter selecting by value. Return objects that satisfy all of the following.</xsd:documentation>
 						</xsd:annotation>
 					</xsd:group>
 				</xsd:sequence>
@@ -131,7 +131,7 @@ Roads and road transport
 				</xsd:annotation>
 				<xsd:complexType>
 					<xsd:sequence>
-						<xsd:element ref="PlaceRef_" minOccurs="0" maxOccurs="unbounded"/>
+						<xsd:element ref="PlaceRef_Dummy" minOccurs="0" maxOccurs="unbounded"/>
 					</xsd:sequence>
 				</xsd:complexType>
 			</xsd:element>
@@ -174,7 +174,7 @@ Roads and road transport
 					<xsd:documentation>Level of detail to return. Default is all.
 All = Return all data and geometry, but not Xref
 NoGeometry = Return all, omitting geometry. 
-XRef - Return Xcross Reference data , e.g. links for zones.</xsd:documentation>
+XRef - Return Cross Reference data , e.g. links for zones.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 		</xsd:sequence>

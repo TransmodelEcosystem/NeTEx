@@ -74,7 +74,7 @@ Rail transport, Roads and Road transport
 		</xsd:appinfo>
 		<xsd:documentation>NeTEx: SALES OFFER PACKAGE types.</xsd:documentation>
 	</xsd:annotation>
-	<!-- ===ENTIITY IN VERSION IN FRAME====Used in SERVICE FRAME)=================================================== -->
+	<!-- ===ENTITY IN VERSION IN FRAME====Used in SERVICE FRAME)=================================================== -->
 	<xsd:group name="SalesOfferPackageInFrameGroup">
 		<xsd:annotation>
 			<xsd:documentation>SALES OFFER PACKAGEs of a FARE FRAME.</xsd:documentation>
@@ -168,7 +168,7 @@ Rail transport, Roads and Road transport
 		</xsd:complexContent>
 	</xsd:complexType>
 	<!-- ====SALES OFFER PACKAGE=================================================== -->
-	<xsd:element name="SalesOfferPackage" substitutionGroup="PriceableObject_">
+	<xsd:element name="SalesOfferPackage" substitutionGroup="PriceableObject_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A package to be sold as a whole, consisting of one or several FARE PRODUCTs materialised thanks to one or several TRAVEL DOCUMENTs. The FARE PRODUCTs may be either directly attached to the TRAVEL DOCUMENTs, or may be reloadable on the TRAVEL DOCUMENTs.</xsd:documentation>
 		</xsd:annotation>
@@ -189,7 +189,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="SalesOfferPackageGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="SalesOfferPackageIdType"/>
+					<xsd:attribute name="id" type="SalesOfferPackageIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -221,7 +221,7 @@ Rail transport, Roads and Road transport
 				<xsd:element ref="GroupOfSalesOfferPackagesRef"/>
 				<xsd:element name="groupsOfSaleOfferPackages" type="groupOfSalesOfferPackageRefs_RelStructure">
 					<xsd:annotation>
-						<xsd:documentation>Reference to multiple GROUP of SALES OFFER PACKAGEs with whicj this SALES OFFER PACKAGE shares properties.</xsd:documentation>
+						<xsd:documentation>Reference to multiple GROUP of SALES OFFER PACKAGEs with which this SALES OFFER PACKAGE shares properties.</xsd:documentation>
 					</xsd:annotation>
 				</xsd:element>
 			</xsd:choice>
@@ -305,7 +305,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="SalesOfferPackageElementGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="SalesOfferPackageElementIdType"/>
+					<xsd:attribute name="id" type="SalesOfferPackageElementIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -367,12 +367,12 @@ Rail transport, Roads and Road transport
 							<xsd:documentation>A set of all possible price features of a SALES OFFER PACKAGE ELEMENT: default total price, discount in value or percentage etc.</xsd:documentation>
 						</xsd:annotation>
 					</xsd:element>
-					<xsd:element ref="CellRef_"/>
+					<xsd:element ref="CellRef_Dummy"/>
 				</xsd:choice>
 			</xsd:extension>
 		</xsd:complexContent>
 	</xsd:complexType>
-	<xsd:element name="SalesOfferPackagePrice" substitutionGroup="FarePrice_">
+	<xsd:element name="SalesOfferPackagePrice" substitutionGroup="FarePrice_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A set of all possible price features of a SALES OFFER PACKAGE ELEMENT: default total price, discount in value or percentage etc.</xsd:documentation>
 		</xsd:annotation>
@@ -393,7 +393,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="SalesOfferPackagePriceGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="SalesOfferPackagePriceIdType"/>
+					<xsd:attribute name="id" type="SalesOfferPackagePriceIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -419,7 +419,7 @@ Rail transport, Roads and Road transport
 			<xsd:element ref="SalesOfferPackageElementRef" minOccurs="0"/>
 		</xsd:choice>
 	</xsd:group>
-	<!-- ====SALES OFFER PACKAGE SUBSTITUTIOIN================================= -->
+	<!-- ====SALES OFFER PACKAGE SUBSTITUTION================================= -->
 	<xsd:complexType name="salesOfferPackageSubstitutions_RelStructure">
 		<xsd:annotation>
 			<xsd:documentation>Type for a list of SALES OFFER PACKAGE SUBSTITUTIONs.</xsd:documentation>
@@ -433,7 +433,7 @@ Rail transport, Roads and Road transport
 			</xsd:extension>
 		</xsd:complexContent>
 	</xsd:complexType>
-	<xsd:element name="SalesOfferPackageSubstitution" substitutionGroup="Assignment_">
+	<xsd:element name="SalesOfferPackageSubstitution" substitutionGroup="Assignment_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A particular tariff, described by a combination of parameters.</xsd:documentation>
 		</xsd:annotation>
@@ -456,7 +456,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="SalesOfferPackageSubstitutionGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="SalesOfferPackageSubstitutionIdType"/>
+					<xsd:attribute name="id" type="SalesOfferPackageSubstitutionIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -481,7 +481,7 @@ Rail transport, Roads and Road transport
 			<xsd:element ref="SalesOfferPackageRef" minOccurs="0"/>
 			<xsd:element name="WithSalesOfferPackageRef" type="SalesOfferPackageRefStructure">
 				<xsd:annotation>
-					<xsd:documentation>SALES OFFER PACKAGE that may be used to subsitute base SALES OFFER PACKAGE.</xsd:documentation>
+					<xsd:documentation>SALES OFFER PACKAGE that may be used to substitute base SALES OFFER PACKAGE.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 		</xsd:sequence>
@@ -508,7 +508,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="GroupOfSalesOfferPackagesGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="GroupOfSalesOfferPackagesIdType"/>
+					<xsd:attribute name="id" type="GroupOfSalesOfferPackagesIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -551,7 +551,7 @@ Rail transport, Roads and Road transport
 		</xsd:sequence>
 	</xsd:group>
 	<!-- ====SALES NOTICE ASSIGNMENT ================================================= -->
-	<xsd:element name="SalesNoticeAssignment" substitutionGroup="NoticeAssignment_">
+	<xsd:element name="SalesNoticeAssignment" substitutionGroup="NoticeAssignment_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>The assignment of a NOTICE to a SALES OFFER PACKAGE or a GROUP OF SALES OFFER PACKAGEs.</xsd:documentation>
 		</xsd:annotation>
@@ -577,7 +577,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="SalesNoticeAssignmentGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="SalesNoticeAssignmentIdType"/>
+					<xsd:attribute name="id" type="SalesNoticeAssignmentIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -618,7 +618,7 @@ Rail transport, Roads and Road transport
 			</xsd:extension>
 		</xsd:complexContent>
 	</xsd:complexType>
-	<xsd:element name="DistributionAssignment" substitutionGroup="Assignment_">
+	<xsd:element name="DistributionAssignment" substitutionGroup="Assignment_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>An assignment of the COUNTRY and/or DISTRIBUTION CHANNEL through which a product may or may not be distributed.</xsd:documentation>
 		</xsd:annotation>
@@ -639,7 +639,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="DistributionAssignmentGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="DistributionAssignmentIdType"/>
+					<xsd:attribute name="id" type="DistributionAssignmentIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -649,7 +649,7 @@ Rail transport, Roads and Road transport
 			<xsd:documentation>Type for DISTRIBUTION ASSIGNMENT.</xsd:documentation>
 		</xsd:annotation>
 		<xsd:complexContent>
-			<xsd:extension base="Assignment_VersionStructure_">
+			<xsd:extension base="Assignment_VersionStructure_Dummy">
 				<xsd:sequence>
 					<xsd:group ref="DistributionAssignmentGroup"/>
 				</xsd:sequence>
@@ -664,7 +664,7 @@ Rail transport, Roads and Road transport
 			<xsd:group ref="DistributionProductsGroup"/>
 			<xsd:element name="DistributionRights" type="DistributionRightsListOfEnumerations" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Override the folloing rights allowed by channel.</xsd:documentation>
+					<xsd:documentation>Override the following rights allowed by channel.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:group ref="DistributionThroughGroup"/>
@@ -676,7 +676,7 @@ Rail transport, Roads and Road transport
 			<xsd:group ref="DistributionDetailsGroup"/>
 			<xsd:element name="noticeAssignments" type="noticeAssignments_RelStructure" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>NOTICEs for SALES PACKAGe.</xsd:documentation>
+					<xsd:documentation>NOTICEs for SALES PACKAGE.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 		</xsd:sequence>
@@ -736,17 +736,17 @@ Rail transport, Roads and Road transport
 		<xsd:sequence>
 			<xsd:element name="InitialCarrier" type="xsd:boolean" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Wehther initial carrer has rights.</xsd:documentation>
+					<xsd:documentation>Whether initial carrier has rights.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element name="TransitCarrier" type="xsd:boolean" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Whther intremediate transit carrier has rights.</xsd:documentation>
+					<xsd:documentation>Whether intermediate transit carrier has rights.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element name="FinalCarrier" type="xsd:boolean" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Whetehr final carrier has rights.</xsd:documentation>
+					<xsd:documentation>Whether final carrier has rights.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:group ref="OneOrAllOrganisationsRefGroup" minOccurs="0"/>
@@ -766,7 +766,7 @@ Rail transport, Roads and Road transport
 			</xsd:element>
 			<xsd:element name="RequiresRegistration" type="xsd:boolean" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Whetee fDistribution requires the user to register.</xsd:documentation>
+					<xsd:documentation>Whether distribution requires the user to register.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element ref="FulfilmentMethodRef" minOccurs="0"/>
@@ -808,7 +808,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="TypeOfValueGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="TypeOfSalesOfferPackageIdType"/>
+					<xsd:attribute name="id" type="TypeOfSalesOfferPackageIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>

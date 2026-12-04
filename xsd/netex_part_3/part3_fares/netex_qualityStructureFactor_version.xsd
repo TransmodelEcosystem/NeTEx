@@ -69,7 +69,7 @@ Rail transport, Roads and Road transport
 		</xsd:appinfo>
 		<xsd:documentation>NeTEx: QUALITY STRUCTURE FACTOR types.</xsd:documentation>
 	</xsd:annotation>
-	<!-- ===ENTIITY IN VERSION IN FRAME====Used in SERVICE FRAME)=================================================== -->
+	<!-- ===ENTITY IN VERSION IN FRAME====Used in SERVICE FRAME)=================================================== -->
 	<xsd:group name="QualityFactorsInFrameGroup">
 		<xsd:annotation>
 			<xsd:documentation>Quality factors in FRAME.</xsd:documentation>
@@ -91,17 +91,17 @@ Rail transport, Roads and Road transport
 			<xsd:extension base="strictContainmentAggregationStructure">
 				<xsd:choice maxOccurs="unbounded">
 					<xsd:element ref="QualityStructureFactorRef"/>
-					<xsd:element ref="QualityStructureFactor_"/>
+					<xsd:element ref="QualityStructureFactor_Dummy"/>
 				</xsd:choice>
 			</xsd:extension>
 		</xsd:complexContent>
 	</xsd:complexType>
-	<xsd:element name="QualityStructureFactor_" type="DataManagedObjectStructure" abstract="true" substitutionGroup="PriceableObject_">
+	<xsd:element name="QualityStructureFactor_Dummy" type="DataManagedObjectStructure" abstract="true" substitutionGroup="PriceableObject_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>Dummy type.</xsd:documentation>
 		</xsd:annotation>
 	</xsd:element>
-	<xsd:element name="QualityStructureFactor" substitutionGroup="QualityStructureFactor_">
+	<xsd:element name="QualityStructureFactor" substitutionGroup="QualityStructureFactor_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>The value of a QUALITY INTERVAL or a DISTANCE MATRIX ELEMENT expressed by a QUALITY UNIT.</xsd:documentation>
 		</xsd:annotation>
@@ -135,7 +135,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="QualityStructureFactorGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="QualityStructureFactorIdType" use="optional"/>
+					<xsd:attribute name="id" type="QualityStructureFactorIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -169,7 +169,7 @@ Rail transport, Roads and Road transport
 			</xsd:element>
 		</xsd:sequence>
 	</xsd:group>
-	<!-- ==  QULAITY STRUCTURE FACTOR PRICE.================================ -->
+	<!-- ==  QUALITY STRUCTURE FACTOR PRICE.================================ -->
 	<xsd:complexType name="qualityStructureFactorPrices_RelStructure">
 		<xsd:annotation>
 			<xsd:documentation>Type for a list of QUALITY STRUCTURE FACTOR PRICEs.</xsd:documentation>
@@ -183,12 +183,12 @@ Rail transport, Roads and Road transport
 							<xsd:documentation>A set of all possible price features of a QUALITY STRUCTURE FACTOR : default total price, discount in value or percentage etc.</xsd:documentation>
 						</xsd:annotation>
 					</xsd:element>
-					<xsd:element ref="CellRef_"/>
+					<xsd:element ref="CellRef_Dummy"/>
 				</xsd:choice>
 			</xsd:extension>
 		</xsd:complexContent>
 	</xsd:complexType>
-	<xsd:element name="QualityStructureFactorPrice" substitutionGroup="FarePrice_">
+	<xsd:element name="QualityStructureFactorPrice" substitutionGroup="FarePrice_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A set of all possible price features of a QUALITY STRUCTURE FACTOR: default total price etc.</xsd:documentation>
 		</xsd:annotation>
@@ -209,7 +209,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="QualityStructureFactorPriceGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="QualityStructureFactorPriceIdType"/>
+					<xsd:attribute name="id" type="QualityStructureFactorPriceIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -248,7 +248,7 @@ Rail transport, Roads and Road transport
 			</xsd:extension>
 		</xsd:complexContent>
 	</xsd:complexType>
-	<xsd:element name="FareDemandFactor" substitutionGroup="QualityStructureFactor_">
+	<xsd:element name="FareDemandFactor" substitutionGroup="QualityStructureFactor_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>The value of a QUALITY INTERVAL or a DISTANCE MATRIX ELEMENT expressed by a QUALITY UNIT.</xsd:documentation>
 		</xsd:annotation>
@@ -274,7 +274,7 @@ Rail transport, Roads and Road transport
 							<xsd:element ref="TypeOfFareStructureFactorRef" minOccurs="0"/>
 							<xsd:element name="Factor" type="xsd:anyType" minOccurs="0">
 								<xsd:annotation>
-									<xsd:documentation>Factor value associated with FARE EDMAND FACTOR.</xsd:documentation>
+									<xsd:documentation>Factor value associated with FARE DEMAND FACTOR.</xsd:documentation>
 								</xsd:annotation>
 							</xsd:element>
 						</xsd:sequence>
@@ -285,7 +285,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="FareDemandFactorGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="FareDemandFactorIdType" use="optional"/>
+					<xsd:attribute name="id" type="FareDemandFactorIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -339,7 +339,7 @@ Rail transport, Roads and Road transport
 			</xsd:extension>
 		</xsd:complexContent>
 	</xsd:complexType>
-	<xsd:element name="FareQuotaFactor" substitutionGroup="QualityStructureFactor_">
+	<xsd:element name="FareQuotaFactor" substitutionGroup="QualityStructureFactor_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A named set of parameters defining the number of quota fares available. of a given denomination.</xsd:documentation>
 		</xsd:annotation>
@@ -376,7 +376,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="FareQuotaFactorGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="FareQuotaFactorIdType" use="optional"/>
+					<xsd:attribute name="id" type="FareQuotaFactorIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -405,7 +405,7 @@ Rail transport, Roads and Road transport
 			</xsd:element>
 		</xsd:sequence>
 	</xsd:group>
-	<!-- ====START TIME AT STOP (For FARE DEMAD FACTOR) .============================= -->
+	<!-- ====START TIME AT STOP (For FARE DEMAND FACTOR) .============================= -->
 	<xsd:complexType name="startTimeAtStopPoints_RelStructure">
 		<xsd:annotation>
 			<xsd:documentation>Type for a list of START TIME AT STOP POINT.</xsd:documentation>
@@ -434,7 +434,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="StartTimeAtStopPointGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="StartTimeAtStopPointIdType" use="optional"/>
+					<xsd:attribute name="id" type="StartTimeAtStopPointIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -465,7 +465,7 @@ Rail transport, Roads and Road transport
 			</xsd:element>
 			<xsd:element name="EndTime" type="xsd:time" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Time at stop at whichARE DEMAND PERIODends.</xsd:documentation>
+					<xsd:documentation>Time at stop at which FARE DEMAND PERIOD ends.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element name="DayOffset" type="DayOffsetType" default="0" minOccurs="0">

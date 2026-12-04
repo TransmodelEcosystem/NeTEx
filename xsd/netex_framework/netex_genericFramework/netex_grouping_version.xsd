@@ -156,7 +156,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="GeneralGroupOfEntitiesGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="GroupOfEntitiesIdType" use="optional">
+					<xsd:attribute name="id" type="GroupOfEntitiesIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of ENTITY.</xsd:documentation>
 						</xsd:annotation>
@@ -195,7 +195,7 @@ Rail transport, Roads and Road transport
 		</xsd:sequence>
 	</xsd:group>
 	<!-- ======================================================================= -->
-	<!-- ===== PURPOSE OF ROUPING=============================================== -->
+	<!-- ===== PURPOSE OF GROUPING=============================================== -->
 	<xsd:element name="PurposeOfGrouping" substitutionGroup="TypeOfValue">
 		<xsd:annotation>
 			<xsd:documentation>Functional purpose for which GROUPs of elements are defined. The PURPOSE OF GROUPING may be restricted to one or more types of the given object.</xsd:documentation>
@@ -217,7 +217,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="PurposeOfGroupingGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="PurposeOfGroupingIdType"/>
+					<xsd:attribute name="id" type="PurposeOfGroupingIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -260,7 +260,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="VersionedChildGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="GroupMemberIdType"/>
+					<xsd:attribute name="id" type="GroupMemberIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -324,7 +324,7 @@ Rail transport, Roads and Road transport
 				<xsd:sequence>
 					<xsd:element name="PurposeOfGroupingRef" type="PurposeOfGroupingRefStructure" minOccurs="0">
 						<xsd:annotation>
-							<xsd:documentation>Reference to a PUPOSE OF GROUPING to which this member belongs. If given by context does not need to be specified.</xsd:documentation>
+							<xsd:documentation>Reference to a PURPOSE OF GROUPING to which this member belongs. If given by context, it does not need to be specified.</xsd:documentation>
 						</xsd:annotation>
 					</xsd:element>
 					<xsd:element name="MemberClassRef" type="ClassRefStructure">

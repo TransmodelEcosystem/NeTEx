@@ -10,7 +10,7 @@
     There is a wheelchair space at 4D.
     There is a button to request a stop by the exit door and at the top of the staircase.
     The Stair case has Stair equipment describing the step height and handrail.
- 
+
 @@@@ Lower Front @@@@
 @@@@@@@@@@@@@@@@@@@@@
 / Entrance   @Driver@
@@ -51,23 +51,23 @@
 @@@@Upper Back@@@@@@@
 
      DECK PLAN (Doouble decker bus)
-         DECK (lower)           
+         DECK (lower)
             OTHERSPACE (Driver)
             PASSENGER SPACE
               DECK ENTRANCEs (Front, Rear, Stairwell)
                 ENTRANCE EQUIPMENT
                 ENTRANCE SENSOR
               PASSENGER SPOTs (x23)
- 
+
 			  SPOT ROWs (x8)
 			  SPOT COLUMNs (x5)
             OTHER SPACE (Stairwell)
-        DECK (upper)                
+        DECK (upper)
             PASSENGER SPACE
                DECK ENTRANCE (Stairwell)
                PASSENGER SPOTs (x37)
                  SEAT EQUIPMENT
-                 SPOT SENSOR  
+                 SPOT SENSOR
 			  SPOT ROWs (x10)
 			  SPOT COLUMNs (x5)
 
@@ -259,8 +259,8 @@
 							<Description>Double decker bus with staircase. Wheelchair and luggage spaces on lower deck.</Description>
 							<ReversingDirection>false</ReversingDirection>
 							<SelfPropelled>true</SelfPropelled>
-							<PropulsionType>human</PropulsionType>
-							<FuelType>diesel</FuelType>
+							<PropulsionTypes>human</PropulsionTypes>
+							<FuelTypes>diesel</FuelTypes>
 							<TransportMode>bus</TransportMode>
 							<PassengerCapacity version="any" id="double_decker">
 								<SeatingCapacity>60</SeatingCapacity>
@@ -310,7 +310,7 @@
 											<AccessibilityAssessment version="any" id="dd@deck_1@seating">
 												<MobilityImpairedAccess>true</MobilityImpairedAccess>
 												<limitations>
-													<AccessibilityLimitation>
+													<AccessibilityLimitation id="dd@deck_1@seating" version="any">
 														<WheelchairAccess>true</WheelchairAccess>
 														<StepFreeAccess>false</StepFreeAccess>
 														<AudibleSignalsAvailable>true</AudibleSignalsAvailable>
@@ -321,8 +321,8 @@
 											<SmokingAllowed>false</SmokingAllowed>
 											<deckEntrances>
 												<PassengerEntrance version="any" id="dd@deck_1@front">
-													<Label>D1</Label>
 													<Name>Front Door</Name>
+													<Label>D1</Label>
 													<Width>1.00</Width>
 													<Height>1.90</Height>
 													<actualVehicleEquipments>
@@ -345,8 +345,8 @@
 													</sensorsInEntrance>
 												</PassengerEntrance>
 												<PassengerEntrance version="any" id="dd@deck_1@rear">
-													<Label>D2</Label>
 													<Name>Rear Door</Name>
+													<Label>D2</Label>
 													<Width>0.95</Width>
 													<Height>1.90</Height>
 													<actualVehicleEquipments>
@@ -371,8 +371,8 @@
 													</sensorsInEntrance>
 												</PassengerEntrance>
 												<PassengerEntrance version="any" id="dd@deck_1@stairs">
-													<Label>Ii</Label>
 													<Name>Entrance to stairs</Name>
+													<Label>Ii</Label>
 													<Width>0.80</Width>
 													<Height>1.90</Height>
 													<actualVehicleEquipments>
@@ -677,7 +677,7 @@
 													<Label>7D</Label>
 													<Orientation>forwards</Orientation>
 													<actualVehicleEquipments>
-														<ActualVehicleEquipment version="any" id="dd@deck_1@7C">
+														<ActualVehicleEquipment version="any" id="dd@deck_1@7D">
 															<SeatEquipmentRef version="any" ref="bench_seat"/>
 														</ActualVehicleEquipment>
 													</actualVehicleEquipments>
@@ -790,16 +790,16 @@
 											<SmokingAllowed>false</SmokingAllowed>
 											<deckEntrances>
 												<DeckVehicleEntrance version="any" id="dd@stairwell@base">
-													<Label>Up</Label>
 													<Name>Bottom of stairwell</Name>
+													<Label>Up</Label>
 													<Width>1.00</Width>
 													<Height>1.90</Height>
 													<DeckEntranceType>internal</DeckEntranceType>
 													<IsAutomatic>true</IsAutomatic>
 												</DeckVehicleEntrance>
 												<DeckVehicleEntrance version="any" id="dd@stairwell@top">
-													<Label>Down</Label>
 													<Name>Top of Stairwell</Name>
+													<Label>Down</Label>
 													<Width>1.00</Width>
 													<Height>1.90</Height>
 													<DeckEntranceType>internal</DeckEntranceType>
@@ -880,7 +880,7 @@
 											<AccessibilityAssessment version="any" id="dd@deck_2@seating">
 												<MobilityImpairedAccess>false</MobilityImpairedAccess>
 												<limitations>
-													<AccessibilityLimitation>
+													<AccessibilityLimitation id="dd@deck_2@seating" version="any">
 														<WheelchairAccess>false</WheelchairAccess>
 														<StepFreeAccess>false</StepFreeAccess>
 														<AudibleSignalsAvailable>true</AudibleSignalsAvailable>

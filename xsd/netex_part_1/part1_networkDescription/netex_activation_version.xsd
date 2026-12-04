@@ -64,7 +64,7 @@ Rail transport, Roads and Road transport
 		<xsd:documentation>NeTEX: ACTIVATION types.</xsd:documentation>
 	</xsd:annotation>
 	<!-- ======================================================================= -->
-	<!-- ===ENTIITY IN VERSION IN FRAME====Used in INFRASTRUCTURE FRAME)=================================================== -->
+	<!-- ===ENTITY IN VERSION IN FRAME====Used in INFRASTRUCTURE FRAME)=================================================== -->
 	<xsd:group name="ActivationInFrameGroup">
 		<xsd:annotation>
 			<xsd:documentation>Elements for an ACTIVATION in frame.</xsd:documentation>
@@ -127,7 +127,7 @@ Rail transport, Roads and Road transport
 		<xsd:complexContent>
 			<xsd:extension base="containmentAggregationStructure">
 				<xsd:sequence>
-					<xsd:element ref="ActivationPoint_" maxOccurs="unbounded"/>
+					<xsd:element ref="ActivationPoint_Dummy" maxOccurs="unbounded"/>
 				</xsd:sequence>
 			</xsd:extension>
 		</xsd:complexContent>
@@ -167,7 +167,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="ActivatedEquipmentGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="ActivatedEquipmentIdType"/>
+					<xsd:attribute name="id" type="ActivatedEquipmentIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -199,12 +199,12 @@ Rail transport, Roads and Road transport
 		</xsd:sequence>
 	</xsd:group>
 	<!-- ================================================================ -->
-	<xsd:element name="ActivationPoint_" type="Point_VersionStructure" abstract="true" substitutionGroup="Point">
+	<xsd:element name="ActivationPoint_Dummy" type="Point_VersionStructure" abstract="true" substitutionGroup="Point">
 		<xsd:annotation>
 			<xsd:documentation>A POINT where a control process is activated when a vehicle passes it. EQUIPMENT may be needed for the activation.</xsd:documentation>
 		</xsd:annotation>
 	</xsd:element>
-	<xsd:element name="ActivationPoint" substitutionGroup="ActivationPoint_">
+	<xsd:element name="ActivationPoint" substitutionGroup="ActivationPoint_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A POINT where a control process is activated when a vehicle passes it. EQUIPMENT may be needed for the activation.</xsd:documentation>
 		</xsd:annotation>
@@ -225,7 +225,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="ActivationPointGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="ActivationPointIdType"/>
+					<xsd:attribute name="id" type="ActivationPointIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -266,7 +266,7 @@ Rail transport, Roads and Road transport
 		</xsd:sequence>
 	</xsd:group>
 	<!-- ================================================================== -->
-	<xsd:element name="BeaconPoint" substitutionGroup="ActivationPoint_">
+	<xsd:element name="BeaconPoint" substitutionGroup="ActivationPoint_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A POINT where a beacon or similar device to support the automatic detection of vehicles passing by is located.</xsd:documentation>
 		</xsd:annotation>
@@ -287,7 +287,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="ActivationPointGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="BeaconPointIdType"/>
+					<xsd:attribute name="id" type="BeaconPointIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -322,7 +322,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="TrafficControlPointGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="TrafficControlPointIdType"/>
+					<xsd:attribute name="id" type="TrafficControlPointIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -367,7 +367,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="ActivationLinkGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="ActivationLinkIdType"/>
+					<xsd:attribute name="id" type="ActivationLinkIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -416,7 +416,7 @@ Rail transport, Roads and Road transport
 			</xsd:extension>
 		</xsd:complexContent>
 	</xsd:complexType>
-	<xsd:element name="ActivationAssignment" substitutionGroup="Assignment_">
+	<xsd:element name="ActivationAssignment" substitutionGroup="Assignment_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>An assignment of an ACTIVATION POINT/LINK to an ACTIVATED EQUIPMENT related on its turn to a TRAFFIC CONTROL POINT. The considered ACTIVATION POINT/LINK will be used to influence the control process for that TRAFFIC CONTROL POINT (e.g. to fix priorities as regards the processing of competing requests from different ACTIVATION POINTs/LINKs).</xsd:documentation>
 		</xsd:annotation>
@@ -439,7 +439,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="ActivationAssignmentGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="ActivationAssignmentIdType"/>
+					<xsd:attribute name="id" type="ActivationAssignmentIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -498,7 +498,7 @@ Rail transport, Roads and Road transport
 						</xsd:sequence>
 						<xsd:sequence/>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="TypeOfActivationIdType"/>
+					<xsd:attribute name="id" type="TypeOfActivationIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>

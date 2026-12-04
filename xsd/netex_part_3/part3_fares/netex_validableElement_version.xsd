@@ -103,7 +103,7 @@ Rail transport, Roads and Road transport
 			</xsd:extension>
 		</xsd:complexContent>
 	</xsd:complexType>
-	<xsd:element name="ValidableElement" substitutionGroup="PriceableObject_">
+	<xsd:element name="ValidableElement" substitutionGroup="PriceableObject_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A sequence or set of FARE STRUCTURE ELEMENTs, grouped together to be validated in one go.</xsd:documentation>
 		</xsd:annotation>
@@ -124,7 +124,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="ValidableElementGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="ValidableElementIdType"/>
+					<xsd:attribute name="id" type="ValidableElementIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -166,12 +166,12 @@ Rail transport, Roads and Road transport
 		<xsd:sequence>
 			<xsd:element name="fareStructureElements" type="fareStructureElementRefs_RelStructure" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>FARE STRUCTURE ELEMENts associated with VALIDABLE ELEMENT.</xsd:documentation>
+					<xsd:documentation>FARE STRUCTURE ELEMENTs associated with VALIDABLE ELEMENT.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element name="fareElementsInSequence" type="fareElementInSequenceRefs_RelStructure" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>FARE STRUCTURE ELEMENts associated with VALIDABLE ELEMENT.</xsd:documentation>
+					<xsd:documentation>FARE STRUCTURE ELEMENTs associated with VALIDABLE ELEMENT.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 		</xsd:sequence>
@@ -213,12 +213,12 @@ Rail transport, Roads and Road transport
 				<xsd:choice maxOccurs="unbounded">
 					<xsd:element ref="ValidableElementPriceRef"/>
 					<xsd:element ref="ValidableElementPrice"/>
-					<xsd:element ref="CellRef_"/>
+					<xsd:element ref="CellRef_Dummy"/>
 				</xsd:choice>
 			</xsd:extension>
 		</xsd:complexContent>
 	</xsd:complexType>
-	<xsd:element name="ValidableElementPrice" substitutionGroup="FarePrice_">
+	<xsd:element name="ValidableElementPrice" substitutionGroup="FarePrice_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A set of all possible price features of a VALIDABLE ELEMENT ELEMENT: default total price, discount in value or percentage etc.</xsd:documentation>
 		</xsd:annotation>
@@ -239,7 +239,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="ValidableElementPriceGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="ValidableElementPriceIdType"/>
+					<xsd:attribute name="id" type="ValidableElementPriceIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -265,7 +265,7 @@ Rail transport, Roads and Road transport
 		</xsd:sequence>
 	</xsd:group>
 	<!-- ======================================================================= -->
-	<!-- ===ENTIITY IN VERSION IN FRAME====Used in FARE FRAME)=================================================== -->
+	<!-- ===ENTITY IN VERSION IN FRAME====Used in FARE FRAME)=================================================== -->
 	<xsd:complexType name="controllableElementsInFrame_RelStructure">
 		<xsd:annotation>
 			<xsd:documentation>Type for containment in frame of CONTROLLABLE ELEMENTs.</xsd:documentation>
@@ -291,7 +291,7 @@ Rail transport, Roads and Road transport
 			</xsd:extension>
 		</xsd:complexContent>
 	</xsd:complexType>
-	<xsd:element name="ControllableElement" substitutionGroup="PriceableObject_">
+	<xsd:element name="ControllableElement" substitutionGroup="PriceableObject_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>The smallest controllable element of public transport consumption, all along which any VALIDITY PARAMETER ASSIGNMENT remains valid.</xsd:documentation>
 		</xsd:annotation>
@@ -312,7 +312,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="ControllableElementGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="ControllableElementIdType"/>
+					<xsd:attribute name="id" type="ControllableElementIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -386,7 +386,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="ControllableElementInSequenceGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="ControllableElementInSequenceIdType" use="optional">
+					<xsd:attribute name="id" type="ControllableElementInSequenceIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of ENTITY.</xsd:documentation>
 						</xsd:annotation>
@@ -430,13 +430,13 @@ Rail transport, Roads and Road transport
 			<xsd:extension base="strictContainmentAggregationStructure">
 				<xsd:choice maxOccurs="unbounded">
 					<xsd:element ref="ControllableElementPriceRef"/>
-					<xsd:element ref="CellRef_"/>
+					<xsd:element ref="CellRef_Dummy"/>
 					<xsd:element ref="ControllableElementPrice"/>
 				</xsd:choice>
 			</xsd:extension>
 		</xsd:complexContent>
 	</xsd:complexType>
-	<xsd:element name="ControllableElementPrice" substitutionGroup="FarePrice_">
+	<xsd:element name="ControllableElementPrice" substitutionGroup="FarePrice_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A set of all possible price features of a CONTROLLABLE ELEMENT ELEMENT: default total price, discount in value or percentage etc.</xsd:documentation>
 		</xsd:annotation>
@@ -457,7 +457,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="ControllableElementPriceGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="ControllableElementPriceIdType"/>
+					<xsd:attribute name="id" type="ControllableElementPriceIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>

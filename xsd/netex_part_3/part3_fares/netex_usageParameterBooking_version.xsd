@@ -75,7 +75,7 @@ Rail transport, Roads and Road transport
 		<xsd:documentation>NeTEX: Booking USAGE PARAMETER types.</xsd:documentation>
 	</xsd:annotation>
 	<!-- ====  PURCHASE  WINDOW================================================ -->
-	<xsd:element name="PurchaseWindow" substitutionGroup="UsageParameter_">
+	<xsd:element name="PurchaseWindow" substitutionGroup="UsageParameter_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>The number and characteristics of persons entitled to use the public transport service instead of the original customer.</xsd:documentation>
 		</xsd:annotation>
@@ -99,7 +99,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="PurchaseWindowGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="PurchaseWindowIdType"/>
+					<xsd:attribute name="id" type="PurchaseWindowIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -164,7 +164,7 @@ Rail transport, Roads and Road transport
 		</xsd:sequence>
 	</xsd:group>
 	<!-- ====BOOKING POLICY=================================================== -->
-	<xsd:element name="BookingPolicy" abstract="true" substitutionGroup="UsageParameter_">
+	<xsd:element name="BookingPolicy" abstract="true" substitutionGroup="UsageParameter_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>The number and characteristics of persons entitled to use the public transport service instead of the original customer. +v1.2.2</xsd:documentation>
 		</xsd:annotation>
@@ -188,7 +188,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="BookingPolicyGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="BookingPolicyIdType"/>
+					<xsd:attribute name="id" type="BookingPolicyIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -218,7 +218,7 @@ Rail transport, Roads and Road transport
 		</xsd:sequence>
 	</xsd:group>
 	<!-- ====RESERVING=================================================== -->
-	<xsd:element name="Reserving" substitutionGroup="UsageParameter_">
+	<xsd:element name="Reserving" substitutionGroup="UsageParameter_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>The number and characteristics of persons entitled to use the public transport service instead of the original customer.</xsd:documentation>
 		</xsd:annotation>
@@ -245,7 +245,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="ReservingGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="ReservingIdType"/>
+					<xsd:attribute name="id" type="ReservingIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -269,7 +269,7 @@ Rail transport, Roads and Road transport
 		<xsd:sequence>
 			<xsd:element name="ReservingRequirements" type="ServiceReservationFacilityListOfEnumerations" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Nature of resrevation required.</xsd:documentation>
+					<xsd:documentation>Nature of reservation required.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element name="MinimumNumberToReserve" type="NumberOfPassengers" minOccurs="0">
@@ -279,7 +279,7 @@ Rail transport, Roads and Road transport
 			</xsd:element>
 			<xsd:element name="MaximumNumberToReserve" type="NumberOfPassengers" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Minimum number of passsengers required to be able to make a reservation.</xsd:documentation>
+					<xsd:documentation>Minimum number of passengers required to be able to make a reservation.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element name="MustReserveWholeCompartment" type="xsd:boolean" default="false" minOccurs="0">
@@ -319,7 +319,7 @@ Rail transport, Roads and Road transport
 		<xsd:sequence>
 			<xsd:element name="ReservationChargeType" type="ReservationChargeTypeEnumeration" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Nature of reervation fee.</xsd:documentation>
+					<xsd:documentation>Nature of reservation fee.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element name="FeeBasis" type="PerBasisEnumeration" minOccurs="0">
@@ -345,7 +345,7 @@ Rail transport, Roads and Road transport
 		</xsd:sequence>
 	</xsd:group>
 	<!-- ====RESERVING=================================================== -->
-	<xsd:element name="Cancelling" substitutionGroup="UsageParameter_">
+	<xsd:element name="Cancelling" substitutionGroup="UsageParameter_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>The number and characteristics of persons entitled to use the public transport service instead of the original customer.</xsd:documentation>
 		</xsd:annotation>
@@ -369,7 +369,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="CancellingGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="CancellingIdType"/>
+					<xsd:attribute name="id" type="CancellingIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>

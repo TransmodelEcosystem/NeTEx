@@ -3,11 +3,13 @@
 	<!-- ======================================================================= -->
 	<xsd:include schemaLocation="netex_servicePattern_support.xsd"/>
 	<xsd:include schemaLocation="../part1_tacticalPlanning/netex_fareZone_support.xsd"/>
+	<xsd:include schemaLocation="../../netex_part_1/part1_ifopt/netex_ifopt_checkConstraint_version.xsd"/>
 	<xsd:include schemaLocation="netex_journeyPattern_version.xsd"/>
 	<xsd:include schemaLocation="netex_timingPattern_version.xsd"/>
 	<xsd:include schemaLocation="netex_siteConnection_version.xsd"/>
 	<xsd:include schemaLocation="../part1_networkDescription/netex_flexibleNetwork_version.xsd"/>
 	<xsd:include schemaLocation="../../netex_part_2/part2_occupancy/netex_oc_occupancy_version.xsd"/>
+	<xsd:include schemaLocation="../../netex_part_2/part2_journeyTimes/netex_vehicleJourneyStopAssignment_version.xsd"/>
 	<!-- ======================================================================= -->
 	<xsd:annotation>
 		<xsd:appinfo>
@@ -89,7 +91,7 @@ Rail transport, Roads and Road transport
 		<xsd:documentation>NetEx: SERVICE PATTERN types.</xsd:documentation>
 	</xsd:annotation>
 	<!--CLOSE COUPLED WITH JourneyPattern_version-->
-	<!-- ===ENTIITY IN VERSION IN FRAME====(Used in SERVICE FRAME)=================================================== -->
+	<!-- ===ENTITY IN VERSION IN FRAME====(Used in SERVICE FRAME)=================================================== -->
 	<xsd:group name="ServiceInFrameGroup">
 		<xsd:annotation>
 			<xsd:documentation>Service related elements in frame.</xsd:documentation>
@@ -201,7 +203,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="ScheduledStopPointGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="ScheduledStopPointIdType" use="optional"/>
+					<xsd:attribute name="id" type="ScheduledStopPointIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -266,7 +268,7 @@ Rail transport, Roads and Road transport
 			</xsd:element>
 			<xsd:element name="NameSuffix" type="MultilingualString" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Optiona l Suffix for Name of SCHEDULED STOP POINT.</xsd:documentation>
+					<xsd:documentation>Optional suffix for Name of SCHEDULED STOP POINT.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element name="Description" type="MultilingualString" minOccurs="0">
@@ -324,7 +326,7 @@ Rail transport, Roads and Road transport
 			</xsd:element>
 			<xsd:element name="ExternalStopPointRef" type="ExternalObjectRefStructure" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>An alternative code that uniquely identifies the STOP POINT. pecifically for use in AVMS systems that require an alias, if. For VDV compatibility. DEPRECATED - use privateCodes. -v2.0</xsd:documentation>
+					<xsd:documentation>An alternative code that uniquely identifies the STOP POINT. Specifically for use in AVMS systems that require an alias, introduced for VDV compatibility. DEPRECATED - use privateCodes. -v2.0</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 		</xsd:sequence>
@@ -410,7 +412,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="ServiceLinkGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="ServiceLinkIdType"/>
+					<xsd:attribute name="id" type="ServiceLinkIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -474,7 +476,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="StopAreaGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="StopAreaIdType"/>
+					<xsd:attribute name="id" type="StopAreaIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -534,7 +536,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="ConnectionGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="ConnectionIdType"/>
+					<xsd:attribute name="id" type="ConnectionIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -611,7 +613,7 @@ Rail transport, Roads and Road transport
 				</xsd:element>
 				<xsd:element name="VehicleMeetingPointRef" type="PointRefStructure" minOccurs="0">
 					<xsd:annotation>
-						<xsd:documentation>VEHICLE MEETING POINT at END OF CONENCTION. +V1.2.2. NB This is typed only to POINT to avoid forward dependency</xsd:documentation>
+						<xsd:documentation>VEHICLE MEETING POINT at END OF CONNECTION. +v1.2.2. NB This is typed only to POINT to avoid forward dependency</xsd:documentation>
 					</xsd:annotation>
 				</xsd:element>
 			</xsd:choice>
@@ -639,7 +641,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="ServicePatternGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="ServicePatternIdType"/>
+					<xsd:attribute name="id" type="ServicePatternIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -689,7 +691,7 @@ Rail transport, Roads and Road transport
 		</xsd:sequence>
 	</xsd:group>
 	<!-- ======================================================================= -->
-	<xsd:element name="ServiceJourneyPattern" substitutionGroup="JourneyPattern_">
+	<xsd:element name="ServiceJourneyPattern" substitutionGroup="JourneyPattern_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>The JOURNEY PATTERN for a (passenger carrying) SERVICE JOURNEY.</xsd:documentation>
 		</xsd:annotation>
@@ -713,7 +715,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="ServiceJourneyPatternGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="ServiceJourneyPatternIdType" use="optional"/>
+					<xsd:attribute name="id" type="ServiceJourneyPatternIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -805,7 +807,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="StopPointInJourneyPatternGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="StopPointInJourneyPatternIdType"/>
+					<xsd:attribute name="id" type="StopPointInJourneyPatternIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -901,6 +903,13 @@ Rail transport, Roads and Road transport
 					<xsd:documentation>Nature of use of stop, e.g. access, interchange only, or pass through. Default is Access.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
+			<xsd:group ref="QuayAssignmentGroup"/>
+			<xsd:element ref="AccessibilityAssessment" minOccurs="0"/>
+			<xsd:element name="checkConstraints" type="checkConstraints_RelStructure" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Implements the navigation from processes or barriers that the travellers will be facing (e.g., security check, check-in, etc.). +v2.1</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
 			<xsd:choice>
 				<xsd:element name="bookingArrangements" type="bookingArrangements_RelStructure" minOccurs="0">
 					<xsd:annotation>
@@ -951,10 +960,32 @@ Rail transport, Roads and Road transport
 			</xsd:extension>
 		</xsd:complexContent>
 	</xsd:complexType>
-	<xsd:element name="ServiceLinkInJourneyPattern" type="ServiceLinkInJourneyPattern_VersionedChildStructure" substitutionGroup="LinkInLinkSequence">
+	<xsd:element name="ServiceLinkInJourneyPattern" substitutionGroup="LinkInLinkSequence">
 		<xsd:annotation>
 			<xsd:documentation>The use of a SERVICE LINK in a specified order. within a JOURNEY PATTERN or SERVICE PATTERN.</xsd:documentation>
 		</xsd:annotation>
+		<xsd:complexType>
+			<xsd:complexContent>
+				<xsd:restriction base="ServiceLinkInJourneyPattern_VersionedChildStructure">
+					<xsd:sequence>
+						<xsd:sequence>
+							<xsd:group ref="EntityInVersionGroup" minOccurs="0"/>
+						</xsd:sequence>
+						<xsd:sequence>
+							<xsd:group ref="VersionedChildGroup"/>
+						</xsd:sequence>
+						<xsd:sequence>
+							<xsd:group ref="LinkInLinkSequenceGroup"/>
+						</xsd:sequence>
+						<xsd:sequence>
+							<xsd:group ref="TimingLinkInJourneyPatternGroup" minOccurs="0"/>
+							<xsd:group ref="ServiceLinkInJourneyPatternGroup"/>
+						</xsd:sequence>
+					</xsd:sequence>
+					<xsd:attribute name="id" type="ServiceLinkInJourneyPatternIdType" use="required"/>
+				</xsd:restriction>
+			</xsd:complexContent>
+		</xsd:complexType>
 	</xsd:element>
 	<xsd:complexType name="ServiceLinkInJourneyPattern_VersionedChildStructure">
 		<xsd:annotation>
@@ -980,7 +1011,7 @@ Rail transport, Roads and Road transport
 	<!-- ======================================================================= -->
 	<xsd:element name="ScheduledStopPointView" type="ScheduledStopPoint_DerivedViewStructure" substitutionGroup="DerivedView">
 		<xsd:annotation>
-			<xsd:documentation>Simplified view of SCHEDULED STOP POINT. Includes derived some propertries of a stop.</xsd:documentation>
+			<xsd:documentation>Simplified view of SCHEDULED STOP POINT. Includes derived some properties of a stop.</xsd:documentation>
 		</xsd:annotation>
 	</xsd:element>
 	<xsd:complexType name="ScheduledStopPoint_DerivedViewStructure">

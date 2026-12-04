@@ -102,7 +102,7 @@ Rail transport, Roads and Road transport
 		</xsd:appinfo>
 		<xsd:documentation>NeTEx: CUSTOMER PURCHASE PACKAGE types.</xsd:documentation>
 	</xsd:annotation>
-	<!-- ===ENTIITY IN VERSION IN FRAME====Used in SERVICE FRAME)=================================================== -->
+	<!-- ===ENTITY IN VERSION IN FRAME====Used in SERVICE FRAME)=================================================== -->
 	<xsd:group name="CustomerPurchasePackageInFrameGroup">
 		<xsd:annotation>
 			<xsd:documentation>CUSTOMER PURCHASE PACKAGEs of a FARE FRAME.</xsd:documentation>
@@ -162,17 +162,17 @@ Rail transport, Roads and Road transport
 			<xsd:extension base="containmentAggregationStructure">
 				<xsd:choice maxOccurs="unbounded">
 					<xsd:element ref="TravelSpecificationRef"/>
-					<xsd:element ref="TravelSpecification_"/>
+					<xsd:element ref="TravelSpecification_Dummy"/>
 				</xsd:choice>
 			</xsd:extension>
 		</xsd:complexContent>
 	</xsd:complexType>
-	<xsd:element name="TravelSpecification_" abstract="true" type="DataManagedObjectStructure" substitutionGroup="FareContractEntry_">
+	<xsd:element name="TravelSpecification_Dummy" abstract="true" type="DataManagedObjectStructure" substitutionGroup="FareContractEntry_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>Dummy type for FARE CONTRACT ENTRY.</xsd:documentation>
 		</xsd:annotation>
 	</xsd:element>
-	<xsd:element name="TravelSpecification" substitutionGroup="TravelSpecification_">
+	<xsd:element name="TravelSpecification" substitutionGroup="TravelSpecification_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>The recording of a specification by a customer of parameters giving details of an intended consumption (e.g. origin and destination of a travel).</xsd:documentation>
 		</xsd:annotation>
@@ -196,7 +196,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="TravelSpecificationGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="TravelSpecificationIdType"/>
+					<xsd:attribute name="id" type="TravelSpecificationIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -254,18 +254,18 @@ Rail transport, Roads and Road transport
 	</xsd:group>
 	<xsd:group name="TravelSpecificationPriceGroup">
 		<xsd:annotation>
-			<xsd:documentation>Price lements for TRAVEL SPECIFICATION.</xsd:documentation>
+			<xsd:documentation>Price elements for TRAVEL SPECIFICATION.</xsd:documentation>
 		</xsd:annotation>
 		<xsd:sequence>
 			<xsd:choice minOccurs="0">
 				<xsd:element ref="FarePriceRef"/>
-				<xsd:element ref="CellRef_"/>
+				<xsd:element ref="CellRef_Dummy"/>
 			</xsd:choice>
 			<xsd:group ref="PaymentAmountGroup"/>
 		</xsd:sequence>
 	</xsd:group>
 	<!-- ====  REQUESTED TRAVEL SPECIFICATION  ================================================ -->
-	<xsd:element name="RequestedTravelSpecification" substitutionGroup="TravelSpecification_">
+	<xsd:element name="RequestedTravelSpecification" substitutionGroup="TravelSpecification_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>The recording of a specification by a customer of parameters giving details of an intended consumption (e.g. origin and destination of a travel).</xsd:documentation>
 		</xsd:annotation>
@@ -292,7 +292,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="RequestedTravelSpecificationGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="RequestedTravelSpecificationIdType"/>
+					<xsd:attribute name="id" type="RequestedTravelSpecificationIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -329,7 +329,7 @@ Rail transport, Roads and Road transport
 			</xsd:extension>
 		</xsd:complexContent>
 	</xsd:complexType>
-	<xsd:element name="OfferedTravelSpecification" substitutionGroup="TravelSpecification_">
+	<xsd:element name="OfferedTravelSpecification" substitutionGroup="TravelSpecification_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A set of parameters giving details of the intended  consumption of access rights associated with an offer or a purchase. (e.g. origin and destination of a travel, class of travel, etc.).
 .</xsd:documentation>
@@ -357,7 +357,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="OfferedTravelSpecificationGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="OfferedTravelSpecificationIdType"/>
+					<xsd:attribute name="id" type="OfferedTravelSpecificationIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -393,7 +393,7 @@ Rail transport, Roads and Road transport
 			</xsd:extension>
 		</xsd:complexContent>
 	</xsd:complexType>
-	<xsd:element name="SpecificParameterAssignment" substitutionGroup="AccessRightParameterAssignment_">
+	<xsd:element name="SpecificParameterAssignment" substitutionGroup="AccessRightParameterAssignment_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A VALIDITY PARAMETER ASSIGNMENT specifying practical parameters during a TRAVEL SPECIFICATION, within a given fare structure (e.g. the origin or destination zone in a zone-counting system).</xsd:documentation>
 		</xsd:annotation>
@@ -422,7 +422,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="SpecificParameterAssignmentGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="SpecificParameterAssignmentIdType"/>
+					<xsd:attribute name="id" type="SpecificParameterAssignmentIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -453,7 +453,7 @@ Rail transport, Roads and Road transport
 			<xsd:element ref="DistributionAssignmentRef" minOccurs="0"/>
 			<xsd:element name="RetailingOrganizationRef" type="OrganisationRefStructure" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Organizatio that sold product. instance.</xsd:documentation>
+					<xsd:documentation>Organisation that sold product instance.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element name="CollectionPointRef" type="PointRefStructure" minOccurs="0">
@@ -475,7 +475,7 @@ Rail transport, Roads and Road transport
 			</xsd:element>
 			<xsd:element name="includes" type="specificParameterAssignments_RelStructure" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Assignments Logically included in this group. Groups are combined acording to the Operator.</xsd:documentation>
+					<xsd:documentation>Assignments logically included in this group. Groups are combined according to the Operator.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 		</xsd:sequence>
@@ -494,7 +494,7 @@ Rail transport, Roads and Road transport
 			</xsd:extension>
 		</xsd:complexContent>
 	</xsd:complexType>
-	<xsd:element name="CustomerPurchasePackage" substitutionGroup="PriceableObject_">
+	<xsd:element name="CustomerPurchasePackage" substitutionGroup="PriceableObject_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A purchase of a SALES OFFER PACKAGE by a CUSTOMER, giving access rights to one or several FARE PRODUCTs materialised as one or several TRAVEL DOCUMENTs.</xsd:documentation>
 		</xsd:annotation>
@@ -515,7 +515,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="CustomerPurchasePackageGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="CustomerPurchasePackageIdType"/>
+					<xsd:attribute name="id" type="CustomerPurchasePackageIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -589,7 +589,7 @@ Rail transport, Roads and Road transport
 			<xsd:element ref="TravelSpecificationSummaryView" minOccurs="0"/>
 			<xsd:element name="travelSpecifications" type="travelSpecifications_RelStructure" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>TRAVEL SPEECIFICATIONs for FARE CONTRACT.</xsd:documentation>
+					<xsd:documentation>TRAVEL SPECIFICATIONs for FARE CONTRACT.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element name="validityParameterAssignments" type="customerPurchaseParameterAssignments_RelStructure" minOccurs="0">
@@ -689,7 +689,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="CustomerPurchasePackageElementGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="CustomerPurchasePackageElementIdType"/>
+					<xsd:attribute name="id" type="CustomerPurchasePackageElementIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -777,7 +777,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="CustomerPurchasePackageElementAccessGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="CustomerPurchasePackageElementAccessIdType"/>
+					<xsd:attribute name="id" type="CustomerPurchasePackageElementAccessIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -844,12 +844,12 @@ Rail transport, Roads and Road transport
 							<xsd:documentation>A set of all possible price features of a CUSTOMER PURCHASE PACKAGE ELEMENT: default total price, discount in value or percentage etc.</xsd:documentation>
 						</xsd:annotation>
 					</xsd:element>
-					<xsd:element ref="CellRef_"/>
+					<xsd:element ref="CellRef_Dummy"/>
 				</xsd:choice>
 			</xsd:extension>
 		</xsd:complexContent>
 	</xsd:complexType>
-	<xsd:element name="CustomerPurchasePackagePrice" substitutionGroup="FarePrice_">
+	<xsd:element name="CustomerPurchasePackagePrice" substitutionGroup="FarePrice_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A set of all possible price features of a CUSTOMER PURCHASE PACKAGE ELEMENT: default total price, discount in value or percentage etc.</xsd:documentation>
 		</xsd:annotation>
@@ -870,7 +870,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="CustomerPurchasePackagePriceGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="CustomerPurchasePackagePriceIdType"/>
+					<xsd:attribute name="id" type="CustomerPurchasePackagePriceIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -913,7 +913,7 @@ Rail transport, Roads and Road transport
 			</xsd:extension>
 		</xsd:complexContent>
 	</xsd:complexType>
-	<xsd:element name="CustomerPurchaseParameterAssignment" substitutionGroup="AccessRightParameterAssignment_">
+	<xsd:element name="CustomerPurchaseParameterAssignment" substitutionGroup="AccessRightParameterAssignment_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A VALIDITY PARAMETER ASSIGNMENT specifying practical parameters for use in a CUSTOMER PURCHASE PACKAGE.</xsd:documentation>
 		</xsd:annotation>
@@ -942,7 +942,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="CustomerPurchaseParameterAssignmentGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="CustomerPurchaseParameterAssignmentIdType"/>
+					<xsd:attribute name="id" type="CustomerPurchaseParameterAssignmentIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>

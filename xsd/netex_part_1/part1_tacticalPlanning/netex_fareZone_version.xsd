@@ -111,7 +111,7 @@ Rail transport, Roads and Road transport
 	</xsd:complexType>
 	<xsd:complexType name="fareScheduledStopPointsInFrame_RelStructure">
 		<xsd:annotation>
-			<xsd:documentation>Type for containment in frame of FARE SCHEUDLED STOP POINT.</xsd:documentation>
+			<xsd:documentation>Type for containment in frame of FARE SCHEDULED STOP POINT.</xsd:documentation>
 		</xsd:annotation>
 		<xsd:complexContent>
 			<xsd:extension base="frameContainmentStructure">
@@ -178,7 +178,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="FareScheduledStopPointGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="FareScheduledStopPointIdType" use="optional"/>
+					<xsd:attribute name="id" type="FareScheduledStopPointIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -211,7 +211,7 @@ Rail transport, Roads and Road transport
 			</xsd:element>
 			<xsd:element name="AccountingStopPointRef" type="FareScheduledStopPointRefStructure" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Station to use for accounting (TAP TSi B1)</xsd:documentation>
+					<xsd:documentation>Station to use for accounting (TAP TSI B1)</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element ref="BorderPointRef" minOccurs="0"/>
@@ -255,7 +255,7 @@ Rail transport, Roads and Road transport
 							</xsd:choice>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="BorderPointIdType"/>
+					<xsd:attribute name="id" type="BorderPointIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -329,7 +329,7 @@ Rail transport, Roads and Road transport
 							<xsd:element ref="ScheduledStopPointView" minOccurs="0"/>
 							<xsd:element name="AbridgementRanking" type="xsd:integer" minOccurs="0">
 								<xsd:annotation>
-									<xsd:documentation>Relative ranking for omitting this FARE POINT IN JOURNEY PATTERN when presenting an abridged verson of the series as an itinerary. 1=High, i.e. omit first.</xsd:documentation>
+									<xsd:documentation>Relative ranking for omitting this FARE POINT IN JOURNEY PATTERN when presenting an abridged version of the series as an itinerary. 1=High, i.e. omit first.</xsd:documentation>
 								</xsd:annotation>
 							</xsd:element>
 							<xsd:element name="PresentationPosition" type="SeriesPresentationEnumeration" minOccurs="0">
@@ -355,7 +355,7 @@ Rail transport, Roads and Road transport
 							</xsd:element>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="FarePointInPatternIdType"/>
+					<xsd:attribute name="id" type="FarePointInPatternIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -378,12 +378,12 @@ Rail transport, Roads and Road transport
 			<xsd:element ref="ScheduledStopPointView" minOccurs="0"/>
 			<xsd:element name="AbridgementRanking" type="xsd:integer" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Relative ranking for omitting this FARE POINT IN JOURNEY PATTERN when presenting an abridged verson of the series. 1=High.- omit first.</xsd:documentation>
+					<xsd:documentation>Relative ranking for omitting this FARE POINT IN JOURNEY PATTERN when presenting an abridged version of the series. 1=High - omit first.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element name="PresentationPosition" type="SeriesPresentationEnumeration" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Relative positiion to be given to name of point when presenting it in a list of stops (Left, right etc). Allows TAP itinerary to be constructed.</xsd:documentation>
+					<xsd:documentation>Relative position to be given to name of point when presenting it in a list of stops (Left, right etc). Allows TAP itinerary to be constructed.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element name="IsForbidden" type="xsd:boolean" default="false" minOccurs="0">
@@ -418,7 +418,7 @@ Rail transport, Roads and Road transport
 			</xsd:extension>
 		</xsd:complexContent>
 	</xsd:complexType>
-	<xsd:element name="FareSection" substitutionGroup="Section_">
+	<xsd:element name="FareSection" substitutionGroup="Section_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A subdivision of a JOURNEY PATTERN consisting of consecutive POINTs IN JOURNEY PATTERN, used to define an element of the fare structure.</xsd:documentation>
 		</xsd:annotation>
@@ -445,7 +445,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="FareSectionGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="FareSectionIdType"/>
+					<xsd:attribute name="id" type="FareSectionIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -484,7 +484,7 @@ Rail transport, Roads and Road transport
 		</xsd:sequence>
 	</xsd:group>
 	<!-- ======================================================================= -->
-	<xsd:element name="FareZone" substitutionGroup="TariffZone_">
+	<xsd:element name="FareZone" substitutionGroup="TariffZone_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A specialization of TARIFF ZONE to include FARE SECTIONs.</xsd:documentation>
 		</xsd:annotation>
@@ -513,7 +513,7 @@ Rail transport, Roads and Road transport
 						<xsd:sequence>
 							<xsd:element name="ParentFareZoneRef" type="FareZoneRefStructure" minOccurs="0">
 								<xsd:annotation>
-									<xsd:documentation>Parent FARe ZONE that contains this ZONE.</xsd:documentation>
+									<xsd:documentation>Parent FARE ZONE that contains this ZONE.</xsd:documentation>
 								</xsd:annotation>
 							</xsd:element>
 							<xsd:element name="ZoneTopology" type="ZoneTopologyEnumeration" minOccurs="0">
@@ -545,7 +545,7 @@ Rail transport, Roads and Road transport
 							</xsd:element>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="FareZoneIdType"/>
+					<xsd:attribute name="id" type="FareZoneIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -567,7 +567,7 @@ Rail transport, Roads and Road transport
 		<xsd:sequence>
 			<xsd:element name="ParentFareZoneRef" type="FareZoneRefStructure" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Parent FARe ZONE that contains this ZONE.</xsd:documentation>
+					<xsd:documentation>Parent FARE ZONE that contains this ZONE.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element name="ZoneTopology" type="ZoneTopologyEnumeration" minOccurs="0">

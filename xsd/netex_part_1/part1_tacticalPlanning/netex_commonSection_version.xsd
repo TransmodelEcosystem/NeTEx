@@ -52,7 +52,7 @@ Rail transport, Roads and Road transport
 		<xsd:documentation>COMMONSECTION types for NeTEx.</xsd:documentation>
 	</xsd:annotation>
 	<!-- ======================================================================= -->
-	<!-- ===ENTIITY IN VERSION IN FRAME====Used in SERVICE FRAME)=================================================== -->
+	<!-- ===ENTITY IN VERSION IN FRAME====Used in SERVICE FRAME)=================================================== -->
 	<xsd:group name="SectionInFrameGroup">
 		<xsd:annotation>
 			<xsd:documentation>SECTION elements in frame.</xsd:documentation>
@@ -86,7 +86,7 @@ Rail transport, Roads and Road transport
 	<!-- ========= ============================================================== -->
 	<!-- ==COMMON SECTION=========================================================== -->
 	<!-- ======================================================================= -->
-	<xsd:element name="CommonSection" substitutionGroup="Section_">
+	<xsd:element name="CommonSection" substitutionGroup="Section_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A shared set of LINKS or POINTs. A part of a public transport network where the ROUTEs of several JOURNEY PATTERNs are going in parallel and where the synchronisation of SERVICE JOURNEYs may be planned and controlled with respect to commonly used LINKs and STOP POINTs. COMMON SECTIONs are defined arbitrarily and need not cover the total lengths of topologically bundled sections.</xsd:documentation>
 		</xsd:annotation>
@@ -110,7 +110,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="CommonSectionGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="CommonSectionIdType" use="optional">
+					<xsd:attribute name="id" type="CommonSectionIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of COMMON SECTION.</xsd:documentation>
 						</xsd:annotation>
@@ -144,7 +144,7 @@ Rail transport, Roads and Road transport
 				</xsd:element>
 				<xsd:element name="members" type="commonSectionPointMembers_RelStructure">
 					<xsd:annotation>
-						<xsd:documentation>[DEPRECATED: renamed to PointsOnSection - included for backwards comaptibilty - use PointsOnSection instead Ordered collection of POINTS used in the COMMON SECTION.</xsd:documentation>
+						<xsd:documentation>[DEPRECATED: renamed to PointsOnSection - included for backwards compatibility - use PointsOnSection instead Ordered collection of POINTS used in the COMMON SECTION.</xsd:documentation>
 					</xsd:annotation>
 				</xsd:element>
 			</xsd:choice>

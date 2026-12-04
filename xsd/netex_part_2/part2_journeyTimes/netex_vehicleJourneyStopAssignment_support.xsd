@@ -80,6 +80,27 @@ Rail transport, Roads and Road transport
 						<xsd:documentation>Identifier of referenced a VEHICLE TYPE STOP ASSIGNMENT.</xsd:documentation>
 					</xsd:annotation>
 				</xsd:attribute>
+				<xsd:attribute name="nameOfRefClass" type="NameOfClassVehicleTypeStopAssignmentRefStructureType" default="VehicleTypeStopAssignment">
+					<xsd:annotation>
+						<xsd:documentation>Automatic reference class for VehicleTypeStopAssignmentRefStructure</xsd:documentation>
+					</xsd:annotation>
+				</xsd:attribute>
+				<xsd:attribute name="modification" type="ModificationEnumeration" use="optional">
+					<xsd:annotation>
+						<xsd:documentation>Nature of last modification: new, revise, delete, unchanged.</xsd:documentation>
+					</xsd:annotation>
+				</xsd:attribute>
+				<xsd:attribute name="versionRef" type="VersionIdType" use="optional">
+					<xsd:annotation>
+						<xsd:documentation>Identifier of version of referenced entity. For use when reference is External and a specific version is required. Mutually exclusive with version</xsd:documentation>
+					</xsd:annotation>
+				</xsd:attribute>
+				<xsd:attribute name="uri" type="xsd:anyURI" use="optional">
+					<xsd:annotation>
+						<xsd:documentation>Location of the external entity. +v2.0</xsd:documentation>
+					</xsd:annotation>
+				</xsd:attribute>
+				<xsd:attributeGroup ref="ReferenceModificationDetailsGroup"/>
 			</xsd:restriction>
 		</xsd:simpleContent>
 	</xsd:complexType>
@@ -106,38 +127,80 @@ Rail transport, Roads and Road transport
 						<xsd:documentation>Identifier of a PASSENGER STOP ASSIGNMENT.</xsd:documentation>
 					</xsd:annotation>
 				</xsd:attribute>
+				<xsd:attribute name="nameOfRefClass" type="NameOfClassVehicleJourneyStopAssignmentRefStructureType" default="VehicleJourneyStopAssignment">
+					<xsd:annotation>
+						<xsd:documentation>Automatic reference class for VehicleJourneyStopAssignmentRefStructure</xsd:documentation>
+					</xsd:annotation>
+				</xsd:attribute>
+				<xsd:attribute name="modification" type="ModificationEnumeration" use="optional">
+					<xsd:annotation>
+						<xsd:documentation>Nature of last modification: new, revise, delete, unchanged.</xsd:documentation>
+					</xsd:annotation>
+				</xsd:attribute>
+				<xsd:attribute name="versionRef" type="VersionIdType" use="optional">
+					<xsd:annotation>
+						<xsd:documentation>Identifier of version of referenced entity. For use when reference is External and a specific version is required. Mutually exclusive with version</xsd:documentation>
+					</xsd:annotation>
+				</xsd:attribute>
+				<xsd:attribute name="uri" type="xsd:anyURI" use="optional">
+					<xsd:annotation>
+						<xsd:documentation>Location of the external entity. +v2.0</xsd:documentation>
+					</xsd:annotation>
+				</xsd:attribute>
+				<xsd:attributeGroup ref="ReferenceModificationDetailsGroup"/>
 			</xsd:restriction>
 		</xsd:simpleContent>
 	</xsd:complexType>
 	<!-- ==== TRAIN COMPONENT LABEL ASSIGNMENT ================================= -->
 	<xsd:simpleType name="TrainComponentLabelAssignmentIdType">
 		<xsd:annotation>
-			<xsd:documentation>Type for identifier of a TRAIN COMPONENT NUMBER ASSIGNNMENT.</xsd:documentation>
+			<xsd:documentation>Type for identifier of a TRAIN COMPONENT NUMBER ASSIGNMENT.</xsd:documentation>
 		</xsd:annotation>
 		<xsd:restriction base="AssignmentIdType"/>
 	</xsd:simpleType>
 	<xsd:element name="TrainComponentLabelAssignmentRef" type="TrainComponentLabelAssignmentRefStructure" substitutionGroup="AssignmentRef">
 		<xsd:annotation>
-			<xsd:documentation>Reference to a TRAIN COMPONENT NUMBER ASSIGNNMENT.</xsd:documentation>
+			<xsd:documentation>Reference to a TRAIN COMPONENT NUMBER ASSIGNMENT.</xsd:documentation>
 		</xsd:annotation>
 	</xsd:element>
 	<xsd:complexType name="TrainComponentLabelAssignmentRefStructure">
 		<xsd:annotation>
-			<xsd:documentation>Type for a reference to a TRAIN COMPONENT NUMBER ASSIGNNMENT.</xsd:documentation>
+			<xsd:documentation>Type for a reference to a TRAIN COMPONENT NUMBER ASSIGNMENT.</xsd:documentation>
 		</xsd:annotation>
 		<xsd:simpleContent>
 			<xsd:restriction base="AssignmentRefStructure">
 				<xsd:attribute name="ref" type="TrainComponentLabelAssignmentIdType" use="required">
 					<xsd:annotation>
-						<xsd:documentation>Identifier of a TRAIN COMPONENT NUMBER ASSIGNNMENT.</xsd:documentation>
+						<xsd:documentation>Identifier of a TRAIN COMPONENT NUMBER ASSIGNMENT.</xsd:documentation>
 					</xsd:annotation>
 				</xsd:attribute>
+				<xsd:attribute name="nameOfRefClass" type="NameOfClassTrainComponentLabelAssignmentRefStructureType" default="TrainComponentLabelAssignment">
+					<xsd:annotation>
+						<xsd:documentation>Automatic reference class for TrainComponentLabelAssignmentRefStructure</xsd:documentation>
+					</xsd:annotation>
+				</xsd:attribute>
+				<xsd:attribute name="modification" type="ModificationEnumeration" use="optional">
+					<xsd:annotation>
+						<xsd:documentation>Nature of last modification: new, revise, delete, unchanged.</xsd:documentation>
+					</xsd:annotation>
+				</xsd:attribute>
+				<xsd:attribute name="versionRef" type="VersionIdType" use="optional">
+					<xsd:annotation>
+						<xsd:documentation>Identifier of version of referenced entity. For use when reference is External and a specific version is required. Mutually exclusive with version</xsd:documentation>
+					</xsd:annotation>
+				</xsd:attribute>
+				<xsd:attribute name="uri" type="xsd:anyURI" use="optional">
+					<xsd:annotation>
+						<xsd:documentation>Location of the external entity. +v2.0</xsd:documentation>
+					</xsd:annotation>
+				</xsd:attribute>
+				<xsd:attributeGroup ref="ReferenceModificationDetailsGroup"/>
 			</xsd:restriction>
 		</xsd:simpleContent>
 	</xsd:complexType>
 	<xsd:complexType name="TrainComponentLabelAssignmentRefs_RelStructure">
 		<xsd:annotation>
-			<xsd:documentation>Type for a list of TRAIN COMPONENT NUMBER ASSIGNNMENTs.</xsd:documentation>
+			<xsd:documentation>Type for a list of TRAIN COMPONENT NUMBER ASSIGNMENTs.</xsd:documentation>
 		</xsd:annotation>
 		<xsd:complexContent>
 			<xsd:extension base="oneToManyRelationshipStructure">
@@ -170,6 +233,27 @@ Rail transport, Roads and Road transport
 						<xsd:documentation>Identifier of a PASSENGER STOP ASSIGNMENT.</xsd:documentation>
 					</xsd:annotation>
 				</xsd:attribute>
+				<xsd:attribute name="nameOfRefClass" type="NameOfClassDynamicStopAssignmentRefStructureType" default="DynamicStopAssignment">
+					<xsd:annotation>
+						<xsd:documentation>Automatic reference class for DynamicStopAssignmentRefStructure</xsd:documentation>
+					</xsd:annotation>
+				</xsd:attribute>
+				<xsd:attribute name="modification" type="ModificationEnumeration" use="optional">
+					<xsd:annotation>
+						<xsd:documentation>Nature of last modification: new, revise, delete, unchanged.</xsd:documentation>
+					</xsd:annotation>
+				</xsd:attribute>
+				<xsd:attribute name="versionRef" type="VersionIdType" use="optional">
+					<xsd:annotation>
+						<xsd:documentation>Identifier of version of referenced entity. For use when reference is External and a specific version is required. Mutually exclusive with version</xsd:documentation>
+					</xsd:annotation>
+				</xsd:attribute>
+				<xsd:attribute name="uri" type="xsd:anyURI" use="optional">
+					<xsd:annotation>
+						<xsd:documentation>Location of the external entity. +v2.0</xsd:documentation>
+					</xsd:annotation>
+				</xsd:attribute>
+				<xsd:attributeGroup ref="ReferenceModificationDetailsGroup"/>
 			</xsd:restriction>
 		</xsd:simpleContent>
 	</xsd:complexType>

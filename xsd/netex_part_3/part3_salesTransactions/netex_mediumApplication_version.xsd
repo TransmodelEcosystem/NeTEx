@@ -90,7 +90,7 @@ Rail transport, Roads and Road transport
 		</xsd:appinfo>
 		<xsd:documentation>MEDIUM APPLICATION data types</xsd:documentation>
 	</xsd:annotation>
-	<xsd:element name="MediumAccessDevice_" abstract="true">
+	<xsd:element name="MediumAccessDevice_Dummy" abstract="true">
 		<xsd:annotation>
 			<xsd:documentation>A component (mobile phone, smart card, etc) with the necessary facilities (hardware and software) to host a MEDIUM APPLICATION INSTANCE and communicate with a control device. +v1.2.2.</xsd:documentation>
 		</xsd:annotation>
@@ -101,7 +101,7 @@ Rail transport, Roads and Road transport
 		</xsd:complexType>
 	</xsd:element>
 	<!-- ====== MEDIUM ACCESS DEVICE ========================================== -->
-	<xsd:element name="MediumAccessDevice" substitutionGroup="netex:DataManagedObject">
+	<xsd:element name="MediumAccessDevice" substitutionGroup="DataManagedObject">
 		<xsd:annotation>
 			<xsd:documentation>A component (mobile phone, smart card, etc) with the necessary facilities (hardware and software) to host a MEDIUM APPLICATION INSTANCE and communicate with a control device. +v1.2.2.</xsd:documentation>
 		</xsd:annotation>
@@ -119,7 +119,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="MediumAccessDeviceGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="MediumAccessDeviceIdType" use="optional">
+					<xsd:attribute name="id" type="MediumAccessDeviceIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of ENTITY.</xsd:documentation>
 						</xsd:annotation>
@@ -184,7 +184,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="MediumAccessDeviceGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="MobileDeviceIdType" use="optional">
+					<xsd:attribute name="id" type="MobileDeviceIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of ENTITY.</xsd:documentation>
 						</xsd:annotation>
@@ -220,7 +220,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="MediumAccessDeviceGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="EmvCardIdType" use="optional">
+					<xsd:attribute name="id" type="EmvCardIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of ENTITY.</xsd:documentation>
 						</xsd:annotation>
@@ -259,7 +259,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="SmartCardGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="SmartcardIdType" use="optional">
+					<xsd:attribute name="id" type="SmartcardIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of ENTITY.</xsd:documentation>
 						</xsd:annotation>
@@ -322,7 +322,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="MediumApplicationInstanceGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="MediumApplicationInstanceIdType" use="optional">
+					<xsd:attribute name="id" type="MediumApplicationInstanceIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of ENTITY.</xsd:documentation>
 						</xsd:annotation>
@@ -365,7 +365,7 @@ Rail transport, Roads and Road transport
 		</xsd:sequence>
 	</xsd:group>
 	<!-- ====  MEDIUM ACCESS DEVICE SECURITY LISTING ======================================== -->
-	<xsd:element name="MediumAccessDeviceSecurityListing" substitutionGroup="SecurityListing_">
+	<xsd:element name="MediumAccessDeviceSecurityListing" substitutionGroup="SecurityListing_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A listing of a MEDIUM ACCESS DEVICE on a SECURITY LIST. +v1.2.2</xsd:documentation>
 		</xsd:annotation>
@@ -390,7 +390,7 @@ Rail transport, Roads and Road transport
 							</xsd:group>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="MediumAccessDeviceSecurityListingIdType" use="optional">
+					<xsd:attribute name="id" type="MediumAccessDeviceSecurityListingIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of ENTITY.</xsd:documentation>
 						</xsd:annotation>
@@ -441,7 +441,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="TypeOfMediumAccessDeviceGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="TypeOfMediumAccessDeviceIdType">
+					<xsd:attribute name="id" type="TypeOfMediumAccessDeviceIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of TYPE OF MEDIUM ACCESS DEVICE.</xsd:documentation>
 						</xsd:annotation>

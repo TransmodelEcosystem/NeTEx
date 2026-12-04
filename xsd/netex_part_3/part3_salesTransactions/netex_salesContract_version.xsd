@@ -189,7 +189,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="CustomerGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="CustomerIdType" use="optional">
+					<xsd:attribute name="id" type="CustomerIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of ENTITY.</xsd:documentation>
 						</xsd:annotation>
@@ -237,7 +237,7 @@ Rail transport, Roads and Road transport
 		<xsd:sequence>
 			<xsd:element name="Surname" type="xsd:normalizedString" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Curname of CUSTOMER.</xsd:documentation>
+					<xsd:documentation>Surname of CUSTOMER.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element name="FirstName" type="xsd:normalizedString" minOccurs="0">
@@ -354,7 +354,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="FareContractGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="FareContractIdType" use="optional">
+					<xsd:attribute name="id" type="FareContractIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of ENTITY.</xsd:documentation>
 						</xsd:annotation>
@@ -415,7 +415,7 @@ Rail transport, Roads and Road transport
 			</xsd:element>
 		</xsd:sequence>
 	</xsd:group>
-	<!-- ====P ASSENGER CONTRACT ENTRY-->
+	<!-- ====PASSENGER CONTRACT ENTRY-->
 	<xsd:complexType name="fareContractEntries_RelStructure">
 		<xsd:annotation>
 			<xsd:documentation>Type for a list of FARE CONTRACT ENTRYs.</xsd:documentation>
@@ -424,17 +424,17 @@ Rail transport, Roads and Road transport
 			<xsd:extension base="containmentAggregationStructure">
 				<xsd:choice maxOccurs="unbounded">
 					<xsd:element ref="FareContractEntryRef"/>
-					<xsd:element ref="FareContractEntry_"/>
+					<xsd:element ref="FareContractEntry_Dummy"/>
 				</xsd:choice>
 			</xsd:extension>
 		</xsd:complexContent>
 	</xsd:complexType>
-	<xsd:element name="FareContractEntry_" type="DataManagedObjectStructure" abstract="true" substitutionGroup="DataManagedObject">
+	<xsd:element name="FareContractEntry_Dummy" type="DataManagedObjectStructure" abstract="true" substitutionGroup="DataManagedObject">
 		<xsd:annotation>
 			<xsd:documentation>Dummy type for FARE CONTRACT ENTRY.</xsd:documentation>
 		</xsd:annotation>
 	</xsd:element>
-	<xsd:element name="FareContractEntry" abstract="true" substitutionGroup="FareContractEntry_">
+	<xsd:element name="FareContractEntry" abstract="true" substitutionGroup="FareContractEntry_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A log entry describing an event referring to the life of a FARE CONTRACT: initial contracting, sales, validation entries, etc. A subset of a FARE CONTRACT ENTRY is often materialised on a TRAVEL DOCUMENT.</xsd:documentation>
 		</xsd:annotation>
@@ -455,7 +455,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="FareContractEntryGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="FareContractEntryIdType" use="optional">
+					<xsd:attribute name="id" type="FareContractEntryIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of ENTITY.</xsd:documentation>
 						</xsd:annotation>
@@ -488,7 +488,7 @@ Rail transport, Roads and Road transport
 			</xsd:element>
 			<xsd:element ref="TypeOfFareContractEntryRef" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>A classifiication of FARE CONTRACT ENTRYs.</xsd:documentation>
+					<xsd:documentation>A classification of FARE CONTRACT ENTRYs.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element ref="FareContractRef" minOccurs="0"/>
@@ -534,7 +534,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="TypeOfValueGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="TypeOfFareContractIdType"/>
+					<xsd:attribute name="id" type="TypeOfFareContractIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -575,7 +575,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="TypeOfValueGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="TypeOfFareContractEntryIdType"/>
+					<xsd:attribute name="id" type="TypeOfFareContractEntryIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -620,7 +620,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="CustomerAccountGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="CustomerAccountIdType" use="optional">
+					<xsd:attribute name="id" type="CustomerAccountIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of ENTITY.</xsd:documentation>
 						</xsd:annotation>
@@ -702,7 +702,7 @@ Rail transport, Roads and Road transport
 			</xsd:element>
 			<xsd:element name="customerPurchasePackages" type="customerPurchasePackageRefs_RelStructure" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>CUSTOMER PURCHASE PACKAGES for CUSTOMER ACCOUT.</xsd:documentation>
+					<xsd:documentation>CUSTOMER PURCHASE PACKAGES for CUSTOMER ACCOUNT.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element ref="CustomerPaymentMeansRef" minOccurs="0"/>
@@ -750,7 +750,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="TypeOfValueGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="TypeOfCustomerAccountIdType"/>
+					<xsd:attribute name="id" type="TypeOfCustomerAccountIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -795,7 +795,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="TypeOfValueGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="CustomerAccountStatusIdType"/>
+					<xsd:attribute name="id" type="CustomerAccountStatusIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -809,7 +809,7 @@ Rail transport, Roads and Road transport
 		</xsd:complexContent>
 	</xsd:complexType>
 	<!-- ==== CUSTOMER ACCOUNT SECURITY LISTING ======================================== -->
-	<xsd:element name="CustomerAccountSecurityListing" substitutionGroup="SecurityListing_">
+	<xsd:element name="CustomerAccountSecurityListing" substitutionGroup="SecurityListing_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A listing of a CUSTOMER ACCOUNT on a SECURITY LIST.</xsd:documentation>
 		</xsd:annotation>
@@ -834,7 +834,7 @@ Rail transport, Roads and Road transport
 							</xsd:group>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="CustomerAccountSecurityListingIdType" use="optional">
+					<xsd:attribute name="id" type="CustomerAccountSecurityListingIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of ENTITY.</xsd:documentation>
 						</xsd:annotation>
@@ -864,7 +864,7 @@ Rail transport, Roads and Road transport
 		</xsd:sequence>
 	</xsd:group>
 	<!-- ==== CUSTOMER SECURITY LISTING ======================================== -->
-	<xsd:element name="CustomerSecurityListing" substitutionGroup="SecurityListing_">
+	<xsd:element name="CustomerSecurityListing" substitutionGroup="SecurityListing_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A listing of a CUSTOMER on a SECURITY LIST.</xsd:documentation>
 		</xsd:annotation>
@@ -889,7 +889,7 @@ Rail transport, Roads and Road transport
 							</xsd:group>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="CustomerSecurityListingIdType" use="optional">
+					<xsd:attribute name="id" type="CustomerSecurityListingIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of ENTITY.</xsd:documentation>
 						</xsd:annotation>
@@ -919,7 +919,7 @@ Rail transport, Roads and Road transport
 		</xsd:sequence>
 	</xsd:group>
 	<!-- ==== FARE CONTRACT SECURITY LISTING ======================================== -->
-	<xsd:element name="FareContractSecurityListing" substitutionGroup="SecurityListing_">
+	<xsd:element name="FareContractSecurityListing" substitutionGroup="SecurityListing_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A listing of a FARE CONTRACT on a SECURITY LIST.</xsd:documentation>
 		</xsd:annotation>
@@ -944,7 +944,7 @@ Rail transport, Roads and Road transport
 							</xsd:group>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="FareContractSecurityListingIdType" use="optional">
+					<xsd:attribute name="id" type="FareContractSecurityListingIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of ENTITY.</xsd:documentation>
 						</xsd:annotation>

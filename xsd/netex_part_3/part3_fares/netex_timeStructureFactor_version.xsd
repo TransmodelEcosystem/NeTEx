@@ -64,7 +64,7 @@ Rail transport, Roads and Road transport
 		</xsd:appinfo>
 		<xsd:documentation>NeTEx: TIME STRUCTURE FACTOR types.</xsd:documentation>
 	</xsd:annotation>
-	<!-- ===ENTIITY IN VERSION IN FRAME==== ================================================== -->
+	<!-- ===ENTITY IN VERSION IN FRAME==== ================================================== -->
 	<xsd:group name="TimeFactorsInFrameGroup">
 		<xsd:annotation>
 			<xsd:documentation>Time factors in FRAME.</xsd:documentation>
@@ -122,7 +122,7 @@ Rail transport, Roads and Road transport
 						<xsd:sequence>
 							<xsd:element name="Type" type="xsd:NCName" minOccurs="0">
 								<xsd:annotation>
-									<xsd:documentation>Name of Class associated with uit, e.g. gDay, gTime, etc.</xsd:documentation>
+									<xsd:documentation>Name of Class associated with unit, e.g. gDay, gTime, etc.</xsd:documentation>
 								</xsd:annotation>
 							</xsd:element>
 							<xsd:element name="Duration" type="xsd:duration" minOccurs="0">
@@ -137,7 +137,7 @@ Rail transport, Roads and Road transport
 							</xsd:element>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="TimeUnitIdType"/>
+					<xsd:attribute name="id" type="TimeUnitIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -159,7 +159,7 @@ Rail transport, Roads and Road transport
 		<xsd:sequence>
 			<xsd:element name="Type" type="xsd:NCName" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Name of Class associated with uit, e.g. gDay, gTime, etc.</xsd:documentation>
+					<xsd:documentation>Name of Class associated with unit, e.g. gDay, gTime, etc.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element name="Duration" type="xsd:duration" minOccurs="0">
@@ -192,7 +192,7 @@ Rail transport, Roads and Road transport
 			</xsd:extension>
 		</xsd:complexContent>
 	</xsd:complexType>
-	<xsd:element name="TimeInterval" substitutionGroup="PriceableObject_">
+	<xsd:element name="TimeInterval" substitutionGroup="PriceableObject_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A factor influencing access rights definition or calculation of prices.</xsd:documentation>
 		</xsd:annotation>
@@ -213,7 +213,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="TimeIntervalGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="TimeIntervalIdType"/>
+					<xsd:attribute name="id" type="TimeIntervalIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -311,7 +311,7 @@ Rail transport, Roads and Road transport
 							<xsd:element ref="TypeOfFareStructureFactorRef" minOccurs="0"/>
 							<xsd:element name="Factor" type="xsd:anyType" minOccurs="0">
 								<xsd:annotation>
-									<xsd:documentation>Factor value assoictaed with init.</xsd:documentation>
+									<xsd:documentation>Factor value associated with the unit.</xsd:documentation>
 								</xsd:annotation>
 							</xsd:element>
 						</xsd:sequence>
@@ -319,7 +319,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="TimeStructureFactorGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="TimeStructureFactorIdType" use="optional"/>
+					<xsd:attribute name="id" type="TimeStructureFactorIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -349,7 +349,7 @@ Rail transport, Roads and Road transport
 		</xsd:sequence>
 	</xsd:group>
 	<!-- == TIME UNIT PRICE.================================ -->
-	<xsd:element name="TimeUnitPrice" substitutionGroup="FarePrice_">
+	<xsd:element name="TimeUnitPrice" substitutionGroup="FarePrice_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A set of all possible price features of a TIME UNIT: default total price etc.</xsd:documentation>
 		</xsd:annotation>
@@ -370,7 +370,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="TimeUnitPriceGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="TimeUnitPriceIdType"/>
+					<xsd:attribute name="id" type="TimeUnitPriceIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -388,7 +388,7 @@ Rail transport, Roads and Road transport
 							<xsd:documentation>A set of all possible price features of a TIME UNIT : default total price, discount in value or percentage etc.</xsd:documentation>
 						</xsd:annotation>
 					</xsd:element>
-					<xsd:element ref="CellRef_"/>
+					<xsd:element ref="CellRef_Dummy"/>
 				</xsd:choice>
 			</xsd:extension>
 		</xsd:complexContent>
@@ -414,7 +414,7 @@ Rail transport, Roads and Road transport
 		</xsd:sequence>
 	</xsd:group>
 	<!-- == TIME INTERVAL PRICE.================================ -->
-	<xsd:element name="TimeIntervalPrice" substitutionGroup="FarePrice_">
+	<xsd:element name="TimeIntervalPrice" substitutionGroup="FarePrice_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A set of all possible price features of a TIME INTERVAL: default total price etc.</xsd:documentation>
 		</xsd:annotation>
@@ -435,7 +435,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="TimeIntervalPriceGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="TimeIntervalPriceIdType"/>
+					<xsd:attribute name="id" type="TimeIntervalPriceIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -453,7 +453,7 @@ Rail transport, Roads and Road transport
 							<xsd:documentation>A set of all possible price features of a TIME INTERVAL : default total price, discount in value or percentage etc.</xsd:documentation>
 						</xsd:annotation>
 					</xsd:element>
-					<xsd:element ref="CellRef_"/>
+					<xsd:element ref="CellRef_Dummy"/>
 				</xsd:choice>
 			</xsd:extension>
 		</xsd:complexContent>

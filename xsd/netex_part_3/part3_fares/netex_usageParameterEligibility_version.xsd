@@ -73,7 +73,7 @@ Rail transport, Roads and Road transport
 		<xsd:documentation>NeTEX: Eligibility USAGE PARAMETER types.</xsd:documentation>
 	</xsd:annotation>
 	<!-- ====USER PROFILE================================================= -->
-	<xsd:element name="UserProfile" substitutionGroup="UsageParameter_">
+	<xsd:element name="UserProfile" substitutionGroup="UsageParameter_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>The social profile of a passenger, based on age group, education, profession, social status, sex etc., often used for allowing discounts: 18-40 years old, graduates, drivers, unemployed, women etc.</xsd:documentation>
 		</xsd:annotation>
@@ -97,7 +97,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="UserProfileGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="UserProfileIdType"/>
+					<xsd:attribute name="id" type="UserProfileIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -205,7 +205,7 @@ Rail transport, Roads and Road transport
 		</xsd:sequence>
 	</xsd:group>
 	<!-- ====COMMERCIAL PROFILE=================================================== -->
-	<xsd:element name="CommercialProfile" substitutionGroup="UsageParameter_">
+	<xsd:element name="CommercialProfile" substitutionGroup="UsageParameter_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>A category of users depending on their commercial relations with the operator (frequency of use, amount of purchase etc.), often used for allowing discounts.</xsd:documentation>
 		</xsd:annotation>
@@ -229,7 +229,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="CommercialProfileGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="CommercialProfileIdType"/>
+					<xsd:attribute name="id" type="CommercialProfileIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -266,7 +266,7 @@ Rail transport, Roads and Road transport
 		</xsd:sequence>
 	</xsd:group>
 	<!-- ====GROUP TICKET=================================================== -->
-	<xsd:element name="GroupTicket" substitutionGroup="UsageParameter_">
+	<xsd:element name="GroupTicket" substitutionGroup="UsageParameter_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>The number and characteristics of persons entitled to travel including the holder of the access right.</xsd:documentation>
 		</xsd:annotation>
@@ -290,7 +290,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="GroupTicketGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="GroupTicketIdType"/>
+					<xsd:attribute name="id" type="GroupTicketIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -377,7 +377,7 @@ Rail transport, Roads and Road transport
 			</xsd:element>
 			<xsd:element name="GroupSizeChanges" type="GroupSizeChangesEnumeration" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Possibilities for changiing the numbe of people in the group.</xsd:documentation>
+					<xsd:documentation>Possibilities for changing the number of people in the group.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 		</xsd:sequence>
@@ -389,7 +389,7 @@ Rail transport, Roads and Road transport
 		<xsd:sequence>
 			<xsd:element name="Ticketing" type="GroupTicketingEnumeration" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Natute of tickets issued for group</xsd:documentation>
+					<xsd:documentation>Nature of tickets issued for group</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element name="JointCheckIn" type="GroupCheckInEnumeration" minOccurs="0">
@@ -418,7 +418,7 @@ Rail transport, Roads and Road transport
 			</xsd:extension>
 		</xsd:complexContent>
 	</xsd:complexType>
-	<xsd:element name="CompanionProfile" substitutionGroup="UsageParameter_">
+	<xsd:element name="CompanionProfile" substitutionGroup="UsageParameter_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>The number and characteristics (weight, volume) of luggage that a holder of an access right is entitled to carry.</xsd:documentation>
 		</xsd:annotation>
@@ -442,7 +442,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="CompanionProfileGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="CompanionProfileIdType"/>
+					<xsd:attribute name="id" type="CompanionProfileIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -466,13 +466,13 @@ Rail transport, Roads and Road transport
 		<xsd:sequence>
 			<xsd:element name="ParentRef" type="UsageParameterRefStructure" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Parent USER PROFILE or GROUP TICKET for which this specifes the member rules.</xsd:documentation>
+					<xsd:documentation>Parent USER PROFILE or GROUP TICKET for which this specifies the member rules.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element ref="UserProfileRef" minOccurs="0"/>
 			<xsd:element name="CompanionRelationshipType" type="CompanionRelationshipEnumeration" default="anyone" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Required Relationship of companion to eliigble user +V1.1.</xsd:documentation>
+					<xsd:documentation>Required Relationship of companion to eligible user +V1.1.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element name="MinimumNumberOfPersons" type="NumberOfPassengers" minOccurs="0">
@@ -528,7 +528,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="ResidentialQualificationGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="ResidentialQualificationIdType"/>
+					<xsd:attribute name="id" type="ResidentialQualificationIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -552,28 +552,28 @@ Rail transport, Roads and Road transport
 		<xsd:sequence>
 			<xsd:element name="Name" type="MultilingualString" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Name of RESIDENTIAL QUALIFICATIO.</xsd:documentation>
+					<xsd:documentation>Name of RESIDENTIAL QUALIFICATION.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element name="Description" type="MultilingualString" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Description of RESIDENTIAL QUALIFICATIO.</xsd:documentation>
+					<xsd:documentation>Description of RESIDENTIAL QUALIFICATION.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element name="ParentRef" type="UsageParameterRefStructure" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Parent USER PROFILE or GROUP TICKET for which this specifes the member rules.</xsd:documentation>
+					<xsd:documentation>Parent USER PROFILE or GROUP TICKET for which this specifies the member rules.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element name="MustReside" type="xsd:boolean" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Whthere the user must reside or must not reside in given place.</xsd:documentation>
+					<xsd:documentation>Whether the user must reside or must not reside in given place.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element ref="TopographicPlaceRef" minOccurs="0"/>
 			<xsd:element name="ResidenceType" type="ResidenceTypeEnumeration" default="live" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Classifcation of type of residence required, e.g. live, work, study.</xsd:documentation>
+					<xsd:documentation>Classification of type of residence required, e.g. live, work, study.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element name="MinimumDuration" type="xsd:duration" minOccurs="0">
@@ -622,7 +622,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="TypeOfConcessionGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="TypeOfConcessionIdType"/>
+					<xsd:attribute name="id" type="TypeOfConcessionIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -670,7 +670,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="TypeOfValueGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="TypeOfProofIdType">
+					<xsd:attribute name="id" type="TypeOfProofIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of TYPE OF PROOF .</xsd:documentation>
 						</xsd:annotation>
@@ -690,7 +690,7 @@ Rail transport, Roads and Road transport
 	<!-- ======================================================================= -->
 	<!-- ======================================================================= -->
 	<!-- ==== ELIGIBILITY CHANGE POLICY QUALIFICATION. ================================================== -->
-	<xsd:element name="EligibilityChangePolicy" substitutionGroup="UsageParameter_">
+	<xsd:element name="EligibilityChangePolicy" substitutionGroup="UsageParameter_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>The policy to apply if ta user's eligibility as a USER PROFILE changes.</xsd:documentation>
 		</xsd:annotation>
@@ -714,7 +714,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="EligibilityChangePolicyGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="EligibilityChangePolicyIdType" use="optional">
+					<xsd:attribute name="id" type="EligibilityChangePolicyIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of ENTITY.</xsd:documentation>
 						</xsd:annotation>
@@ -742,7 +742,7 @@ Rail transport, Roads and Road transport
 		<xsd:sequence>
 			<xsd:element name="OnBecomingEligiblePolicy" type="OnBecomingEnumeration" default="noAction" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Policy to apply onproduct holder becoming eligible.</xsd:documentation>
+					<xsd:documentation>Policy to apply on product holder becoming eligible.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element name="OnCeasingToBeEligiblePolicy" type="OnCeasingEnumeration" minOccurs="0">

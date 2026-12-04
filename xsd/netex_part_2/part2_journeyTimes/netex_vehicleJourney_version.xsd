@@ -107,12 +107,12 @@ Rail transport, Roads and Road transport
 		</xsd:complexContent>
 	</xsd:complexType>
 	<!-- === VEHICLE JOURNEY =================================================== -->
-	<xsd:element name="VehicleJourney_" type="Journey_VersionStructure" abstract="true" substitutionGroup="Journey_">
+	<xsd:element name="VehicleJourney_Dummy" type="Journey_VersionStructure" abstract="true" substitutionGroup="Journey_Dummy">
 		<xsd:annotation>
 			<xsd:documentation>Dummy VEHICLE JOURNEY supertype.</xsd:documentation>
 		</xsd:annotation>
 	</xsd:element>
-	<xsd:element name="VehicleJourney" substitutionGroup="VehicleJourney_" id="VehicleJourney">
+	<xsd:element name="VehicleJourney" substitutionGroup="VehicleJourney_Dummy" id="VehicleJourney">
 		<xsd:annotation>
 			<xsd:documentation>The planned movement of a public transport vehicle on a DAY TYPE from the start point to the end point of a JOURNEY PATTERN on a specified ROUTE.</xsd:documentation>
 		</xsd:annotation>
@@ -134,7 +134,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="VehicleJourneyGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="VehicleJourneyIdType" use="optional"/>
+					<xsd:attribute name="id" type="VehicleJourneyIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -305,7 +305,7 @@ Rail transport, Roads and Road transport
 		</xsd:sequence>
 	</xsd:group>
 	<!-- =====TEMPLATE VEHICLE JOURNEY=========================================== -->
-	<xsd:element name="TemplateVehicleJourney" substitutionGroup="VehicleJourney_" id="TemplateTemplateVehicleJourney">
+	<xsd:element name="TemplateVehicleJourney" substitutionGroup="VehicleJourney_Dummy" id="TemplateTemplateVehicleJourney">
 		<xsd:annotation>
 			<xsd:documentation>A repeating VEHICLE JOURNEY for which a frequency has been specified, either as a HEADWAY JOURNEY GROUP (e.g. every 20 minutes) or a RHYTHMICAL JOURNEY GROUP (e.g. at 15, 27 and 40 minutes past the hour). It may thus represent multiple journeys.</xsd:documentation>
 		</xsd:annotation>
@@ -327,7 +327,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="TemplateVehicleJourneyGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="VehicleJourneyIdType" use="optional"/>
+					<xsd:attribute name="id" type="VehicleJourneyIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -380,7 +380,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="TrainNumberGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="TrainNumberIdType"/>
+					<xsd:attribute name="id" type="TrainNumberIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -438,7 +438,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="TypeOfValueGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="TimingAlgorithmTypeIdType"/>
+					<xsd:attribute name="id" type="TimingAlgorithmTypeIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>

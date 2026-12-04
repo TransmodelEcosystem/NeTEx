@@ -70,7 +70,7 @@ Rail transport, Roads and Road transport
 		</xsd:appinfo>
 		<xsd:documentation>NeTEx: FACILITY types for NeTEx.</xsd:documentation>
 	</xsd:annotation>
-	<!-- ===ENTIITY IN VERSION IN FRAME====(Used in SERVICE FRAME)=================================================== -->
+	<!-- ===ENTITY IN VERSION IN FRAME====(Used in SERVICE FRAME)=================================================== -->
 	<xsd:group name="FacilitySetsInFrameGroup">
 		<xsd:annotation>
 			<xsd:documentation>Elements for FACILITIES. +V1.2.2</xsd:documentation>
@@ -156,7 +156,7 @@ Rail transport, Roads and Road transport
 			<xsd:element ref="TypeOfFacilityRef" minOccurs="0"/>
 			<xsd:element name="otherFacilities" type="typesOfEquipment_RelStructure" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Arbitrary user defined Faciliy.</xsd:documentation>
+					<xsd:documentation>Arbitrary user defined Facility.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:group ref="CommonFacilityGroup"/>
@@ -318,7 +318,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="ServiceFacilitySetGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="ServiceFacilitySetIdType"/>
+					<xsd:attribute name="id" type="ServiceFacilitySetIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -456,7 +456,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="SiteFacilitySetGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="SiteFacilitySetIdType"/>
+					<xsd:attribute name="id" type="SiteFacilitySetIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -561,7 +561,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="TypeOfValueGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="TypeOfFacilityIdType"/>
+					<xsd:attribute name="id" type="TypeOfFacilityIdType" use="required"/>
 				</xsd:restriction>
 			</xsd:complexContent>
 		</xsd:complexType>
@@ -606,7 +606,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="AccommodationGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="AccommodationIdType" use="optional">
+					<xsd:attribute name="id" type="AccommodationIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of ENTITY.</xsd:documentation>
 						</xsd:annotation>
@@ -634,7 +634,7 @@ Rail transport, Roads and Road transport
 		<xsd:sequence>
 			<xsd:element name="Name" type="MultilingualString" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Name of Accomodation _v1.1</xsd:documentation>
+					<xsd:documentation>Name of Accommodation +v1.1</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element ref="ServiceFacilitySetRef" minOccurs="0"/>
@@ -702,7 +702,7 @@ Rail transport, Roads and Road transport
 							<xsd:group ref="OnboardStayGroup"/>
 						</xsd:sequence>
 					</xsd:sequence>
-					<xsd:attribute name="id" type="OnboardStayIdType" use="optional">
+					<xsd:attribute name="id" type="OnboardStayIdType" use="required">
 						<xsd:annotation>
 							<xsd:documentation>Identifier of ENTITY.</xsd:documentation>
 						</xsd:annotation>
@@ -730,7 +730,7 @@ Rail transport, Roads and Road transport
 		<xsd:sequence>
 			<xsd:element name="Name" type="MultilingualString" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Name of ON BOARD STay +v1.1</xsd:documentation>
+					<xsd:documentation>Name of ON BOARD STAY +v1.1</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element ref="ServiceFacilitySetRef" minOccurs="0"/>
@@ -821,7 +821,7 @@ Rail transport, Roads and Road transport
 		</xsd:annotation>
 		<xsd:list itemType="AccessibilityToolEnumeration"/>
 	</xsd:simpleType>
-	<!-- ===Accommodation Accss====================================== -->
+	<!-- ===Accommodation Access====================================== -->
 	<xsd:element name="AccommodationAccess" type="AccommodationAccessEnumeration">
 		<xsd:annotation>
 			<xsd:documentation>Classification of ACCOMMODATION ACCESS type -</xsd:documentation>
@@ -1266,7 +1266,7 @@ Rail transport, Roads and Road transport
 		</xsd:annotation>
 		<xsd:list itemType="ReservationEnumeration"/>
 	</xsd:simpleType>
-	<!-- ===Reserver space FACILITY====================================== -->
+	<!-- ===Reserved space FACILITY====================================== -->
 	<xsd:element name="ReservedSpaceFacility" type="ReservedSpaceFacilityEnumeration" default="unknown">
 		<xsd:annotation>
 			<xsd:documentation>Classification of RESERVED SPACE FACILITY.</xsd:documentation>
