@@ -2,23 +2,24 @@
 <!-- ==== VVS Stuttgart Fare  Example ====== 
 This example attempts to encode VVS Stuttgart fare system
 
-Prodocuts include a Single trip, a short trip a carnet of 4 trips and a day pass. 
-Each Product is in a separate COMPOSITE FRAME. Prodyc definitiosn and prices are placed separately. 
+Products include a single trip, a short trip a carnet of 4 trips and a day pass. 
+Each product is in a separate COMPOSITE FRAME. Product definitions and prices are placed separately. 
 
 The fare system is based on counting the different fare zones travelled by one journey. Transport mode does not matter
 The fare zones are ring-shaped with the city of Stuttgart in the centre. There are some border areas where special rules apply
 Pricing is based on the number of zones travelled and rider category (adult, child, senior, low income etc)
-There are some other exceptions:
-- Tickets for short trips with 4 stops or less are available at reduced price
+Tickets for short trips with 4 stops or less are available at reduced price - they are not based on fare zones.
+
+There are some other exceptions not covered in this example:
 - There are special "local" tickets  certain communities
 - VVS may decide to allow free travel on certain routes or in certain areas for a limited time
 
 Tickets are available variously as paper tickets at stop and onboard, or through a mobile app
 
-This example inclides text and prices taken from VVS web pages at  https://en.vvs.de/tickets/
+This example includes text and prices taken from VVS web pages at  https://en.vvs.de/tickets/
 
 -->
-<PublicationDelivery xmlns="http://www.netex.org.uk/netex" xmlns:siri="http://www.siri.org.uk/siri" xmlns:gml="http://www.opengis.net/gml/3.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.0" xsi:schemaLocation="http://www.netex.org.uk/netex ../../../xsd/NeTEx_publication.xsd">
+<PublicationDelivery xmlns="http://www.netex.org.uk/netex" xmlns:siri="http://www.siri.org.uk/siri" xmlns:gml="http://www.opengis.net/gml/3.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.1:EU_FP-1.0" xsi:schemaLocation="http://www.netex.org.uk/netex ../../../xsd/NeTEx_publication.xsd">
 	<PublicationTimestamp>2023-10-04T18:01:32.0Z</PublicationTimestamp>
 	<ParticipantRef>MENTZ</ParticipantRef>
 	<Description>NeTEx Export, Version: 19.18.0.0</Description>
@@ -32,6 +33,8 @@ This example inclides text and prices taken from VVS web pages at  https://en.vv
 				</ValidBetween>
 			</validityConditions>
 			<Name>Stuttgart Common  Fares </Name>
+			<!-- note that there is no composite frame type for just common data - "efp:EU_FP_FARE_STOP_OFFER" is the closest match as it does not require products and prices -->
+			<TypeOfFrameRef ref="efp:EU_FP_FARE_STOP_OFFER" versionRef="efp:v1.0"/>
 			<!--- ======= CODESPACEs======== -->
 			<codespaces>
 				<Codespace id="vvs">
@@ -42,31 +45,32 @@ This example inclides text and prices taken from VVS web pages at  https://en.vv
 			</codespaces>
 			<!--- =======FRAME DEFAULTS======== -->
 			<FrameDefaults>
-				<!-- if this is theh default codespace dont need to repeat on every element -->
+				<!-- if this is the default codespace dont need to repeat on every element -->
 				<DefaultCodespaceRef ref="vvs"/>
 			</FrameDefaults>
 			<frames>
-				<ServiceFrame id="de:vvs:ServiceFrame:vvs" version="any">
-					<Name>Stuttgart common zone descrtotions for fares</Name>
+				<ServiceFrame id="de:vvs:ServiceFrame:vvs" version="1">
+					<Name>Stuttgart common zone descriptions for fares</Name>
 					<Description>The VVS community tariff tickets are valid within the network area (state capital Stuttgart, districts).
 Böblingen, Esslingen, Göppingen, Ludwigsburg and Rems-Murr district) in S-Bahn trains and other trains
 local transport, light rail and SSB buses and buses from all private and municipal transport companies.
 In addition, various municipalities come under transitional regulations (see relevant explanations on
 tariff zone plan). The VVS conditions of carriage and tariff regulations apply. Partially apply to call taxis</Description>
+					<TypeOfFrameRef ref="efp:EU_FP_NETWORK" versionRef="efp:v1.0"/>
 					<directions>
-						<Direction id="de:vvs:Direction:H" version="any">
+						<Direction id="de:vvs:Direction:H" version="1">
 							<Name lang="de">Hin</Name>
 							<ShortName lang="de">H</ShortName>
 							<DirectionType>outbound</DirectionType>
 						</Direction>
-						<Direction id="de:vvs:Direction:R" version="any">
+						<Direction id="de:vvs:Direction:R" version="1">
 							<Name lang="de">Rück</Name>
 							<ShortName lang="de">R</ShortName>
 							<DirectionType>inbound</DirectionType>
 						</Direction>
 					</directions>
 					<lines>
-						<Line id="de:vvs:Line:31102_.j23" version="any" responsibilitySetRef="de:vvs:ResponsibilitySet:SVE_SVE">
+						<Line id="de:vvs:Line:31102_.j23" version="1" responsibilitySetRef="de:vvs:ResponsibilitySet:SVE_SVE">
 							<ValidBetween>
 								<FromDate>2022-12-11T00:00:00</FromDate>
 								<ToDate>2023-09-08T23:59:59</ToDate>
@@ -82,10 +86,10 @@ tariff zone plan). The VVS conditions of carriage and tariff regulations apply. 
 								<BusSubmode>unknown</BusSubmode>
 							</TransportSubmode>
 							<PublicCode>102</PublicCode>
-							<OperatorRef version="any" ref="de:vvs:Operator:69"/>
-							<OperationalContextRef version="any" ref="de:vvs:OperationalContext:31"/>
+							<OperatorRef version="1" ref="de:vvs:Operator:69"/>
+							<OperationalContextRef version="1" ref="de:vvs:OperationalContext:31"/>
 						</Line>
-						<Line id="de:vvs:Line:Stuttgart-Bondorf" version="any" responsibilitySetRef="de:vvs:ResponsibilitySet:SVE_SVE">
+						<Line id="de:vvs:Line:Stuttgart-Bondorf" version="1" responsibilitySetRef="de:vvs:ResponsibilitySet:SVE_SVE">
 							<Name lang="de">Stuttgart-Bondorf</Name>
 							<ShortName lang="de">Stuttgart-Bondorf</ShortName>
 							<Description>Stuttgart - Bondorf</Description>
@@ -93,9 +97,9 @@ tariff zone plan). The VVS conditions of carriage and tariff regulations apply. 
 							<TransportSubmode>
 								<RailSubmode>interregionalRail</RailSubmode>
 							</TransportSubmode>
-							<OperatorRef ref="de:vvs:Operator:01" version="any"/>
+							<OperatorRef ref="de:vvs:Operator:01" version="1"/>
 						</Line>
-						<Line id="de:vvs:Line:Wendlingen-Merklingen" version="any" responsibilitySetRef="de:vvs:ResponsibilitySet:SVE_SVE">
+						<Line id="de:vvs:Line:Wendlingen-Merklingen" version="1" responsibilitySetRef="de:vvs:ResponsibilitySet:SVE_SVE">
 							<Name lang="de">Wendlingen-Merklingen</Name>
 							<ShortName lang="de">Wendlingen-Merklingen</ShortName>
 							<Description>Wendlingen - Merklingen</Description>
@@ -103,33 +107,42 @@ tariff zone plan). The VVS conditions of carriage and tariff regulations apply. 
 							<TransportSubmode>
 								<RailSubmode>interregionalRail</RailSubmode>
 							</TransportSubmode>
-							<OperatorRef ref="de:vvs:Operator:01" version="any"/>
+							<OperatorRef ref="de:vvs:Operator:01" version="1"/>
 						</Line>
 						<!-- add others  ETC ETC -->
 					</lines>
-					<tariffZones>
+				</ServiceFrame>
+				<!--- ======= COMMON FARE Definitions ======== -->
+				<FareFrame version="1" id="de:vvs:FareFrame:vvs:COMMON@products">
+					<Name>Common</Name>
+					<TypeOfFrameRef ref="efp:EU_FP_FARE_NETWORK" versionRef="efp:v1.0"/>
+					<prerequisites>
+						<ResourceFrameRef version="1" ref="de:vvs:ResourceFrame:vvs"/>
+						<ServiceFrameRef version="1" ref="de:vvs:ServiceFrame:vvs"/>
+					</prerequisites>
+					<fareZones>
 						<!-- NK Possibly add an overall zone  for Stuttgart ? -->
-						<FareZone id="de:vvs:FareZone:0" version="any">
+						<FareZone id="de:vvs:FareZone:0" version="1">
 							<privateCodes>
 								<PrivateCode>Stuttgart</PrivateCode>
 							</privateCodes>
 							<ShortName lang="de">Stuttgart</ShortName>
 							<ZoneTopology>tiled</ZoneTopology>
 							<contains>
-								<FareZoneRef version="any" ref="de:vvs:FareZone:1"/>
-								<FareZoneRef version="any" ref="de:vvs:FareZone:2"/>
-								<FareZoneRef version="any" ref="de:vvs:FareZone:3"/>
-								<FareZoneRef version="any" ref="de:vvs:FareZone:4"/>
-								<FareZoneRef version="any" ref="de:vvs:FareZone:5"/>
-								<FareZoneRef version="any" ref="de:vvs:FareZone:6g"/>
-								<FareZoneRef version="any" ref="de:vvs:FareZone:6o"/>
-								<FareZoneRef version="any" ref="de:vvs:FareZone:7g"/>
-								<FareZoneRef version="any" ref="de:vvs:FareZone:7o"/>
-								<FareZoneRef version="any" ref="de:vvs:FareZone:8g"/>
+								<FareZoneRef version="1" ref="de:vvs:FareZone:1"/>
+								<FareZoneRef version="1" ref="de:vvs:FareZone:2"/>
+								<FareZoneRef version="1" ref="de:vvs:FareZone:3"/>
+								<FareZoneRef version="1" ref="de:vvs:FareZone:4"/>
+								<FareZoneRef version="1" ref="de:vvs:FareZone:5"/>
+								<FareZoneRef version="1" ref="de:vvs:FareZone:6g"/>
+								<FareZoneRef version="1" ref="de:vvs:FareZone:6o"/>
+								<FareZoneRef version="1" ref="de:vvs:FareZone:7g"/>
+								<FareZoneRef version="1" ref="de:vvs:FareZone:7o"/>
+								<FareZoneRef version="1" ref="de:vvs:FareZone:8g"/>
 							</contains>
 						</FareZone>
 						<!-- NK Use FareZoen rather tha TariffZone so can specify topology etc ? -->
-						<FareZone id="de:vvs:FareZone:1" version="any">
+						<FareZone id="de:vvs:FareZone:1" version="1">
 							<!-- NK Fare Zone rather than Tariffzone so that specify additional proerties ? -->
 							<privateCodes>
 								<PrivateCode>1</PrivateCode>
@@ -161,10 +174,10 @@ tariff zone plan). The VVS conditions of carriage and tariff regulations apply. 
 							<!-- NK Stops in zone are those that lie within ring of outside stops   -->
 							<ScopingMethod>explicitStops</ScopingMethod>
 							<neighbours>
-								<FareZoneRef version="any" ref="de:vvs:FareZone:2"/>
+								<FareZoneRef version="1" ref="de:vvs:FareZone:2"/>
 							</neighbours>
 						</FareZone>
-						<FareZone id="de:vvs:FareZone:2" version="any">
+						<FareZone id="de:vvs:FareZone:2" version="1">
 							<privateCodes>
 								<PrivateCode>2</PrivateCode>
 							</privateCodes>
@@ -190,71 +203,92 @@ tariff zone plan). The VVS conditions of carriage and tariff regulations apply. 
 							<ZoneTopology>annular</ZoneTopology>
 							<ScopingMethod>explicitStops</ScopingMethod>
 							<neighbours>
-								<FareZoneRef version="any" ref="de:vvs:FareZone:1"/>
-								<FareZoneRef version="any" ref="de:vvs:FareZone:3"/>
+								<FareZoneRef version="1" ref="de:vvs:FareZone:1"/>
+								<FareZoneRef version="1" ref="de:vvs:FareZone:3"/>
 							</neighbours>
 						</FareZone>
-						<FareZone id="de:vvs:FareZone:3" version="any">
+						<FareZone id="de:vvs:FareZone:3" version="1">
 							<privateCodes>
 								<PrivateCode>3</PrivateCode>
 							</privateCodes>
 							<ShortName lang="de">3</ShortName>
+							<members>
+								<ScheduledStopPointRef versionRef="EXTERNAL" ref="de:vvs:ScheduledStopPoint:1601">Besigheim</ScheduledStopPointRef>
+								<ScheduledStopPointRef versionRef="EXTERNAL" ref="de:vvs:ScheduledStopPoint:1602">Hessigheim</ScheduledStopPointRef>
+								<ScheduledStopPointRef versionRef="EXTERNAL" ref="de:vvs:ScheduledStopPoint:1603">Pleidelsheim</ScheduledStopPointRef>
+								<ScheduledStopPointRef versionRef="EXTERNAL" ref="de:vvs:ScheduledStopPoint:1604">Mundelsheim</ScheduledStopPointRef>
+								<!-- many more stops... -->
+							</members>
 							<ZoneTopology>ring</ZoneTopology>
 							<ScopingMethod>explicitStops</ScopingMethod>
 							<neighbours>
-								<FareZoneRef version="any" ref="de:vvs:FareZone:2"/>
-								<FareZoneRef version="any" ref="de:vvs:FareZone:4"/>
+								<FareZoneRef version="1" ref="de:vvs:FareZone:2"/>
+								<FareZoneRef version="1" ref="de:vvs:FareZone:4"/>
 							</neighbours>
 						</FareZone>
-						<FareZone id="de:vvs:FareZone:4" version="any">
+						<FareZone id="de:vvs:FareZone:4" version="1">
 							<privateCodes>
 								<PrivateCode>4</PrivateCode>
 							</privateCodes>
 							<ShortName lang="de">4</ShortName>
+							<members>
+								<ScheduledStopPointRef versionRef="EXTERNAL" ref="de:vvs:ScheduledStopPoint:1701">Eberdingen</ScheduledStopPointRef>
+								<ScheduledStopPointRef versionRef="EXTERNAL" ref="de:vvs:ScheduledStopPoint:1702">Riexingen</ScheduledStopPointRef>
+								<ScheduledStopPointRef versionRef="EXTERNAL" ref="de:vvs:ScheduledStopPoint:1703">Ehningen</ScheduledStopPointRef>
+								<ScheduledStopPointRef versionRef="EXTERNAL" ref="de:vvs:ScheduledStopPoint:1704">Gärtringen</ScheduledStopPointRef>
+								<!-- many more stops... -->
+							</members>
 							<ZoneTopology>ring</ZoneTopology>
 							<ScopingMethod>explicitStops</ScopingMethod>
 							<neighbours>
-								<FareZoneRef version="any" ref="de:vvs:FareZone:3"/>
-								<FareZoneRef version="any" ref="de:vvs:FareZone:5"/>
+								<FareZoneRef version="1" ref="de:vvs:FareZone:3"/>
+								<FareZoneRef version="1" ref="de:vvs:FareZone:5"/>
 							</neighbours>
 						</FareZone>
-						<FareZone id="de:vvs:FareZone:5" version="any">
+						<FareZone id="de:vvs:FareZone:5" version="1">
 							<privateCodes>
 								<PrivateCode>5</PrivateCode>
 							</privateCodes>
 							<ShortName lang="de">5</ShortName>
+							<members>
+								<ScheduledStopPointRef versionRef="EXTERNAL" ref="de:vvs:ScheduledStopPoint:1801">Waldhausen</ScheduledStopPointRef>
+								<ScheduledStopPointRef versionRef="EXTERNAL" ref="de:vvs:ScheduledStopPoint:1802">Rechberghausen</ScheduledStopPointRef>
+								<ScheduledStopPointRef versionRef="EXTERNAL" ref="de:vvs:ScheduledStopPoint:1803">Frickenhausen</ScheduledStopPointRef>
+								<ScheduledStopPointRef versionRef="EXTERNAL" ref="de:vvs:ScheduledStopPoint:1804">Dettenhausen</ScheduledStopPointRef>
+								<!-- many more stops... -->
+							</members>
 							<ZoneTopology>ring</ZoneTopology>
 							<ScopingMethod>explicitStops</ScopingMethod>
 							<neighbours>
-								<FareZoneRef version="any" ref="de:vvs:FareZone:4"/>
-								<FareZoneRef version="any" ref="de:vvs:FareZone:6o"/>
-								<FareZoneRef version="any" ref="de:vvs:FareZone:6g"/>
+								<FareZoneRef version="1" ref="de:vvs:FareZone:4"/>
+								<FareZoneRef version="1" ref="de:vvs:FareZone:6o"/>
+								<FareZoneRef version="1" ref="de:vvs:FareZone:6g"/>
 							</neighbours>
 						</FareZone>
-						<FareZone id="de:vvs:FareZone:6o" version="any">
+						<FareZone id="de:vvs:FareZone:6o" version="1">
 							<privateCodes>
 								<PrivateCode>6</PrivateCode>
 							</privateCodes>
 							<ShortName lang="de">6 (orange)</ShortName>
 							<members>
 								<!-- STops bordering with 5o -->
-								<ScheduledStopPointRef versionRef="EXTERNAL" ref="de:vvs:ScheduledStopPoint:1511">Goeppingen</ScheduledStopPointRef>
-								<ScheduledStopPointRef versionRef="EXTERNAL" ref="de:vvs:ScheduledStopPoint:1512">Heiningen</ScheduledStopPointRef>
+								<ScheduledStopPointRef versionRef="EXTERNAL" ref="de:vvs:ScheduledStopPoint:1911">Goeppingen</ScheduledStopPointRef>
+								<ScheduledStopPointRef versionRef="EXTERNAL" ref="de:vvs:ScheduledStopPoint:1912">Heiningen</ScheduledStopPointRef>
 								<!--ETC ETC  add other stops -->
 								<!-- STops bordering with 7o -->
-								<ScheduledStopPointRef versionRef="EXTERNAL" ref="de:vvs:ScheduledStopPoint:1501">Donzdorf</ScheduledStopPointRef>
-								<ScheduledStopPointRef versionRef="EXTERNAL" ref="de:vvs:ScheduledStopPoint:1502">Suessen</ScheduledStopPointRef>
-								<ScheduledStopPointRef versionRef="EXTERNAL" ref="de:vvs:ScheduledStopPoint:1503">Wiesensteig</ScheduledStopPointRef>
+								<ScheduledStopPointRef versionRef="EXTERNAL" ref="de:vvs:ScheduledStopPoint:1901">Donzdorf</ScheduledStopPointRef>
+								<ScheduledStopPointRef versionRef="EXTERNAL" ref="de:vvs:ScheduledStopPoint:1902">Suessen</ScheduledStopPointRef>
+								<ScheduledStopPointRef versionRef="EXTERNAL" ref="de:vvs:ScheduledStopPoint:1903">Wiesensteig</ScheduledStopPointRef>
 								<!--ETC ETC  add other stops -->
 							</members>
 							<ZoneTopology>tiled</ZoneTopology>
 							<ScopingMethod>explicitStops</ScopingMethod>
 							<neighbours>
-								<FareZoneRef version="any" ref="de:vvs:FareZone:5"/>
-								<FareZoneRef version="any" ref="de:vvs:FareZone:7o"/>
+								<FareZoneRef version="1" ref="de:vvs:FareZone:5"/>
+								<FareZoneRef version="1" ref="de:vvs:FareZone:7o"/>
 							</neighbours>
 						</FareZone>
-						<FareZone id="de:vvs:FareZone:6g" version="any">
+						<FareZone id="de:vvs:FareZone:6g" version="1">
 							<privateCodes>
 								<PrivateCode>6</PrivateCode>
 							</privateCodes>
@@ -262,27 +296,27 @@ tariff zone plan). The VVS conditions of carriage and tariff regulations apply. 
 							<ZoneTopology>tiled</ZoneTopology>
 							<ScopingMethod>explicitStops</ScopingMethod>
 							<contains>
-								<FareZoneRef version="any" ref="de:vvs:FareZone:6g-Beilstein"/>
-								<FareZoneRef version="any" ref="de:vvs:FareZone:6g-Wuestenrot"/>
-								<FareZoneRef version="any" ref="de:vvs:FareZone:6g-Gschwend"/>
-								<FareZoneRef version="any" ref="de:vvs:FareZone:6g-Donstetten"/>
-								<FareZoneRef version="any" ref="de:vvs:FareZone:6g-Nagold"/>
-								<FareZoneRef version="any" ref="de:vvs:FareZone:6g-Grafenberg"/>
+								<FareZoneRef version="1" ref="de:vvs:FareZone:6g-Beilstein"/>
+								<FareZoneRef version="1" ref="de:vvs:FareZone:6g-Wuestenrot"/>
+								<FareZoneRef version="1" ref="de:vvs:FareZone:6g-Gschwend"/>
+								<FareZoneRef version="1" ref="de:vvs:FareZone:6g-Donstetten"/>
+								<FareZoneRef version="1" ref="de:vvs:FareZone:6g-Nagold"/>
+								<FareZoneRef version="1" ref="de:vvs:FareZone:6g-Grafenberg"/>
 							</contains>
 							<neighbours>
-								<FareZoneRef version="any" ref="de:vvs:FareZone:5"/>
-								<FareZoneRef version="any" ref="de:vvs:FareZone:7g"/>
+								<FareZoneRef version="1" ref="de:vvs:FareZone:5"/>
+								<FareZoneRef version="1" ref="de:vvs:FareZone:7g"/>
 							</neighbours>
 						</FareZone>
-						<FareZone id="de:vvs:FareZone:7o" version="any">
+						<FareZone id="de:vvs:FareZone:7o" version="1">
 							<privateCodes>
 								<PrivateCode>7</PrivateCode>
 							</privateCodes>
 							<ShortName lang="de">7 (orange)</ShortName>
 							<members>
-								<ScheduledStopPointRef versionRef="EXTERNAL" ref="de:vvs:ScheduledStopPoint:1501">Donzdorf</ScheduledStopPointRef>
-								<ScheduledStopPointRef versionRef="EXTERNAL" ref="de:vvs:ScheduledStopPoint:1502">Suessen</ScheduledStopPointRef>
-								<ScheduledStopPointRef versionRef="EXTERNAL" ref="de:vvs:ScheduledStopPoint:1503">Wiesensteig</ScheduledStopPointRef>
+								<ScheduledStopPointRef versionRef="EXTERNAL" ref="de:vvs:ScheduledStopPoint:1901">Donzdorf</ScheduledStopPointRef>
+								<ScheduledStopPointRef versionRef="EXTERNAL" ref="de:vvs:ScheduledStopPoint:1902">Suessen</ScheduledStopPointRef>
+								<ScheduledStopPointRef versionRef="EXTERNAL" ref="de:vvs:ScheduledStopPoint:1903">Wiesensteig</ScheduledStopPointRef>
 								<ScheduledStopPointRef versionRef="EXTERNAL" ref="de:vvs:ScheduledStopPoint:2001">Lautenstein</ScheduledStopPointRef>
 								<ScheduledStopPointRef versionRef="EXTERNAL" ref="de:vvs:ScheduledStopPoint:2002">Boehmenkirch</ScheduledStopPointRef>
 								<ScheduledStopPointRef versionRef="EXTERNAL" ref="de:vvs:ScheduledStopPoint:2003">Gingen F</ScheduledStopPointRef>
@@ -293,10 +327,10 @@ tariff zone plan). The VVS conditions of carriage and tariff regulations apply. 
 							<ZoneTopology>tiled</ZoneTopology>
 							<ScopingMethod>explicitStops</ScopingMethod>
 							<neighbours>
-								<FareZoneRef version="any" ref="de:vvs:FareZone:6o"/>
+								<FareZoneRef version="1" ref="de:vvs:FareZone:6o"/>
 							</neighbours>
 						</FareZone>
-						<FareZone id="de:vvs:FareZone:7g" version="any">
+						<FareZone id="de:vvs:FareZone:7g" version="1">
 							<privateCodes>
 								<PrivateCode>7</PrivateCode>
 							</privateCodes>
@@ -309,11 +343,11 @@ tariff zone plan). The VVS conditions of carriage and tariff regulations apply. 
 							<ZoneTopology>tiled</ZoneTopology>
 							<ScopingMethod>explicitStops</ScopingMethod>
 							<neighbours>
-								<FareZoneRef version="any" ref="de:vvs:FareZone:6g-Nagold"/>
-								<FareZoneRef version="any" ref="de:vvs:FareZone:8g"/>
+								<FareZoneRef version="1" ref="de:vvs:FareZone:6g-Nagold"/>
+								<FareZoneRef version="1" ref="de:vvs:FareZone:8g"/>
 							</neighbours>
 						</FareZone>
-						<FareZone id="de:vvs:FareZone:8g" version="any">
+						<FareZone id="de:vvs:FareZone:8g" version="1">
 							<privateCodes>
 								<PrivateCode>8</PrivateCode>
 							</privateCodes>
@@ -327,11 +361,11 @@ tariff zone plan). The VVS conditions of carriage and tariff regulations apply. 
 							<ZoneTopology>annular</ZoneTopology>
 							<ScopingMethod>explicitStops</ScopingMethod>
 							<neighbours>
-								<FareZoneRef version="any" ref="de:vvs:FareZone:7g"/>
+								<FareZoneRef version="1" ref="de:vvs:FareZone:7g"/>
 							</neighbours>
 						</FareZone>
-						<!--- aDDITIONAL fARE ZONES FOR SPECIFYING COMPLEX CONSTRAINTS -->
-						<FareZone id="de:vvs:FareZone:6g-Beilstein" version="any">
+						<!--- ADDITIONAL FARE ZONES FOR SPECIFYING COMPLEX CONSTRAINTS -->
+						<FareZone id="de:vvs:FareZone:6g-Beilstein" version="1">
 							<privateCodes>
 								<PrivateCode>6G-6g-Beilstein</PrivateCode>
 							</privateCodes>
@@ -343,10 +377,10 @@ tariff zone plan). The VVS conditions of carriage and tariff regulations apply. 
 							<ZoneTopology>tiled</ZoneTopology>
 							<ScopingMethod>explicitStops</ScopingMethod>
 							<neighbours>
-								<FareZoneRef version="any" ref="de:vvs:FareZone:5"/>
+								<FareZoneRef version="1" ref="de:vvs:FareZone:5"/>
 							</neighbours>
 						</FareZone>
-						<FareZone id="de:vvs:FareZone:6g-Wuestenrot" version="any">
+						<FareZone id="de:vvs:FareZone:6g-Wuestenrot" version="1">
 							<privateCodes>
 								<PrivateCode>6g-Wuestenrot</PrivateCode>
 							</privateCodes>
@@ -359,10 +393,10 @@ tariff zone plan). The VVS conditions of carriage and tariff regulations apply. 
 							<ZoneTopology>tiled</ZoneTopology>
 							<ScopingMethod>explicitStops</ScopingMethod>
 							<neighbours>
-								<FareZoneRef version="any" ref="de:vvs:FareZone:5"/>
+								<FareZoneRef version="1" ref="de:vvs:FareZone:5"/>
 							</neighbours>
 						</FareZone>
-						<FareZone id="de:vvs:FareZone:6g-Gschwend" version="any">
+						<FareZone id="de:vvs:FareZone:6g-Gschwend" version="1">
 							<privateCodes>
 								<PrivateCode>Gschwend</PrivateCode>
 							</privateCodes>
@@ -375,10 +409,10 @@ tariff zone plan). The VVS conditions of carriage and tariff regulations apply. 
 							<ZoneTopology>tiled</ZoneTopology>
 							<ScopingMethod>explicitStops</ScopingMethod>
 							<neighbours>
-								<FareZoneRef version="any" ref="de:vvs:FareZone:5"/>
+								<FareZoneRef version="1" ref="de:vvs:FareZone:5"/>
 							</neighbours>
 						</FareZone>
-						<FareZone id="de:vvs:FareZone:6g-Donstetten" version="any">
+						<FareZone id="de:vvs:FareZone:6g-Donstetten" version="1">
 							<privateCodes>
 								<PrivateCode>6G-6g-Donstetten</PrivateCode>
 							</privateCodes>
@@ -393,10 +427,10 @@ tariff zone plan). The VVS conditions of carriage and tariff regulations apply. 
 							<ZoneTopology>tiled</ZoneTopology>
 							<ScopingMethod>explicitStops</ScopingMethod>
 							<neighbours>
-								<FareZoneRef version="any" ref="de:vvs:FareZone:5"/>
+								<FareZoneRef version="1" ref="de:vvs:FareZone:5"/>
 							</neighbours>
 						</FareZone>
-						<FareZone id="de:vvs:FareZone:6g-Grafenberg" version="any">
+						<FareZone id="de:vvs:FareZone:6g-Grafenberg" version="1">
 							<privateCodes>
 								<PrivateCode>6g-Grafenberg</PrivateCode>
 							</privateCodes>
@@ -408,10 +442,10 @@ tariff zone plan). The VVS conditions of carriage and tariff regulations apply. 
 							<ZoneTopology>tiled</ZoneTopology>
 							<ScopingMethod>explicitStops</ScopingMethod>
 							<neighbours>
-								<FareZoneRef version="any" ref="de:vvs:FareZone:5"/>
+								<FareZoneRef version="1" ref="de:vvs:FareZone:5"/>
 							</neighbours>
 						</FareZone>
-						<FareZone id="de:vvs:FareZone:6g-Nagold" version="any">
+						<FareZone id="de:vvs:FareZone:6g-Nagold" version="1">
 							<privateCodes>
 								<PrivateCode>6g-Nagold</PrivateCode>
 							</privateCodes>
@@ -424,132 +458,132 @@ tariff zone plan). The VVS conditions of carriage and tariff regulations apply. 
 							<ZoneTopology>tiled</ZoneTopology>
 							<ScopingMethod>explicitStops</ScopingMethod>
 							<neighbours>
-								<FareZoneRef version="any" ref="de:vvs:FareZone:5"/>
-								<FareZoneRef version="any" ref="de:vvs:FareZone:7g"/>
+								<FareZoneRef version="1" ref="de:vvs:FareZone:5"/>
+								<FareZoneRef version="1" ref="de:vvs:FareZone:7g"/>
 							</neighbours>
 						</FareZone>
-					</tariffZones>
-				</ServiceFrame>
-				<!--- =======SINGLE TRIP PRODUCT======== -->
-				<FareFrame version="1" id="de:vvs:FareFrame:vvs:COMMON@products">
-					<Name>Common</Name>
+					</fareZones>
 					<geographicalUnits>
 						<!--- ====Geographical Unit======== -->
-						<GeographicalUnit version="any" id="de:vvs:0@GeographicalUnit:tariff_zone">
+						<GeographicalUnit version="1" id="de:vvs:GeographicalUnit:tariff_zone">
 							<Name>One zone</Name>
 						</GeographicalUnit>
 					</geographicalUnits>
 					<tariffs>
 						<!-- nkl Place intervals and fare structure elemenst inside TARIFF   -->
-						<Tariff version="any" id="de:vvs:Tariff:0">
+						<Tariff version="1" id="de:vvs:Tariff:0">
 							<Name>VVS Verbundtarif</Name>
+							<AuthorityRef ref="de:vvs:Authority:vvs" version="1"/>
+							<TariffBasis>zone</TariffBasis>
 							<geographicalIntervals>
 								<!--- Geographical intervals for 1..n zones travelled -->
-								<GeographicalInterval id="de:vvs:GeographicalInterval:0@1_zone" version="any">
+								<GeographicalInterval id="de:vvs:GeographicalInterval:0@1_zone" version="1">
 									<Name>1 zone</Name>
 									<NumberOfUnits>1</NumberOfUnits>
 									<IntervalType>tariffZone</IntervalType>
-									<GeographicalUnitRef ref="de:vvs:GeographicalUnit:tariff_zone" version="any"/>
+									<GeographicalUnitRef ref="de:vvs:GeographicalUnit:tariff_zone" version="1"/>
 								</GeographicalInterval>
-								<GeographicalInterval id="de:vvs:GeographicalInterval:0@2_zones" version="any">
+								<GeographicalInterval id="de:vvs:GeographicalInterval:0@2_zones" version="1">
 									<Name>2 zones</Name>
 									<NumberOfUnits>2</NumberOfUnits>
 									<IntervalType>tariffZone</IntervalType>
-									<GeographicalUnitRef ref="de:vvs:GeographicalUnit:tariff_zone" version="any"/>
+									<GeographicalUnitRef ref="de:vvs:GeographicalUnit:tariff_zone" version="1"/>
 								</GeographicalInterval>
-								<GeographicalInterval id="de:vvs:GeographicalInterval:0@3_zones" version="any">
+								<GeographicalInterval id="de:vvs:GeographicalInterval:0@3_zones" version="1">
 									<Name>3 zones</Name>
 									<NumberOfUnits>3</NumberOfUnits>
 									<IntervalType>tariffZone</IntervalType>
-									<GeographicalUnitRef ref="de:vvs:GeographicalUnit:tariff_zone" version="any"/>
+									<GeographicalUnitRef ref="de:vvs:GeographicalUnit:tariff_zone" version="1"/>
 								</GeographicalInterval>
-								<GeographicalInterval id="de:vvs:GeographicalInterval:0@4_zones" version="any">
+								<GeographicalInterval id="de:vvs:GeographicalInterval:0@4_zones" version="1">
 									<Name>4 zones</Name>
 									<NumberOfUnits>4</NumberOfUnits>
 									<IntervalType>tariffZone</IntervalType>
-									<GeographicalUnitRef ref="de:vvs:GeographicalUnit:tariff_zone" version="any"/>
+									<GeographicalUnitRef ref="de:vvs:GeographicalUnit:tariff_zone" version="1"/>
 								</GeographicalInterval>
-								<GeographicalInterval id="de:vvs:GeographicalInterval:0@5_zones" version="any">
+								<GeographicalInterval id="de:vvs:GeographicalInterval:0@5_zones" version="1">
 									<Name>5 zones</Name>
 									<NumberOfUnits>5</NumberOfUnits>
 									<IntervalType>tariffZone</IntervalType>
-									<GeographicalUnitRef ref="de:vvs:GeographicalUnit:tariff_zone" version="any"/>
+									<GeographicalUnitRef ref="de:vvs:GeographicalUnit:tariff_zone" version="1"/>
 								</GeographicalInterval>
-								<GeographicalInterval id="de:vvs:GeographicalInterval:0@6_zones" version="any">
+								<GeographicalInterval id="de:vvs:GeographicalInterval:0@6_zones" version="1">
 									<Name>6 zones</Name>
-									<NumberOfUnits>7</NumberOfUnits>
+									<NumberOfUnits>6</NumberOfUnits>
 									<IntervalType>tariffZone</IntervalType>
-									<GeographicalUnitRef ref="de:vvs:GeographicalUnit:tariff_zone" version="any"/>
+									<GeographicalUnitRef ref="de:vvs:GeographicalUnit:tariff_zone" version="1"/>
 								</GeographicalInterval>
-								<GeographicalInterval id="de:vvs:GeographicalInterval:0@7_zones" version="any">
+								<GeographicalInterval id="de:vvs:GeographicalInterval:0@7_zones" version="1">
 									<Name>7 zones</Name>
 									<NumberOfUnits>7</NumberOfUnits>
 									<IntervalType>tariffZone</IntervalType>
-									<GeographicalUnitRef ref="de:vvs:GeographicalUnit:tariff_zone" version="any"/>
+									<GeographicalUnitRef ref="de:vvs:GeographicalUnit:tariff_zone" version="1"/>
 								</GeographicalInterval>
-								<GeographicalInterval id="de:vvs:GeographicalInterval:0@8_zones" version="any">
+								<GeographicalInterval id="de:vvs:GeographicalInterval:0@8_zones" version="1">
 									<Name>8 zones</Name>
 									<NumberOfUnits>8</NumberOfUnits>
 									<IntervalType>tariffZone</IntervalType>
-									<GeographicalUnitRef ref="de:vvs:GeographicalUnit:tariff_zone" version="any"/>
+									<GeographicalUnitRef ref="de:vvs:GeographicalUnit:tariff_zone" version="1"/>
 								</GeographicalInterval>
 							</geographicalIntervals>
 							<!-- Time intervls for max travel times -->
 							<timeIntervals>
-								<TimeInterval id="de:vvs:TimeInterval:0@30M" version="any">
+								<TimeInterval id="de:vvs:TimeInterval:0@30M" version="1">
 									<Duration>PT30M</Duration>
 								</TimeInterval>
-								<TimeInterval id="de:vvs:TimeInterval:0@60M" version="any">
+								<TimeInterval id="de:vvs:TimeInterval:0@60M" version="1">
 									<Duration>PT60M</Duration>
 								</TimeInterval>
-								<TimeInterval id="de:vvs:TimeInterval:0@90M" version="any">
+								<TimeInterval id="de:vvs:TimeInterval:0@90M" version="1">
 									<Duration>PT1H30M</Duration>
 								</TimeInterval>
-								<TimeInterval id="de:vvs:TimeInterval:0@120M" version="any">
+								<TimeInterval id="de:vvs:TimeInterval:0@120M" version="1">
 									<Duration>PT2H</Duration>
 								</TimeInterval>
-								<TimeInterval id="de:vvs:TimeInterval:0@150M" version="any">
+								<TimeInterval id="de:vvs:TimeInterval:0@150M" version="1">
 									<Duration>PT2H30M</Duration>
 								</TimeInterval>
-								<TimeInterval id="de:vvs:TimeInterval:0@180M" version="any">
+								<TimeInterval id="de:vvs:TimeInterval:0@180M" version="1">
 									<Duration>PT3H</Duration>
 								</TimeInterval>
-								<TimeInterval id="de:vvs:TimeInterval:0@240M" version="any">
+								<TimeInterval id="de:vvs:TimeInterval:0@240M" version="1">
 									<Duration>PT4H</Duration>
 								</TimeInterval>
 							</timeIntervals>
 							<fareStructureElements>
 								<!-- NK Rules relating to eligibility : Who can use the ticket? -->
-								<FareStructureElement id="de:vvs:FareStructureElement:0@eligibility@kind" version="any">
+								<FareStructureElement id="de:vvs:FareStructureElement:0@eligibility@kind" version="1">
 									<Name>Child user types</Name>
-									<TypeOfFareStructureElementRef versionRef="efp" ref="efp:eligibility"/>
-									<GenericParameterAssignment order="1" id="de:vvs:FareStructureElement:1@eligibility@kind" version="1.0">
+									<TariffBasis>zone</TariffBasis>
+									<TypeOfFareStructureElementRef versionRef="efp:v1.0" ref="efp:eligibility"/>
+									<GenericParameterAssignment id="de:vvs:FareStructureElement:1@eligibility@kind" version="1.0">
 										<TypeOfAccessRightAssignmentRef versionRef="EFP" ref="efp:eligible"/>
 										<LimitationGroupingType>XOR</LimitationGroupingType>
 										<limitations>
-											<UserProfile version="any" id="de:vvs:kind">
+											<UserProfile version="1" id="de:vvs:kind">
 												<Name>Kind</Name>
 												<Description>Six to 14.</Description>
 												<TypeOfConcessionRef versionRef="efp" ref="efp:kind"/>
 												<MinimumAge>6</MinimumAge>
-												<MaximumAge>17</MaximumAge>
+												<MaximumAge>14</MaximumAge>
 											</UserProfile>
 										</limitations>
 									</GenericParameterAssignment>
 								</FareStructureElement>
-								<FareStructureElement id="de:vvs:FareStructureElement:0@eligibility@erwachsene" version="any">
+								<FareStructureElement id="de:vvs:FareStructureElement:0@eligibility@erwachsene" version="1">
 									<Name>Adult  user types</Name>
-									<TypeOfFareStructureElementRef versionRef="efp" ref="efp:eligibility"/>
-									<GenericParameterAssignment order="1" id="de:vvs:FareStructureElement:1@eligibility@erwachsene" version="1.0">
+									<TariffBasis>zone</TariffBasis>
+									<TypeOfFareStructureElementRef versionRef="efp:v1.0" ref="efp:eligibility"/>
+									<GenericParameterAssignment id="de:vvs:FareStructureElement:1@eligibility@erwachsene" version="1.0">
 										<TypeOfAccessRightAssignmentRef versionRef="EFP" ref="efp:eligible"/>
 										<LimitationGroupingType>XOR</LimitationGroupingType>
 										<limitations>
-											<UserProfile version="any" id="de:vvs:erwachsene">
+											<UserProfile version="1" id="de:vvs:erwachsene">
 												<Name>Erwachsene</Name>
 												<TypeOfConcessionRef versionRef="efp" ref="efp:erwachsene"/>
-												<MinimumAge>18</MinimumAge>
+												<MinimumAge>15</MinimumAge>
 											</UserProfile>
-											<UserProfile version="any" id="de:vvs:senior">
+											<UserProfile version="1" id="de:vvs:senior">
 												<Name>Senior</Name>
 												<TypeOfConcessionRef versionRef="efp" ref="efp:senior"/>
 												<MinimumAge>65</MinimumAge>
@@ -559,39 +593,88 @@ tariff zone plan). The VVS conditions of carriage and tariff regulations apply. 
 								</FareStructureElement>
 								<!-- NK Rules relating to Conditions of travel? -->
 							</fareStructureElements>
+							<distanceMatrixElements>
+								<DistanceMatrixElement id="de:vvs:dm1+6o" version="1">
+									<Name>Travel between zone 1 and 6o</Name>
+									<StartTariffZoneRef version="1" ref="de:vvs:FareZone:1"/>
+									<EndTariffZoneRef version="1" ref="de:vvs:FareZone:6o"/>
+									<seriesConstraints>
+										<SeriesConstraint id="de:vvs:sc1+6o" version="1">
+											<zonesInSeries>
+												<ZoneInSeries id="de:vvs:sc1+6o-1" version="1">
+													<FareZoneRef version="1" ref="de:vvs:FareZone:1"/>
+												</ZoneInSeries>
+												<ZoneInSeries id="de:vvs:sc1+6o-2" version="1">
+													<FareZoneRef version="1" ref="de:vvs:FareZone:2"/>
+												</ZoneInSeries>
+												<ZoneInSeries id="de:vvs:sc1+6o-3" version="1">
+													<FareZoneRef version="1" ref="de:vvs:FareZone:3"/>
+												</ZoneInSeries>
+												<ZoneInSeries id="de:vvs:sc1+6o-4" version="1">
+													<FareZoneRef version="1" ref="de:vvs:FareZone:6g"/>
+												</ZoneInSeries>
+												<ZoneInSeries id="de:vvs:sc1+6o-5" version="1">
+													<FareZoneRef version="1" ref="de:vvs:FareZone:6o"/>
+												</ZoneInSeries>
+											</zonesInSeries>
+										</SeriesConstraint>
+									</seriesConstraints>
+								</DistanceMatrixElement>
+								<DistanceMatrixElement id="de:vvs:dm3+6o" version="1">
+									<Name>Travel between zone 3 and 6o</Name>
+									<StartTariffZoneRef version="1" ref="de:vvs:FareZone:3"/>
+									<EndTariffZoneRef version="1" ref="de:vvs:FareZone:6o"/>
+									<seriesConstraints>
+										<SeriesConstraint id="de:vvs:sc3+6o" version="1">
+											<zonesInSeries>
+												<ZoneInSeries id="de:vvs:dm3+6o-3" version="1">
+													<FareZoneRef version="1" ref="de:vvs:FareZone:3"/>
+												</ZoneInSeries>
+												<ZoneInSeries id="de:vvs:dm3+6o-4" version="1">
+													<FareZoneRef version="1" ref="de:vvs:FareZone:6g"/>
+												</ZoneInSeries>
+												<ZoneInSeries id="de:vvs:dm3+6o-5" version="1">
+													<FareZoneRef version="1" ref="de:vvs:FareZone:6o"/>
+												</ZoneInSeries>
+											</zonesInSeries>
+										</SeriesConstraint>
+									</seriesConstraints>
+								</DistanceMatrixElement>
+							</distanceMatrixElements>
 						</Tariff>
 					</tariffs>
 				</FareFrame>
 				<!--- =======COMMON RESOURCES    PRODUCT======== -->
-				<ResourceFrame id="de:vvs:ResourceFrame:vvs" version="any">
+				<ResourceFrame id="de:vvs:ResourceFrame:vvs" version="1">
+					<TypeOfFrameRef ref="efp:EU_FP_COMMON" versionRef="efp:v1.0"/>
 					<responsibilitySets>
-						<ResponsibilitySet id="de:vvs:ResponsibilitySet:SVE_SVE" version="any">
+						<ResponsibilitySet id="de:vvs:ResponsibilitySet:SVE_SVE" version="1">
 							<privateCodes>
 								<PrivateCode>SVE</PrivateCode>
 							</privateCodes>
 							<Name lang="de">Städtischer Verkehrsbetrieb Esslingen (SVE)</Name>
 							<roles>
-								<ResponsibilityRoleAssignment id="de:vvs:ResponsibilityRoleAssignment:SVE_SVE:1" version="any">
-									<StakeholderRoleType>entityLegalOwnership</StakeholderRoleType>
-									<ResponsibleOrganisationRef ref="de:vvs:Operator:69" version="any"/>
+								<ResponsibilityRoleAssignment id="de:vvs:ResponsibilityRoleAssignment:SVE_SVE:1" version="1">
+									<StakeholderRoleType>EntityLegalOwnership</StakeholderRoleType>
+									<ResponsibleOrganisationRef ref="de:vvs:Operator:69" version="1"/>
 								</ResponsibilityRoleAssignment>
-								<ResponsibilityRoleAssignment id="de:vvs:ResponsibilityRoleAssignment:SVE_SVE:2" version="any">
-									<StakeholderRoleType>operation</StakeholderRoleType>
-									<ResponsibleOrganisationRef ref="de:vvs:Operator:69" version="any"/>
+								<ResponsibilityRoleAssignment id="de:vvs:ResponsibilityRoleAssignment:SVE_SVE:2" version="1">
+									<StakeholderRoleType>Operation</StakeholderRoleType>
+									<ResponsibleOrganisationRef ref="de:vvs:Operator:69" version="1"/>
 								</ResponsibilityRoleAssignment>
 							</roles>
 						</ResponsibilitySet>
 					</responsibilitySets>
 					<typesOfValue>
-						<ValueSet version="any" id="de:vvs:Types_of_Travel_Document" classOfValues="TypeOfTravelDocument">
+						<ValueSet version="1" id="de:vvs:Types_of_Travel_Document" classOfValues="TypeOfTravelDocument">
 							<Name>Types of Travel Document</Name>
 							<values>
-								<TypeOfTravelDocument id="de:vvs:paper_ticket" version="any">
+								<TypeOfTravelDocument id="de:vvs:paper_ticket" version="1">
 									<Name>Ticket on paper</Name>
 									<MediaType>paperTicket</MediaType>
 									<MachineReadable>magneticStrip</MachineReadable>
 								</TypeOfTravelDocument>
-								<TypeOfTravelDocument id="de:vvs:mobile_app" version="any">
+								<TypeOfTravelDocument id="de:vvs:mobile_app" version="1">
 									<Name>Ticket on mobile phone</Name>
 									<MediaType>mobileApp</MediaType>
 									<MachineReadable>barCode</MachineReadable>
@@ -600,7 +683,7 @@ tariff zone plan). The VVS conditions of carriage and tariff regulations apply. 
 						</ValueSet>
 					</typesOfValue>
 					<organisations>
-						<Operator id="de:vvs:Operator:69" version="any">
+						<Operator id="de:vvs:Operator:69" version="1">
 							<privateCodes>
 								<PrivateCode>69</PrivateCode>
 							</privateCodes>
@@ -608,16 +691,20 @@ tariff zone plan). The VVS conditions of carriage and tariff regulations apply. 
 							<ShortName lang="de">SVE</ShortName>
 							<Description>Städtischer Verkehrsbetrieb Esslingen (SVE)</Description>
 						</Operator>
-						<Operator id="de:vvs:Operator:01" version="any">
+						<Operator id="de:vvs:Operator:01" version="1">
 							<privateCodes>
 								<PrivateCode>01</PrivateCode>
 							</privateCodes>
 							<Name lang="de">Deutsche Bahn</Name>
 							<ShortName lang="de">DB</ShortName>
 						</Operator>
+						<Authority id="de:vvs:Authority:vvs" version="1">
+							<Name>Verkehrsverbund Stuttgart GmbH</Name>
+							<ShortName>vvs</ShortName>
+						</Authority>
 					</organisations>
 					<operationalContexts>
-						<OperationalContext id="de:vvs:OperationalContext:31" version="any">
+						<OperationalContext id="de:vvs:OperationalContext:31" version="1">
 							<privateCodes>
 								<PrivateCode>31</PrivateCode>
 							</privateCodes>
@@ -626,14 +713,15 @@ tariff zone plan). The VVS conditions of carriage and tariff regulations apply. 
 						</OperationalContext>
 					</operationalContexts>
 				</ResourceFrame>
-				<ServiceCalendarFrame id="de:vvs:ServiceCalendarFrame:vvs" version="any">
+				<ServiceCalendarFrame id="de:vvs:ServiceCalendarFrame:vvs" version="1">
+					<TypeOfFrameRef ref="efp:EU_FP_CALENDAR" versionRef="efp:v1.0"/>
 					<dayTypes>
-						<FareDayType id="de:vvs:FareDayType:vvs" version="any">
+						<FareDayType id="de:vvs:FareDayType:vvs" version="1">
 							<Description> Tickets that are valid until the end of operations are valid until 5:00 a.m. the following day.</Description>
 							<EarliestTime>00:00:00</EarliestTime>
 							<DayLength>PT27H</DayLength>
 						</FareDayType>
-						<DayType version="any" id="de:vvs:DayType:sat_sun">
+						<DayType version="1" id="de:vvs:DayType:sat_sun">
 							<Name>Weekend</Name>
 							<properties>
 								<PropertyOfDay>
@@ -641,7 +729,7 @@ tariff zone plan). The VVS conditions of carriage and tariff regulations apply. 
 								</PropertyOfDay>
 							</properties>
 						</DayType>
-						<DayType version="any" id="de:vvs:DayType:holiday">
+						<DayType version="1" id="de:vvs:DayType:holiday">
 							<Name>Holiday day</Name>
 							<properties>
 								<PropertyOfDay>
@@ -662,9 +750,10 @@ tariff zone plan). The VVS conditions of carriage and tariff regulations apply. 
 				</ValidBetween>
 			</validityConditions>
 			<Name>Stuttgart Single Trip Fares </Name>
+			<TypeOfFrameRef ref="efp:EU_FP_NETWORK_FARE_OFFER" versionRef="efp:v1.0"/>
 			<!--- =======FRAME DEFAULTS======== -->
 			<FrameDefaults>
-				<!-- if this is theh default codespace dont need to repeat on every element -->
+				<!-- if this is the default codespace dont need to repeat on every element -->
 				<DefaultCodespaceRef ref="vvs"/>
 			</FrameDefaults>
 			<prerequisites>
@@ -674,154 +763,156 @@ tariff zone plan). The VVS conditions of carriage and tariff regulations apply. 
 				<!--- =======SINGLE TRIP PRODUCT======== -->
 				<FareFrame version="1" id="de:vvs:FareFrame:vvs:SINGLE_TRIP@products">
 					<Name>Single Trip Product</Name>
-					<geographicalUnits>
-						<!--- ====Geographical Unit======== -->
-						<GeographicalUnit version="any" id="de:vvs:GeographicalUnit:tariff_zone">
-							<Name>One zone</Name>
-						</GeographicalUnit>
-					</geographicalUnits>
+					<TypeOfFrameRef ref="efp:EU_FP_FARE_PRODUCT" versionRef="efp:v1.0"/>
+					<prerequisites>
+						<FareFrameRef version="1" ref="de:vvs:FareFrame:vvs:COMMON@products"/>
+					</prerequisites>
 					<tariffs>
 						<!-- nkl Place intervals and fare structure elemenst inside TARIFF   -->
-						<Tariff version="any" id="de:vvs:Tariff:1">
+						<Tariff version="1" id="de:vvs:Tariff:1">
 							<Name>VVS Verbundtarif</Name>
-							<OperatorRef version="any" ref="de:vvs:Operator:69"/>
+							<AuthorityRef ref="de:vvs:Authority:vvs" version="1"/>
+							<TariffBasis>zone</TariffBasis>
 							<fareStructureElements>
 								<!-- NK Rules relating to access rights to the network : Where can I go-->
-								<FareStructureElement id="de:vvs:FareStructureElement:1@access" version="any">
+								<FareStructureElement id="de:vvs:FareStructureElement:1@access" version="1">
 									<Name>Network access rights</Name>
+									<TariffBasis>zone</TariffBasis>
 									<!-- NK all the intervals may be placed in one element. User chooses 1 -->
-									<TypeOfFareStructureElementRef versionRef="efp" ref="efp:access"/>
+									<TypeOfFareStructureElementRef versionRef="efp:v1.0" ref="efp:access"/>
 									<geographicalIntervals>
-										<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@1_zone" version="any"/>
-										<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@2_zones" version="any"/>
-										<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@3_zones" version="any"/>
-										<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@4_zones" version="any"/>
-										<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@5_zones" version="any"/>
-										<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@6_zones" version="any"/>
-										<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@7_zones" version="any"/>
-										<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@8_zones" version="any"/>
+										<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@1_zone" version="1"/>
+										<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@2_zones" version="1"/>
+										<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@3_zones" version="1"/>
+										<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@4_zones" version="1"/>
+										<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@5_zones" version="1"/>
+										<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@6_zones" version="1"/>
+										<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@7_zones" version="1"/>
+										<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@8_zones" version="1"/>
 									</geographicalIntervals>
 									<!-- this will be logicaly ANDded with the access -->
-									<GroupOfDistanceMatrixElements id="de:vvs:1@GroupOfDistanceMatrixElements:1" version="any">
+									<GroupOfDistanceMatrixElements id="de:vvs:1@GroupOfDistanceMatrixElements:1" version="1">
 										<Name>Exclusion to travel in grey zones</Name>
 										<Description>It is not allowed to travel within the grey zones using the VVS tariff, but you can travel between orange and  grey zones</Description>
 										<UseToExclude>true</UseToExclude>
 										<!-- very practical, as it is much shorter to list the forbidden relations than the allowed ones -->
 										<members>
-											<DistanceMatrixElement id="de:vvs:DistanceMatrixElement:1" version="any">
-												<StartTariffZoneRef ref="de:vvs:FareZone:6g" version="any"/>
-												<EndTariffZoneRef ref="de:vvs:FareZone:6g" version="any"/>
+											<DistanceMatrixElement id="de:vvs:DistanceMatrixElement:1" version="1">
+												<StartTariffZoneRef ref="de:vvs:FareZone:6g" version="1"/>
+												<EndTariffZoneRef ref="de:vvs:FareZone:6g" version="1"/>
 											</DistanceMatrixElement>
-											<DistanceMatrixElement id="de:vvs:DistanceMatrixElement:2" version="any">
-												<StartTariffZoneRef ref="de:vvs:FareZone:7g" version="any"/>
-												<EndTariffZoneRef ref="de:vvs:FareZone:7g" version="any"/>
+											<DistanceMatrixElement id="de:vvs:DistanceMatrixElement:2" version="1">
+												<StartTariffZoneRef ref="de:vvs:FareZone:7g" version="1"/>
+												<EndTariffZoneRef ref="de:vvs:FareZone:7g" version="1"/>
 											</DistanceMatrixElement>
-											<DistanceMatrixElement id="de:vvs:DistanceMatrixElement:3" version="any">
-												<StartTariffZoneRef ref="de:vvs:FareZone:8g" version="any"/>
-												<EndTariffZoneRef ref="de:vvs:FareZone:8g" version="any"/>
+											<DistanceMatrixElement id="de:vvs:DistanceMatrixElement:3" version="1">
+												<StartTariffZoneRef ref="de:vvs:FareZone:8g" version="1"/>
+												<EndTariffZoneRef ref="de:vvs:FareZone:8g" version="1"/>
 											</DistanceMatrixElement>
-											<DistanceMatrixElement id="de:vvs:DistanceMatrixElement:4" version="any">
-												<StartTariffZoneRef ref="de:vvs:FareZone:6g" version="any"/>
-												<EndTariffZoneRef ref="de:vvs:FareZone:7g" version="any"/>
+											<DistanceMatrixElement id="de:vvs:DistanceMatrixElement:4" version="1">
+												<StartTariffZoneRef ref="de:vvs:FareZone:6g" version="1"/>
+												<EndTariffZoneRef ref="de:vvs:FareZone:7g" version="1"/>
 											</DistanceMatrixElement>
-											<DistanceMatrixElement id="de:vvs:DistanceMatrixElement:5" version="any">
-												<StartTariffZoneRef ref="de:vvs:FareZone:6g" version="any"/>
-												<EndTariffZoneRef ref="de:vvs:FareZone:8g" version="any"/>
+											<DistanceMatrixElement id="de:vvs:DistanceMatrixElement:5" version="1">
+												<StartTariffZoneRef ref="de:vvs:FareZone:6g" version="1"/>
+												<EndTariffZoneRef ref="de:vvs:FareZone:8g" version="1"/>
 											</DistanceMatrixElement>
-											<DistanceMatrixElement id="de:vvs:DistanceMatrixElement:6" version="any">
-												<StartTariffZoneRef ref="de:vvs:FareZone:7g" version="any"/>
-												<EndTariffZoneRef ref="de:vvs:FareZone:8g" version="any"/>
+											<DistanceMatrixElement id="de:vvs:DistanceMatrixElement:6" version="1">
+												<StartTariffZoneRef ref="de:vvs:FareZone:7g" version="1"/>
+												<EndTariffZoneRef ref="de:vvs:FareZone:8g" version="1"/>
 											</DistanceMatrixElement>
 										</members>
 									</GroupOfDistanceMatrixElements>
-									<GenericParameterAssignment id="de:vvs:@GenericParameterAssignment:1@access" version="any" order="1">
-										<Name>Inclusion of trains to Merkingen </Name>
+									<GenericParameterAssignment id="de:vvs:@GenericParameterAssignment:1@access" version="1">
+										<Name>Inclusion of trains to Merklingen </Name>
 										<Description>For journeys from the VVS area via Merklingen train station to the VVS area
 The VVS tariff applies to Merklingen Bf.</Description>
 										<IsAllowed>true</IsAllowed>
 										<validityParameters>
-											<LineRef ref="de:vvs:Line:Wendlingen-Merklingen" version="any"/>
+											<LineRef ref="de:vvs:Line:Wendlingen-Merklingen" version="1"/>
 										</validityParameters>
 									</GenericParameterAssignment>
 								</FareStructureElement>
 								<!-- NK Rules relating to access rights to the network : For how long can I travel  -->
-								<FareStructureElement id="de:vvs:FareStructureElement:1@durations" version="any">
+								<FareStructureElement id="de:vvs:FareStructureElement:1@durations" version="1">
 									<!-- NK all the intervals may be placed in one element. User chooses 1 -->
-									<TypeOfFareStructureElementRef versionRef="efp" ref="efp:access_durations"/>
-									<GenericParameterAssignment id="de:vvs:GenericParameterAssignment:1@durations" version="any" order="1">
+									<TariffBasis>zone</TariffBasis>
+									<TypeOfFareStructureElementRef versionRef="efp:v1.0" ref="efp:durations"/>
+									<GenericParameterAssignment id="de:vvs:GenericParameterAssignment:1@durations" version="1">
 										<includes>
-											<GenericParameterAssignment id="de:vvs:GenericParameterAssignment:1@durations@1_zone" version="any" order="1">
+											<GenericParameterAssignment id="de:vvs:GenericParameterAssignment:1@durations@1_zone" version="1">
 												<Name> 1 Zone max travel time 30 min</Name>
 												<TypeOfAccessRightAssignmentRef versionRef="EFP" ref="efp:maximum_travel_time"/>
-												<TimeIntervalRef ref="de:vvs:TimeInterval:0@30M" version="any"/>
-												<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@1_zone" version="any"/>
+												<TimeIntervalRef ref="de:vvs:TimeInterval:0@30M" version="1"/>
+												<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@1_zone" version="1"/>
 											</GenericParameterAssignment>
-											<GenericParameterAssignment id="de:vvs:GenericParameterAssignment:1@durations@2_zones" version="any" order="1">
+											<GenericParameterAssignment id="de:vvs:GenericParameterAssignment:1@durations@2_zones" version="1">
 												<Name> 2 Zone max travel time 60 min</Name>
 												<TypeOfAccessRightAssignmentRef versionRef="EFP" ref="efp:maximum_travel_time"/>
-												<TimeIntervalRef ref="de:vvs:TimeInterval:0@60M" version="any"/>
-												<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@2_zones" version="any"/>
+												<TimeIntervalRef ref="de:vvs:TimeInterval:0@60M" version="1"/>
+												<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@2_zones" version="1"/>
 											</GenericParameterAssignment>
-											<GenericParameterAssignment id="de:vvs:GenericParameterAssignment:1@durations@3_zones" version="any" order="1">
+											<GenericParameterAssignment id="de:vvs:GenericParameterAssignment:1@durations@3_zones" version="1">
 												<Name> 3 Zone max travel time 90 min</Name>
 												<TypeOfAccessRightAssignmentRef versionRef="EFP" ref="efp:maximum_travel_time"/>
-												<TimeIntervalRef ref="de:vvs:TimeInterval:0@90M" version="any"/>
-												<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@3_zones" version="any"/>
+												<TimeIntervalRef ref="de:vvs:TimeInterval:0@90M" version="1"/>
+												<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@3_zones" version="1"/>
 											</GenericParameterAssignment>
-											<GenericParameterAssignment id="de:vvs:GenericParameterAssignment:1@durations@4_zones" version="any" order="1">
+											<GenericParameterAssignment id="de:vvs:GenericParameterAssignment:1@durations@4_zones" version="1">
 												<Name> 4Zone max travel time 120 min</Name>
 												<TypeOfAccessRightAssignmentRef versionRef="EFP" ref="efp:maximum_travel_time"/>
-												<TimeIntervalRef ref="de:vvs:TimeInterval:0@120M" version="any"/>
-												<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@4_zones" version="any"/>
+												<TimeIntervalRef ref="de:vvs:TimeInterval:0@120M" version="1"/>
+												<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@4_zones" version="1"/>
 											</GenericParameterAssignment>
-											<GenericParameterAssignment id="de:vvs:GenericParameterAssignment:1@durations@5_zones" version="any" order="1">
+											<GenericParameterAssignment id="de:vvs:GenericParameterAssignment:1@durations@5_zones" version="1">
 												<Name>5 Zone max travel time 150 min</Name>
 												<TypeOfAccessRightAssignmentRef versionRef="EFP" ref="efp:maximum_travel_time"/>
-												<TimeIntervalRef ref="de:vvs:TimeInterval:0@150M" version="any"/>
-												<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@5_zones" version="any"/>
+												<TimeIntervalRef ref="de:vvs:TimeInterval:0@150M" version="1"/>
+												<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@5_zones" version="1"/>
 											</GenericParameterAssignment>
-											<GenericParameterAssignment id="de:vvs:GenericParameterAssignment:1@durations@6_zones" version="any" order="1">
+											<GenericParameterAssignment id="de:vvs:GenericParameterAssignment:1@durations@6_zones" version="1">
 												<Name>6 Zone max travel time 180 min</Name>
 												<TypeOfAccessRightAssignmentRef versionRef="EFP" ref="efp:maximum_travel_time"/>
-												<TimeIntervalRef ref="de:vvs:TimeInterval:0@180M" version="any"/>
-												<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@6_zones" version="any"/>
+												<TimeIntervalRef ref="de:vvs:TimeInterval:0@180M" version="1"/>
+												<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@6_zones" version="1"/>
 											</GenericParameterAssignment>
-											<GenericParameterAssignment id="de:vvs:GenericParameterAssignment:1@durations@7_zones" version="any" order="1">
+											<GenericParameterAssignment id="de:vvs:GenericParameterAssignment:1@durations@7_zones" version="1">
 												<Name> 1 Zone max travel time 240 min</Name>
 												<TypeOfAccessRightAssignmentRef versionRef="EFP" ref="efp:maximum_travel_time"/>
-												<TimeIntervalRef ref="de:vvs:TimeInterval:0@240M" version="any"/>
-												<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@7_zones" version="any"/>
+												<TimeIntervalRef ref="de:vvs:TimeInterval:0@240M" version="1"/>
+												<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@7_zones" version="1"/>
 											</GenericParameterAssignment>
-											<GenericParameterAssignment id="de:vvs:GenericParameterAssignment:1@durations@8_zones" version="any" order="1">
+											<GenericParameterAssignment id="de:vvs:GenericParameterAssignment:1@durations@8_zones" version="1">
 												<Name> 1 Zone max travel time 240 min</Name>
 												<TypeOfAccessRightAssignmentRef versionRef="EFP" ref="efp:maximum_travel_time"/>
-												<TimeIntervalRef ref="de:vvs:TimeInterval:0@240M" version="any"/>
-												<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@8_zones" version="any"/>
+												<TimeIntervalRef ref="de:vvs:TimeInterval:0@240M" version="1"/>
+												<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@8_zones" version="1"/>
 											</GenericParameterAssignment>
 										</includes>
 									</GenericParameterAssignment>
 								</FareStructureElement>
 								<!-- NK Rules relating to eligibility : Who can use the ticket? -->
-								<FareStructureElementRef ref="de:vvs:FareStructureElement:0@eligibility@kind" version="any"/>
-								<FareStructureElementRef ref="de:vvs:FareStructureElement:0@eligibility@erwachsene" version="any"/>
+								<FareStructureElementRef ref="de:vvs:FareStructureElement:0@eligibility@kind" version="1"/>
+								<FareStructureElementRef ref="de:vvs:FareStructureElement:0@eligibility@erwachsene" version="1"/>
 								<!-- NK Rules relating to Conditions of travel? -->
-								<FareStructureElement id="de:vvs:FareStructureElement:1@conditions_of_travel" version="any">
+								<FareStructureElement id="de:vvs:FareStructureElement:1@conditions_of_travel" version="1">
 									<Name>Conditions of Travel</Name>
 									<Description>From the moment of purchase, the Single Ticket is valid for 3 hours for a journey in the direction of the destination. Change of vehicles and interruption of the journey are permitted, round and return trips are not permitted.</Description>
-									<TypeOfFareStructureElementRef versionRef="efp" ref="efp:conditions_of_travel"/>
-									<GenericParameterAssignment order="1" id="de:vvs:FareStructureElement:1@conditions_of_travel" version="1.0">
+									<TariffBasis>zone</TariffBasis>
+									<TypeOfFareStructureElementRef versionRef="efp:v1.0" ref="efp:travel_conditions"/>
+									<GenericParameterAssignment id="de:vvs:FareStructureElement:1@conditions_of_travel" version="1.0">
 										<TypeOfAccessRightAssignmentRef versionRef="EFP" ref="efp:conditions_of_travel"/>
 										<LimitationGroupingType>AND</LimitationGroupingType>
 										<limitations>
-											<RoundTrip version="any" id="de:vvs:1@conditions_of_travel@round_trip">
+											<RoundTrip version="1" id="de:vvs:1@conditions_of_travel@round_trip">
 												<Name>Round trip not allowed</Name>
 												<TripType>single</TripType>
 											</RoundTrip>
-											<Interchanging version="any" id="de:vvs:1@conditions_of_travel@interchanging">
-												<Name>Interchange allowedd</Name>
+											<Interchanging version="1" id="de:vvs:1@conditions_of_travel@interchanging">
+												<Name>Interchange allowed</Name>
 												<CanInterchange>true</CanInterchange>
 											</Interchanging>
-											<UsageValidityPeriod version="any" id="de:vvs:1@conditions_of_travel@round_trip">
+											<UsageValidityPeriod version="1" id="de:vvs:1@conditions_of_travel@round_trip">
 												<UsageTrigger>purchase</UsageTrigger>
 												<UsageEnd>standardDuration</UsageEnd>
 												<StandardDuration>PT3H</StandardDuration>
@@ -834,65 +925,75 @@ The VVS tariff applies to Merklingen Bf.</Description>
 					</tariffs>
 					<!---Fare Products (Tickets you can buy) -->
 					<fareProducts>
-						<PreassignedFareProduct id="de:vvs:PreassignedFareProduct:02011" version="any">
+						<PreassignedFareProduct id="de:vvs:PreassignedFareProduct:02011" version="1">
 							<Name>Einzelticket Erwachsene</Name>
+							<Description>Ticket for single journeys in one direction</Description>
 							<InfoUrl>https://en.vvs.de/tickets/single-ticket</InfoUrl>
 							<ChargingMomentType>beforeTravel</ChargingMomentType>
-							<OperatorRef version="any" ref="de:vvs:Operator:69"/>
+							<OperatorRef version="1" ref="de:vvs:Operator:69"/>
 							<ConditionSummary>
-								<TariffBasis>distance</TariffBasis>
+								<FareStructureType>zonalFare</FareStructureType>
+								<TariffBasis>zone</TariffBasis>
 								<IsPersonal>false</IsPersonal>
-								<HasRouteRestrictions>true</HasRouteRestrictions>
+								<HasTravelTimeRestrictions>true</HasTravelTimeRestrictions>
+								<HasRouteRestrictions>false</HasRouteRestrictions>
 								<TrainRestrictions>restricted</TrainRestrictions>
+								<HasZoneRestrictions>false</HasZoneRestrictions>
+								<CanBreakJourney>true</CanBreakJourney>
 								<IsRefundable>true</IsRefundable>
 							</ConditionSummary>
 							<validableElements>
-								<ValidableElement id="de:vvs:ValidableElement:02011@1" version="any">
+								<ValidableElement id="de:vvs:ValidableElement:02011@1" version="1">
 									<fareStructureElements>
-										<FareStructureElementRef ref="de:vvs:FareStructureElement:1@access" version="any"/>
+										<FareStructureElementRef ref="de:vvs:FareStructureElement:1@access" version="1"/>
 										<!-- NK also specify eligibility for product that can be valdiated-->
-										<FareStructureElementRef ref="de:vvs:FareStructureElement:0@eligibility@erwachsene" version="any"/>
+										<FareStructureElementRef ref="de:vvs:FareStructureElement:0@eligibility@erwachsene" version="1"/>
 										<!-- NK also specify eligibility that can be valiudated -->
-										<FareStructureElementRef ref="de:vvs:FareStructureElement:1@conditions_of_travel" version="any"/>
+										<FareStructureElementRef ref="de:vvs:FareStructureElement:1@conditions_of_travel" version="1"/>
 									</fareStructureElements>
 								</ValidableElement>
 							</validableElements>
 							<accessRightsInProduct>
 								<!-- NK declare one or more access rights in order of use -->
-								<AccessRightInProduct id="de:vvs:ValidableElement:02011" version="any" order="1">
-									<ValidableElementRef ref="de:vvs:ValidableElement:02011@1" version="any"/>
+								<AccessRightInProduct id="de:vvs:ValidableElement:02011" version="1">
+									<ValidableElementRef ref="de:vvs:ValidableElement:02011@1" version="1"/>
 								</AccessRightInProduct>
 							</accessRightsInProduct>
 							<ProductType>singleTrip</ProductType>
 						</PreassignedFareProduct>
-						<PreassignedFareProduct id="de:vvs:PreassignedFareProduct:02021" version="any">
+						<PreassignedFareProduct id="de:vvs:PreassignedFareProduct:02021" version="1">
 							<Name>Einzelticket Kind</Name>
+							<Description>Ticket for single journeys in one direction.</Description>
 							<InfoUrl>https://en.vvs.de/tickets/single-ticket</InfoUrl>
 							<ChargingMomentType>beforeTravel</ChargingMomentType>
-							<OperatorRef version="any" ref="de:vvs:Operator:69"/>
+							<OperatorRef version="1" ref="de:vvs:Operator:69"/>
 							<ConditionSummary>
-								<TariffBasis>distance</TariffBasis>
+								<FareStructureType>zonalFare</FareStructureType>
+								<TariffBasis>zone</TariffBasis>
 								<IsPersonal>false</IsPersonal>
-								<HasRouteRestrictions>true</HasRouteRestrictions>
+								<HasTravelTimeRestrictions>true</HasTravelTimeRestrictions>
+								<HasRouteRestrictions>false</HasRouteRestrictions>
 								<TrainRestrictions>restricted</TrainRestrictions>
+								<HasZoneRestrictions>false</HasZoneRestrictions>
+								<CanBreakJourney>true</CanBreakJourney>
 								<IsRefundable>true</IsRefundable>
 							</ConditionSummary>
 							<validableElements>
-								<ValidableElement id="de:vvs:ValidableElement:02021@1" version="any">
+								<ValidableElement id="de:vvs:ValidableElement:02021@1" version="1">
 									<fareStructureElements>
-										<FareStructureElementRef ref="de:vvs:FareStructureElement:1@access" version="any"/>
+										<FareStructureElementRef ref="de:vvs:FareStructureElement:1@access" version="1"/>
 										<!-- NK also specify eligibility that can be valiudated -->
-										<FareStructureElementRef ref="de:vvs:FareStructureElement:0@eligibility@kind" version="any"/>
+										<FareStructureElementRef ref="de:vvs:FareStructureElement:0@eligibility@kind" version="1"/>
 										<!-- NK also specify conditions of use that can be valiudated -->
-										<FareStructureElementRef ref="de:vvs:FareStructureElement:1@conditions_of_travel" version="any"/>
+										<FareStructureElementRef ref="de:vvs:FareStructureElement:1@conditions_of_travel" version="1"/>
 									</fareStructureElements>
 								</ValidableElement>
 							</validableElements>
 							<accessRightsInProduct>
 								<!-- NK declare one or more access rights in order of use -->
-								<AccessRightInProduct id="de:vvs:ValidableElement:02021" version="any" order="1">
+								<AccessRightInProduct id="de:vvs:ValidableElement:02021" version="1">
 									<!-- NK declare one or more access rights in order of use -->
-									<ValidableElementRef ref="de:vvs:ValidableElement:02021@1" version="any"/>
+									<ValidableElementRef ref="de:vvs:ValidableElement:02021@1" version="1"/>
 								</AccessRightInProduct>
 							</accessRightsInProduct>
 							<ProductType>singleTrip</ProductType>
@@ -901,10 +1002,17 @@ The VVS tariff applies to Merklingen Bf.</Description>
 					<!--==== Sales Packages==== -->
 					<salesOfferPackages>
 						<!-- paper -->
-						<SalesOfferPackage id="de:vvs:SalesOfferPackage:1" version="any">
+						<SalesOfferPackage id="de:vvs:SalesOfferPackage:1" version="1">
 							<Name>Single Trip  Adult paper ticket</Name>
+							<Description>Adult paper ticket for one journey in the selected zones within the applicable time limit. Transfers and breaks are allowed; return trips are not.</Description>
+							<ConditionSummary>
+								<HasTravelTimeRestrictions>true</HasTravelTimeRestrictions>
+								<HasRouteRestrictions>false</HasRouteRestrictions>
+								<HasZoneRestrictions>false</HasZoneRestrictions>
+								<CanBreakJourney>true</CanBreakJourney>
+							</ConditionSummary>
 							<distributionAssignments>
-								<DistributionAssignment id="de:vvs:DistributionAssignment:1@1" version="any" order="1">
+								<DistributionAssignment id="de:vvs:DistributionAssignment:1:1" version="1">
 									<Name>Onboard</Name>
 									<Description>Pay for ticket onboard</Description>
 									<DistributionChannelRef versionRef="EFP" ref="efp:on_board"/>
@@ -912,7 +1020,7 @@ The VVS tariff applies to Merklingen Bf.</Description>
 									<TicketingServiceFacilityList>purchase</TicketingServiceFacilityList>
 									<PaymentMethods>cashAndCard</PaymentMethods>
 								</DistributionAssignment>
-								<DistributionAssignment id="de:vvs:DistributionAssignment:1@2" version="any" order="2">
+								<DistributionAssignment id="de:vvs:DistributionAssignment:1:2" version="1">
 									<Name>Ticket Machine</Name>
 									<Description>buy ticket at vending machine at stop</Description>
 									<DistributionChannelType>atStop</DistributionChannelType>
@@ -921,16 +1029,23 @@ The VVS tariff applies to Merklingen Bf.</Description>
 								</DistributionAssignment>
 							</distributionAssignments>
 							<salesOfferPackageElements>
-								<SalesOfferPackageElement id="de:vvs:SalesOfferPackageElement:1" version="any" order="1">
-									<TypeOfTravelDocumentRef ref="de:vvs:paper_ticket" version="any"/>
-									<PreassignedFareProductRef ref="de:vvs:PreassignedFareProduct:02011" version="any">Erwachsene</PreassignedFareProductRef>
+								<SalesOfferPackageElement id="de:vvs:SalesOfferPackageElement:1" version="1">
+									<TypeOfTravelDocumentRef ref="de:vvs:paper_ticket" version="1"/>
+									<PreassignedFareProductRef ref="de:vvs:PreassignedFareProduct:02011" version="1">Erwachsene</PreassignedFareProductRef>
 								</SalesOfferPackageElement>
 							</salesOfferPackageElements>
 						</SalesOfferPackage>
-						<SalesOfferPackage id="de:vvs:SalesOfferPackage:2" version="any">
+						<SalesOfferPackage id="de:vvs:SalesOfferPackage:2" version="1">
 							<Name>Single Trip  Child paper ticket</Name>
+							<Description>Child paper ticket for one journey in the selected zones within the applicable time limit. Transfers and breaks are allowed; return trips are not.</Description>
+							<ConditionSummary>
+								<HasTravelTimeRestrictions>true</HasTravelTimeRestrictions>
+								<HasRouteRestrictions>false</HasRouteRestrictions>
+								<HasZoneRestrictions>false</HasZoneRestrictions>
+								<CanBreakJourney>true</CanBreakJourney>
+							</ConditionSummary>
 							<distributionAssignments>
-								<DistributionAssignment id="de:vvs:DistributionAssignment:2@1" version="any" order="1">
+								<DistributionAssignment id="de:vvs:DistributionAssignment:2:1" version="1">
 									<Name>Onboard</Name>
 									<Description>Pay for ticket onboard</Description>
 									<DistributionChannelRef versionRef="ntx:v1.0" ref="ntx:on_board"/>
@@ -938,7 +1053,7 @@ The VVS tariff applies to Merklingen Bf.</Description>
 									<TicketingServiceFacilityList>purchase</TicketingServiceFacilityList>
 									<PaymentMethods>cashAndCard</PaymentMethods>
 								</DistributionAssignment>
-								<DistributionAssignment id="de:vvs:DistributionAssignment:2@2" version="any" order="2">
+								<DistributionAssignment id="de:vvs:DistributionAssignment:2:2" version="1">
 									<Name>Ticket Machine</Name>
 									<Description>buy ticket at vending machine at stop</Description>
 									<DistributionChannelType>atStop</DistributionChannelType>
@@ -947,17 +1062,24 @@ The VVS tariff applies to Merklingen Bf.</Description>
 								</DistributionAssignment>
 							</distributionAssignments>
 							<salesOfferPackageElements>
-								<SalesOfferPackageElement id="de:vvs:SalesOfferPackageElement:2" version="any" order="1">
-									<TypeOfTravelDocumentRef ref="de:vvs:paper_ticket" version="any"/>
-									<PreassignedFareProductRef ref="de:vvs:PreassignedFareProduct:02021" version="any"/>
+								<SalesOfferPackageElement id="de:vvs:SalesOfferPackageElement:2" version="1">
+									<TypeOfTravelDocumentRef ref="de:vvs:paper_ticket" version="1"/>
+									<PreassignedFareProductRef ref="de:vvs:PreassignedFareProduct:02021" version="1"/>
 								</SalesOfferPackageElement>
 							</salesOfferPackageElements>
 						</SalesOfferPackage>
 						<!-- mobile app -->
-						<SalesOfferPackage id="de:vvs:SalesOfferPackage:3" version="any">
+						<SalesOfferPackage id="de:vvs:SalesOfferPackage:3" version="1">
 							<Name>Single Trip  Adult Handy ticket</Name>
+							<Description>Adult mobile ticket for one journey in the selected zones within the applicable time limit. Transfers and breaks are allowed; return trips are not.</Description>
+							<ConditionSummary>
+								<HasTravelTimeRestrictions>true</HasTravelTimeRestrictions>
+								<HasRouteRestrictions>false</HasRouteRestrictions>
+								<HasZoneRestrictions>false</HasZoneRestrictions>
+								<CanBreakJourney>true</CanBreakJourney>
+							</ConditionSummary>
 							<distributionAssignments>
-								<DistributionAssignment id="de:vvs:DistributionAssignment:3@1" version="any" order="1">
+								<DistributionAssignment id="de:vvs:DistributionAssignment:3" version="1">
 									<Name>Handy</Name>
 									<Description>Pay for ticket with app</Description>
 									<DistributionChannelRef versionRef="EFP" ref="efp:app"/>
@@ -967,16 +1089,23 @@ The VVS tariff applies to Merklingen Bf.</Description>
 								</DistributionAssignment>
 							</distributionAssignments>
 							<salesOfferPackageElements>
-								<SalesOfferPackageElement id="de:vvs:SalesOfferPackageElement:3" version="any" order="1">
-									<TypeOfTravelDocumentRef ref="de:vvs:mobile_app" version="any"/>
-									<PreassignedFareProductRef ref="de:vvs:PreassignedFareProduct:02011" version="any">Erwachsene</PreassignedFareProductRef>
+								<SalesOfferPackageElement id="de:vvs:SalesOfferPackageElement:3" version="1">
+									<TypeOfTravelDocumentRef ref="de:vvs:mobile_app" version="1"/>
+									<PreassignedFareProductRef ref="de:vvs:PreassignedFareProduct:02011" version="1">Erwachsene</PreassignedFareProductRef>
 								</SalesOfferPackageElement>
 							</salesOfferPackageElements>
 						</SalesOfferPackage>
-						<SalesOfferPackage id="de:vvs:SalesOfferPackage:4" version="any">
+						<SalesOfferPackage id="de:vvs:SalesOfferPackage:4" version="1">
 							<Name>Single Trip  Child Mobile app ticket</Name>
+							<Description>Child mobile ticket for one journey in the selected zones within the applicable time limit. Transfers and breaks are allowed; return trips are not.</Description>
+							<ConditionSummary>
+								<HasTravelTimeRestrictions>true</HasTravelTimeRestrictions>
+								<HasRouteRestrictions>false</HasRouteRestrictions>
+								<HasZoneRestrictions>false</HasZoneRestrictions>
+								<CanBreakJourney>true</CanBreakJourney>
+							</ConditionSummary>
 							<distributionAssignments>
-								<DistributionAssignment id="de:vvs:DistributionAssignment:4@1" version="any" order="1">
+								<DistributionAssignment id="de:vvs:DistributionAssignment:4" version="1">
 									<Name>Handy</Name>
 									<Description>Pay for ticket with app</Description>
 									<DistributionChannelRef versionRef="EFP" ref="efp:app"/>
@@ -986,16 +1115,16 @@ The VVS tariff applies to Merklingen Bf.</Description>
 								</DistributionAssignment>
 							</distributionAssignments>
 							<salesOfferPackageElements>
-								<SalesOfferPackageElement id="de:vvs:SalesOfferPackageElement:4" version="any" order="1">
-									<TypeOfTravelDocumentRef ref="de:vvs:mobile_app" version="any"/>
-									<PreassignedFareProductRef ref="de:vvs:PreassignedFareProduct:02021" version="any">Erwachsene</PreassignedFareProductRef>
+								<SalesOfferPackageElement id="de:vvs:SalesOfferPackageElement:4" version="1">
+									<TypeOfTravelDocumentRef ref="de:vvs:mobile_app" version="1"/>
+									<PreassignedFareProductRef ref="de:vvs:PreassignedFareProduct:02021" version="1">Erwachsene</PreassignedFareProductRef>
 								</SalesOfferPackageElement>
 							</salesOfferPackageElements>
 						</SalesOfferPackage>
 					</salesOfferPackages>
 				</FareFrame>
 				<!--  == = PRICEs ===   -->
-				<FareFrame id="de:vvs:FareFrame:vvs:SINGLE_TRIP@Prices" version="any">
+				<FareFrame id="de:vvs:FareFrame:vvs:SINGLE_TRIP@Prices" version="1">
 					<!-- NK Place prices in a separate frame -->
 					<Name>Prices for single trip</Name>
 					<Description>
@@ -1008,223 +1137,227 @@ Zones		Price	HandyTicket	Price	HandyTicket
 	6		8,40	7,95	4,00	3,80
 	7 and more 9,30	8,85	4,50	4,27
  (entire network)	</Description>
+					<TypeOfFrameRef ref="efp:EU_FP_FARE_PRICE" versionRef="efp:v1.0"/>
 					<FrameDefaults>
 						<DefaultCurrency>EUR</DefaultCurrency>
 					</FrameDefaults>
+					<prerequisites>
+						<FareFrameRef version="1" ref="de:vvs:FareFrame:vvs:SINGLE_TRIP@products"/>
+					</prerequisites>
 					<fareTables>
-						<FareTable id="de:vvs:FareTable:02011" version="any">
-							<Name>Prices single tickets  for adults</Name>
+						<FareTable id="de:vvs:FareTable:02011" version="1">
+							<Name>Prices single tickets for adults</Name>
 							<pricesFor>
 								<PreassignedFareProductRef ref="de:vvs:PreassignedFareProduct:02011">Adult single</PreassignedFareProductRef>
-								<UserProfileRef version="any" ref="de:vvs:erwachsene"/>
+								<UserProfileRef version="1" ref="de:vvs:erwachsene"/>
 							</pricesFor>
 							<usedIn>
-								<TariffRef ref="de:vvs:Tariff:1" version="any"/>
+								<TariffRef ref="de:vvs:Tariff:1" version="1"/>
 							</usedIn>
-							<OperatorRef ref="de:vvs:Operator:69" version="any"/>
+							<OperatorRef ref="de:vvs:Operator:69" version="1"/>
 							<includes>
-								<FareTable id="de:vvs:FareTable:1" version="any">
-									<Name>Prices single tickets  for adults paper tickets</Name>
+								<FareTable id="de:vvs:FareTable:1" version="1">
+									<Name>Prices single tickets for adults (paper)</Name>
 									<pricesFor>
-										<SalesOfferPackageRef ref="de:vvs:SalesOfferPackage:1" version="any"/>
+										<SalesOfferPackageRef ref="de:vvs:SalesOfferPackage:1" version="1"/>
 									</pricesFor>
 									<cells>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:1@1" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:1@1" version="1">
 											<Name>Price for 1 zone</Name>
 											<Amount>2.90</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@1_zone" version="any"/>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@1_zone" version="1"/>
 										</GeographicalIntervalPrice>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:1@2" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:1@2" version="1">
 											<Name>Price for 2 zones</Name>
 											<Amount>3.70</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@2_zones" version="any"/>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@2_zones" version="1"/>
 										</GeographicalIntervalPrice>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:1@3" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:1@3" version="1">
 											<Name>Price for 3 zones</Name>
 											<Amount>4.80</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@3_zones" version="any"/>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@3_zones" version="1"/>
 										</GeographicalIntervalPrice>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:1@4" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:1@4" version="1">
 											<Name>Price for 4 zones</Name>
 											<Amount>5.90</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@4_zones" version="any"/>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@4_zones" version="1"/>
 										</GeographicalIntervalPrice>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:1@5" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:1@5" version="1">
 											<Name>Price for 5 zones</Name>
 											<Amount>7.20</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@5_zones" version="any"/>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@5_zones" version="1"/>
 										</GeographicalIntervalPrice>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:1@6" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:1@6" version="1">
 											<Name>Price for 6 zones</Name>
 											<Amount>8.40</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@6_zones" version="any"/>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@6_zones" version="1"/>
 										</GeographicalIntervalPrice>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:1@7" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:1@7" version="1">
 											<Name>Price for 7 zones</Name>
 											<Amount>9.30</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@7_zones" version="any"/>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@7_zones" version="1"/>
 										</GeographicalIntervalPrice>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:1@8" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:1@8" version="1">
 											<Name>Price for 8 zones</Name>
 											<Amount>9.30</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@8_zones" version="any"/>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@8_zones" version="1"/>
 										</GeographicalIntervalPrice>
 									</cells>
 								</FareTable>
-								<FareTable id="de:vvs:FareTable:2" version="any">
-									<Name>Prices single tickets  for adults mobile app  tickets</Name>
+								<FareTable id="de:vvs:FareTable:2" version="1">
+									<Name>Prices single tickets  for adults (mobile app)</Name>
 									<pricesFor>
-										<SalesOfferPackageRef ref="de:vvs:SalesOfferPackage:2" version="any"/>
+										<SalesOfferPackageRef ref="de:vvs:SalesOfferPackage:3" version="1"/>
 									</pricesFor>
 									<cells>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:2@1" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:2@1" version="1">
 											<Name>Price for 1 zone</Name>
-											<Amount>2.70</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@1_zone" version="any"/>
+											<Amount>2.75</Amount>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@1_zone" version="1"/>
 										</GeographicalIntervalPrice>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:2@2" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:2@2" version="1">
 											<Name>Price for 2 zones</Name>
 											<Amount>3.37</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@2_zones" version="any"/>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@2_zones" version="1"/>
 										</GeographicalIntervalPrice>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:2@3" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:2@3" version="1">
 											<Name>Price for 3 zones</Name>
 											<Amount>4.52</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@3_zones" version="any"/>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@3_zones" version="1"/>
 										</GeographicalIntervalPrice>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:2@4" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:2@4" version="1">
 											<Name>Price for 4 zones</Name>
 											<Amount>5.55</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@4_zones" version="any"/>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@4_zones" version="1"/>
 										</GeographicalIntervalPrice>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:2@5" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:2@5" version="1">
 											<Name>Price for 5 zones</Name>
 											<Amount>6.80</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@5_zones" version="any"/>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@5_zones" version="1"/>
 										</GeographicalIntervalPrice>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:2@6" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:2@6" version="1">
 											<Name>Price for 6 zones</Name>
 											<Amount>7.95</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@6_zones" version="any"/>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@6_zones" version="1"/>
 										</GeographicalIntervalPrice>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:2@7" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:2@7" version="1">
 											<Name>Price for 7 zones</Name>
 											<Amount>8.85</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@7_zones" version="any"/>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@7_zones" version="1"/>
 										</GeographicalIntervalPrice>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:2@8" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:2@8" version="1">
 											<Name>Price for 8 zones</Name>
 											<Amount>8.85</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@8_zones" version="any"/>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@8_zones" version="1"/>
 										</GeographicalIntervalPrice>
 									</cells>
 								</FareTable>
 							</includes>
 						</FareTable>
-						<FareTable id="de:vvs:FareTable:02021" version="any">
-							<Name>Prices single tickets  for children</Name>
+						<FareTable id="de:vvs:FareTable:02021" version="1">
+							<Name>Prices single tickets for children</Name>
 							<pricesFor>
 								<PreassignedFareProductRef ref="de:vvs:PreassignedFareProduct:02021"/>
-								<UserProfileRef version="any" ref="de:vvs:kind"/>
+								<UserProfileRef version="1" ref="de:vvs:kind"/>
 							</pricesFor>
 							<usedIn>
-								<TariffRef ref="de:vvs:Tariff:1" version="any"/>
+								<TariffRef ref="de:vvs:Tariff:1" version="1"/>
 							</usedIn>
-							<OperatorRef ref="de:vvs:Operator:69" version="any"/>
+							<OperatorRef ref="de:vvs:Operator:69" version="1"/>
 							<includes>
-								<FareTable id="de:vvs:FareTable:3" version="any">
-									<Name>Prices single tickets  for adults paper tickets</Name>
+								<FareTable id="de:vvs:FareTable:3" version="1">
+									<Name>Prices single tickets for children (paper)</Name>
 									<pricesFor>
-										<SalesOfferPackageRef ref="de:vvs:SalesOfferPackage:3" version="any"/>
+										<SalesOfferPackageRef ref="de:vvs:SalesOfferPackage:2" version="1"/>
 									</pricesFor>
 									<cells>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:3@1" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:3@1" version="1">
 											<Name>Price for 1 zone</Name>
 											<Amount>1.40</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@1_zone" version="any"/>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@1_zone" version="1"/>
 										</GeographicalIntervalPrice>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:3@2" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:3@2" version="1">
 											<Name>Price for 2 zones</Name>
 											<Amount>1.70</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@2_zones" version="any"/>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@2_zones" version="1"/>
 										</GeographicalIntervalPrice>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:3@3" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:3@3" version="1">
 											<Name>Price for 3 zones</Name>
 											<Amount>2.30</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@3_zones" version="any"/>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@3_zones" version="1"/>
 										</GeographicalIntervalPrice>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:3@4" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:3@4" version="1">
 											<Name>Price for 4 zones</Name>
 											<Amount>2.90</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@4_zones" version="any"/>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@4_zones" version="1"/>
 										</GeographicalIntervalPrice>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:3@5" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:3@5" version="1">
 											<Name>Price for 5 zones</Name>
 											<Amount>3.50</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@5_zones" version="any"/>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@5_zones" version="1"/>
 										</GeographicalIntervalPrice>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:3@6" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:3@6" version="1">
 											<Name>Price for 6 zones</Name>
 											<Amount>4.00</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@6_zones" version="any"/>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@6_zones" version="1"/>
 										</GeographicalIntervalPrice>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:3@7" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:3@7" version="1">
 											<Name>Price for 7 zones</Name>
 											<Amount>4.50</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@7_zones" version="any"/>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@7_zones" version="1"/>
 										</GeographicalIntervalPrice>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:3@8" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:3@8" version="1">
 											<Name>Price for 8 zones</Name>
 											<Amount>4.50</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@8_zones" version="any"/>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@8_zones" version="1"/>
 										</GeographicalIntervalPrice>
 									</cells>
 								</FareTable>
-								<FareTable id="de:vvs:FareTable:4" version="any">
-									<Name>Prices single tickets  for adults paper tickets</Name>
+								<FareTable id="de:vvs:FareTable:4" version="1">
+									<Name>Prices single tickets  for children (mobile)</Name>
 									<pricesFor>
-										<SalesOfferPackageRef ref="de:vvs:SalesOfferPackage:3" version="any"/>
+										<SalesOfferPackageRef ref="de:vvs:SalesOfferPackage:4" version="1"/>
 									</pricesFor>
 									<cells>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:4@1" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:4@1" version="1">
 											<Name>Price for 1 zone</Name>
-											<Amount>1.40</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@1_zone" version="any"/>
+											<Amount>1.32</Amount>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@1_zone" version="1"/>
 										</GeographicalIntervalPrice>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:4@2" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:4@2" version="1">
 											<Name>Price for 2 zones</Name>
-											<Amount>1.70</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@2_zones" version="any"/>
+											<Amount>1.60</Amount>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@2_zones" version="1"/>
 										</GeographicalIntervalPrice>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:4@3" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:4@3" version="1">
 											<Name>Price for 3 zones</Name>
-											<Amount>2.30</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@3_zones" version="any"/>
+											<Amount>2.17</Amount>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@3_zones" version="1"/>
 										</GeographicalIntervalPrice>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:4@4" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:4@4" version="1">
 											<Name>Price for 4 zones</Name>
-											<Amount>2.90</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@4_zones" version="any"/>
+											<Amount>2.75</Amount>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@4_zones" version="1"/>
 										</GeographicalIntervalPrice>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:4@5" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:4@5" version="1">
 											<Name>Price for 5 zones</Name>
-											<Amount>3.50</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@5_zones" version="any"/>
+											<Amount>3.32</Amount>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@5_zones" version="1"/>
 										</GeographicalIntervalPrice>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:4@6" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:4@6" version="1">
 											<Name>Price for 6 zones</Name>
-											<Amount>4.00</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@6_zones" version="any"/>
+											<Amount>3.80</Amount>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@6_zones" version="1"/>
 										</GeographicalIntervalPrice>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:4@7" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:4@7" version="1">
 											<Name>Price for 7 zones</Name>
-											<Amount>4.50</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@7_zones" version="any"/>
+											<Amount>4.27</Amount>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@7_zones" version="1"/>
 										</GeographicalIntervalPrice>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:4@8" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:4@8" version="1">
 											<Name>Price for 8 zones</Name>
-											<Amount>4.50</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@8_zones" version="any"/>
+											<Amount>4.27</Amount>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@8_zones" version="1"/>
 										</GeographicalIntervalPrice>
 									</cells>
 								</FareTable>
@@ -1244,6 +1377,7 @@ Zones		Price	HandyTicket	Price	HandyTicket
 				</ValidBetween>
 			</validityConditions>
 			<Name>Stuttgart Short  Trip Fares </Name>
+			<TypeOfFrameRef ref="efp:EU_FP_NETWORK_FARE_OFFER" versionRef="efp:v1.0"/>
 			<!--- =======FRAME DEFAULTS======== -->
 			<FrameDefaults>
 				<DefaultCodespaceRef ref="vvs"/>
@@ -1254,51 +1388,57 @@ Zones		Price	HandyTicket	Price	HandyTicket
 			<frames>
 				<FareFrame version="1" id="de:vvs:FareFrame:vvs:SHORT_TRIP@products">
 					<Name>Short Trip Product</Name>
+					<TypeOfFrameRef ref="efp:EU_FP_FARE_PRODUCT" versionRef="efp:v1.0"/>
+					<prerequisites>
+						<FareFrameRef version="1" ref="de:vvs:FareFrame:vvs:COMMON@products"/>
+					</prerequisites>
 					<geographicalUnits>
 						<!--- ====Geographical Unit======== -->
-						<GeographicalUnit version="any" id="de:vvs:GeographicalUnit:2@stop">
+						<GeographicalUnit version="1" id="de:vvs:GeographicalUnit:2@stop">
 							<Name>One stop</Name>
 						</GeographicalUnit>
-						<GeographicalUnit version="any" id="de:vvs:GeographicalUnit:2@kilometer">
+						<GeographicalUnit version="1" id="de:vvs:GeographicalUnit:2@kilometer">
 							<Name>Kilometer</Name>
 						</GeographicalUnit>
 					</geographicalUnits>
 					<tariffs>
-						<Tariff version="any" id="de:vvs:Tariff:2">
+						<Tariff version="1" id="de:vvs:Tariff:2">
 							<Name>VVS Verbundtarif</Name>
-							<OperatorRef version="any" ref="de:vvs:Operator:69"/>
+							<AuthorityRef ref="de:vvs:Authority:vvs" version="1"/>
+							<TariffBasis>flat</TariffBasis>
 							<geographicalIntervals>
 								<!--- Geographical intervals for 1..n zones travelled -->
-								<GeographicalInterval id="de:vvs:GeographicalInterval:2@1_stop" version="any">
-									<Name>1 zone</Name>
+								<GeographicalInterval id="de:vvs:GeographicalInterval:2@1_stop" version="1">
+									<Name>1 stop</Name>
 									<NumberOfUnits>1</NumberOfUnits>
 									<IntervalType>stop</IntervalType>
-									<GeographicalUnitRef ref="de:vvs:GeographicalUnit:2@stop" version="any"/>
+									<GeographicalUnitRef ref="de:vvs:GeographicalUnit:2@stop" version="1"/>
 								</GeographicalInterval>
-								<GeographicalInterval id="de:vvs:GeographicalInterval:2@3_stops" version="any">
+								<GeographicalInterval id="de:vvs:GeographicalInterval:2@3_stops" version="1">
 									<Name>3 stops</Name>
 									<NumberOfUnits>3</NumberOfUnits>
 									<IntervalType>stop</IntervalType>
-									<GeographicalUnitRef ref="de:vvs:GeographicalUnit:tariff_zone" version="any"/>
+									<GeographicalUnitRef ref="de:vvs:GeographicalUnit:2@stop" version="1"/>
 								</GeographicalInterval>
-								<GeographicalInterval id="de:vvs:GeographicalInterval:2@max_distance" version="any">
+								<GeographicalInterval id="de:vvs:GeographicalInterval:2@max_distance" version="1">
 									<Name>5 Kilometers</Name>
 									<NumberOfUnits>5</NumberOfUnits>
 									<IntervalType>distance</IntervalType>
-									<GeographicalUnitRef ref="de:vvs:GeographicalUnit:tariff_zone" version="any"/>
+									<GeographicalUnitRef ref="de:vvs:GeographicalUnit:2@kilometer" version="1"/>
 								</GeographicalInterval>
 							</geographicalIntervals>
 							<fareStructureElements>
 								<!-- NK Rules relating to access rights to the network : Where can I go-->
-								<FareStructureElement id="de:vvs:FareStructureElement:2@access" version="any">
+								<FareStructureElement id="de:vvs:FareStructureElement:2@access" version="1">
 									<!-- NK all the intervals may be placed in one element. User chooses 1 -->
-									<TypeOfFareStructureElementRef versionRef="efp" ref="efp:access"/>
-									<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:2@max_distance" version="any"/>
-									<GenericParameterAssignment id="de:vvs:GenericParameterAssignment:2@access" version="any" order="1">
+									<TariffBasis>flat</TariffBasis>
+									<TypeOfFareStructureElementRef versionRef="efp:v1.0" ref="efp:access"/>
+									<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:2@max_distance" version="1"/>
+									<GenericParameterAssignment id="de:vvs:GenericParameterAssignment:2@access" version="1">
 										<!--  One of the following -->
 										<IncludesGroupingType>XOR</IncludesGroupingType>
 										<includes>
-											<GenericParameterAssignment id="de:vvs:GenericParameterAssignment:2@access@bahn" version="any" order="1">
+											<GenericParameterAssignment id="de:vvs:GenericParameterAssignment:2@access@bahn" version="1">
 												<Name>Rule for using bahn</Name>
 												<Description>S-Bahn and regional trains: valid for a journey to the next (=1) station..</Description>
 												<validityParameters>
@@ -1307,9 +1447,9 @@ Zones		Price	HandyTicket	Price	HandyTicket
 														<RailSubmode>regionalRail</RailSubmode>
 													</TransportSubmode>
 												</validityParameters>
-												<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:2@1_stop" version="any"/>
+												<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:2@1_stop" version="1"/>
 											</GenericParameterAssignment>
-											<GenericParameterAssignment id="de:vvs:GenericParameterAssignment:2@access@bus" version="any" order="2">
+											<GenericParameterAssignment id="de:vvs:GenericParameterAssignment:2@access@bus" version="1" order="2">
 												<Name>Rule for using bus </Name>
 												<Description>City railway/bus: valid for a journey without change of vehicles or interruption up to 3 stations after boarding.</Description>
 												<validityParameters>
@@ -1319,9 +1459,9 @@ Zones		Price	HandyTicket	Price	HandyTicket
 													</TransportSubmode>
 													<TypeOfProductCategoryRef ref="de:vvs:TypeOfProductCategory:SBahn" versionRef="efp"/>
 												</validityParameters>
-												<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:2@3_stops" version="any"/>
+												<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:2@3_stops" version="1"/>
 											</GenericParameterAssignment>
-											<GenericParameterAssignment id="de:vvs:GenericParameterAssignment:2@access@ICE" version="any" order="1">
+											<GenericParameterAssignment id="de:vvs:GenericParameterAssignment:2@access@ICE" version="1">
 												<Name>Explicit Rule for  exluding ng distance rail </Name>
 												<Description>Long distance   not allowed</Description>
 												<IsAllowed>false</IsAllowed>
@@ -1331,17 +1471,18 @@ Zones		Price	HandyTicket	Price	HandyTicket
 														<RailSubmode>interregionalRail</RailSubmode>
 													</TransportSubmode>
 												</validityParameters>
-												<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:2@1_stop" version="any"/>
+												<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:2@1_stop" version="1"/>
 											</GenericParameterAssignment>
 										</includes>
 									</GenericParameterAssignment>
 								</FareStructureElement>
 								<!-- NK Rules relating to Conditions of use? -->
-								<FareStructureElement id="de:vvs:FareStructureElement:2@conditions_of_travel" version="any">
+								<FareStructureElement id="de:vvs:FareStructureElement:2@conditions_of_travel" version="1">
 									<Name>Conditions of Travel</Name>
 									<Description>In determining possible destinations covered by the Short-Distance Ticket, stops travelled through are counted as part of the journey. Short-Distance Tickets are valid for journeys of 5 km at most. Starting from the station indicated on the ticket, the Short-Distance Ticket entitles its holder to a journey in the destination’s direction without change of vehicles or interruption. The journey must be started immediately. Journeys that are excluded on account of length are indicated on timetables and notice boards.</Description>
-									<TypeOfFareStructureElementRef versionRef="efp" ref="efp:conditions_of_travel"/>
-									<GenericParameterAssignment order="1" id="de:vvs:FareStructureElement:2@conditions_of_travel" version="1.0">
+									<TariffBasis>flat</TariffBasis>
+									<TypeOfFareStructureElementRef versionRef="efp:v1.0" ref="efp:travel_conditions"/>
+									<GenericParameterAssignment id="de:vvs:FareStructureElement:2@conditions_of_travel" version="1.0">
 										<TypeOfAccessRightAssignmentRef versionRef="EFP" ref="efp:conditions_of_travel"/>
 										<LimitationGroupingType>AND</LimitationGroupingType>
 										<limitations>
@@ -1350,7 +1491,7 @@ Zones		Price	HandyTicket	Price	HandyTicket
 												<TripType>single</TripType>
 											</RoundTrip>
 											<Interchanging version="1.0" id="de:vvs:2@conditions_of_travel@interchanging">
-												<Name>Interchange not allowedd</Name>
+												<Name>Interchange not allowed</Name>
 												<CanInterchange>false</CanInterchange>
 											</Interchanging>
 											<UsageValidityPeriod version="1.0" id="de:vvs:2@conditions_of_travel@round_trip">
@@ -1358,7 +1499,7 @@ Zones		Price	HandyTicket	Price	HandyTicket
 												<UsageEnd>endOfRide</UsageEnd>
 											</UsageValidityPeriod>
 										</limitations>
-										<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:2@max_distance" version="any"/>
+										<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:2@max_distance" version="1"/>
 									</GenericParameterAssignment>
 								</FareStructureElement>
 							</fareStructureElements>
@@ -1366,29 +1507,32 @@ Zones		Price	HandyTicket	Price	HandyTicket
 					</tariffs>
 					<!---Fare Products (Tickets you can buy) -->
 					<fareProducts>
-						<PreassignedFareProduct id="de:vvs:PreassignedFareProduct:02031" version="any">
-							<Name>Kurzticket  </Name>
+						<PreassignedFareProduct id="de:vvs:PreassignedFareProduct:02031" version="1">
+							<Name>Kurzstreckenticket</Name>
+							<Description>For short journeys</Description>
 							<InfoUrl>https://en.vvs.de/tickets/short-distance-ticket</InfoUrl>
 							<ChargingMomentType>beforeTravel</ChargingMomentType>
-							<OperatorRef version="any" ref="de:vvs:Operator:69"/>
+							<OperatorRef version="1" ref="de:vvs:Operator:69"/>
 							<ConditionSummary>
+								<FareStructureType>other</FareStructureType>
 								<TariffBasis>flat</TariffBasis>
 								<IsPersonal>false</IsPersonal>
+								<HasRouteRestrictions>false</HasRouteRestrictions>
 								<TrainRestrictions>restricted</TrainRestrictions>
 								<CanBreakJourney>false</CanBreakJourney>
 								<IsRefundable>false</IsRefundable>
 							</ConditionSummary>
 							<validableElements>
-								<ValidableElement id="de:vvs:ValidableElement:02031@1" version="any">
+								<ValidableElement id="de:vvs:ValidableElement:02031@1" version="1">
 									<fareStructureElements>
-										<FareStructureElementRef ref="de:vvs:FareStructureElement:2@access" version="any"/>
-										<FareStructureElementRef ref="de:vvs:FareStructureElement:2@conditions_of_travel" version="any"/>
+										<FareStructureElementRef ref="de:vvs:FareStructureElement:2@access" version="1"/>
+										<FareStructureElementRef ref="de:vvs:FareStructureElement:2@conditions_of_travel" version="1"/>
 									</fareStructureElements>
 								</ValidableElement>
 							</validableElements>
 							<accessRightsInProduct>
-								<AccessRightInProduct id="de:vvs:ValidableElement:02031" version="any" order="1">
-									<ValidableElementRef ref="de:vvs:ValidableElement:02031@1" version="any"/>
+								<AccessRightInProduct id="de:vvs:ValidableElement:02031" version="1">
+									<ValidableElementRef ref="de:vvs:ValidableElement:02031@1" version="1"/>
 								</AccessRightInProduct>
 							</accessRightsInProduct>
 							<ProductType>shortTrip</ProductType>
@@ -1397,10 +1541,15 @@ Zones		Price	HandyTicket	Price	HandyTicket
 					<!--==== Sales Packages==== -->
 					<salesOfferPackages>
 						<!-- paper -->
-						<SalesOfferPackage id="de:vvs:SalesOfferPackage:5" version="any">
-							<Name>Short  Trip    paper ticket</Name>
+						<SalesOfferPackage id="de:vvs:SalesOfferPackage:5" version="1">
+							<Name>Short trip paper ticket</Name>
+							<Description>Paper short-trip ticket for one uninterrupted journey of no more than 5 km and the applicable number of stops. No transfers or return trips.</Description>
+							<ConditionSummary>
+								<HasRouteRestrictions>false</HasRouteRestrictions>
+								<CanBreakJourney>false</CanBreakJourney>
+							</ConditionSummary>
 							<distributionAssignments>
-								<DistributionAssignment id="de:vvs:DistributionAssignment:5@1" version="any" order="1">
+								<DistributionAssignment id="de:vvs:DistributionAssignment:5:1" version="1">
 									<Name>Onboard</Name>
 									<Description>Pay for ticket onboard</Description>
 									<DistributionChannelRef versionRef="EFP" ref="efp:on_board"/>
@@ -1408,7 +1557,7 @@ Zones		Price	HandyTicket	Price	HandyTicket
 									<TicketingServiceFacilityList>purchase</TicketingServiceFacilityList>
 									<PaymentMethods>cashAndCard</PaymentMethods>
 								</DistributionAssignment>
-								<DistributionAssignment id="de:vvs:DistributionAssignment:5@2" version="any" order="2">
+								<DistributionAssignment id="de:vvs:DistributionAssignment:5:2" version="1">
 									<Name>Ticket Machine</Name>
 									<Description>buy ticket at vending machine at stop</Description>
 									<DistributionChannelType>atStop</DistributionChannelType>
@@ -1417,17 +1566,22 @@ Zones		Price	HandyTicket	Price	HandyTicket
 								</DistributionAssignment>
 							</distributionAssignments>
 							<salesOfferPackageElements>
-								<SalesOfferPackageElement id="de:vvs:SalesOfferPackageElement:5@3" version="any" order="1">
-									<TypeOfTravelDocumentRef ref="de:vvs:paper_ticket" version="any"/>
-									<PreassignedFareProductRef ref="de:vvs:PreassignedFareProduct:02031" version="any"/>
+								<SalesOfferPackageElement id="de:vvs:SalesOfferPackageElement:5" version="1">
+									<TypeOfTravelDocumentRef ref="de:vvs:paper_ticket" version="1"/>
+									<PreassignedFareProductRef ref="de:vvs:PreassignedFareProduct:02031" version="1"/>
 								</SalesOfferPackageElement>
 							</salesOfferPackageElements>
 						</SalesOfferPackage>
 						<!-- mobile app -->
-						<SalesOfferPackage id="de:vvs:SalesOfferPackage:6" version="any">
+						<SalesOfferPackage id="de:vvs:SalesOfferPackage:6" version="1">
 							<Name>Short Trip    Handy ticket</Name>
+							<Description>Mobile short-trip ticket for one uninterrupted journey of no more than 5 km and the applicable number of stops. No transfers or return trips.</Description>
+							<ConditionSummary>
+								<HasRouteRestrictions>false</HasRouteRestrictions>
+								<CanBreakJourney>false</CanBreakJourney>
+							</ConditionSummary>
 							<distributionAssignments>
-								<DistributionAssignment id="de:vvs:DistributionAssignment:6@1" version="any" order="1">
+								<DistributionAssignment id="de:vvs:DistributionAssignment:6" version="1">
 									<Name>Handy</Name>
 									<Description>Pay for ticket with app</Description>
 									<DistributionChannelRef versionRef="EFP" ref="efp:app"/>
@@ -1437,54 +1591,58 @@ Zones		Price	HandyTicket	Price	HandyTicket
 								</DistributionAssignment>
 							</distributionAssignments>
 							<salesOfferPackageElements>
-								<SalesOfferPackageElement id="de:vvs:SalesOfferPackageElement:6" version="any" order="1">
-									<TypeOfTravelDocumentRef ref="de:vvs:mobile_app" version="any"/>
-									<PreassignedFareProductRef ref="de:vvs:PreassignedFareProduct:02031" version="any"/>
+								<SalesOfferPackageElement id="de:vvs:SalesOfferPackageElement:6" version="1">
+									<TypeOfTravelDocumentRef ref="de:vvs:mobile_app" version="1"/>
+									<PreassignedFareProductRef ref="de:vvs:PreassignedFareProduct:02031" version="1"/>
 								</SalesOfferPackageElement>
 							</salesOfferPackageElements>
 						</SalesOfferPackage>
 					</salesOfferPackages>
 				</FareFrame>
 				<!--  == = PRICEs ===   -->
-				<FareFrame id="de:vvs:FareFrame:vvs:SHORT_TRIP@Prices" version="any">
+				<FareFrame id="de:vvs:FareFrame:vvs:SHORT_TRIP@Prices" version="1">
 					<!-- NK Place prices in a separate frame -->
+					<TypeOfFrameRef ref="efp:EU_FP_FARE_PRICE" versionRef="efp:v1.0"/>
 					<FrameDefaults>
 						<DefaultCurrency>EUR</DefaultCurrency>
 					</FrameDefaults>
+					<prerequisites>
+						<FareFrameRef version="1" ref="de:vvs:FareFrame:vvs:SHORT_TRIP@products"/>
+					</prerequisites>
 					<fareTables>
-						<FareTable id="de:vvs:FareTable:02031" version="any">
+						<FareTable id="de:vvs:FareTable:02031" version="1">
 							<Name>Prices short trip  tickets    </Name>
 							<pricesFor>
 								<PreassignedFareProductRef ref="de:vvs:PreassignedFareProduct:02031"/>
 							</pricesFor>
 							<usedIn>
-								<TariffRef ref="de:vvs:Tariff:2" version="any"/>
+								<TariffRef ref="de:vvs:Tariff:2" version="1"/>
 							</usedIn>
-							<OperatorRef version="any" ref="de:vvs:Operator:69"/>
+							<OperatorRef version="1" ref="de:vvs:Operator:69"/>
 							<includes>
-								<FareTable id="de:vvs:FareTable:5" version="any">
+								<FareTable id="de:vvs:FareTable:5" version="1">
 									<Name>Prices short  trip  for   paper tickets</Name>
 									<pricesFor>
-										<SalesOfferPackageRef ref="de:vvs:SalesOfferPackage:5" version="any"/>
+										<SalesOfferPackageRef ref="de:vvs:SalesOfferPackage:5" version="1"/>
 									</pricesFor>
 									<cells>
-										<SalesOfferPackagePrice id="de:vvs:SalesOfferPackagePrice:5@1" version="any">
+										<SalesOfferPackagePrice id="de:vvs:SalesOfferPackagePrice:5@1" version="1">
 											<Name>Price for 1 trip paper</Name>
 											<Amount>1.70</Amount>
-											<SalesOfferPackageRef ref="de:vvs:SalesOfferPackage:5" version="any"/>
+											<SalesOfferPackageRef ref="de:vvs:SalesOfferPackage:5" version="1"/>
 										</SalesOfferPackagePrice>
 									</cells>
 								</FareTable>
-								<FareTable id="de:vvs:FareTable:6" version="any">
+								<FareTable id="de:vvs:FareTable:6" version="1">
 									<Name>Prices short  trip  for   mobile app  tickets</Name>
 									<pricesFor>
-										<SalesOfferPackageRef ref="de:vvs:SalesOfferPackage:6" version="any"/>
+										<SalesOfferPackageRef ref="de:vvs:SalesOfferPackage:6" version="1"/>
 									</pricesFor>
 									<cells>
-										<SalesOfferPackagePrice id="de:vvs:SalesOfferPackagePrice:6@1" version="any">
+										<SalesOfferPackagePrice id="de:vvs:SalesOfferPackagePrice:6@1" version="1">
 											<Name>Price for 1 trip handy</Name>
 											<Amount>1.70</Amount>
-											<SalesOfferPackageRef ref="de:vvs:SalesOfferPackage:6" version="any"/>
+											<SalesOfferPackageRef ref="de:vvs:SalesOfferPackage:6" version="1"/>
 										</SalesOfferPackagePrice>
 									</cells>
 								</FareTable>
@@ -1503,6 +1661,7 @@ Zones		Price	HandyTicket	Price	HandyTicket
 				</ValidBetween>
 			</validityConditions>
 			<Name>Stuttgart Trip Carnet Fares </Name>
+			<TypeOfFrameRef ref="efp:EU_FP_NETWORK_FARE_OFFER" versionRef="efp:v1.0"/>
 			<!--- =======FRAME DEFAULTS======== -->
 			<FrameDefaults>
 				<DefaultCodespaceRef ref="vvs"/>
@@ -1513,14 +1672,20 @@ Zones		Price	HandyTicket	Price	HandyTicket
 			<frames>
 				<FareFrame version="1" id="de:vvs:FareFrame:vvs:4_TRIP_CARNET@products">
 					<!-- NK add separate product in separate frame -->
-					<Name>Carnet 4  Trip Product</Name>
+					<Name>Carnet 4 Trip Product</Name>
+					<TypeOfFrameRef ref="efp:EU_FP_FARE_PRODUCT" versionRef="efp:v1.0"/>
+					<prerequisites>
+						<FareFrameRef version="1" ref="de:vvs:FareFrame:vvs:COMMON@products"/>
+						<FareFrameRef version="1" ref="de:vvs:FareFrame:vvs:SINGLE_TRIP@products"/>
+					</prerequisites>
 					<tariffs>
-						<Tariff version="any" id="de:vvs:Tariff:3">
+						<Tariff version="1" id="de:vvs:Tariff:3">
 							<Name>VVS 4 Trip fare </Name>
-							<OperatorRef version="any" ref="de:vvs:Operator:69"/>
+							<AuthorityRef ref="de:vvs:Authority:vvs" version="1"/>
+							<TariffBasis>zone</TariffBasis>
 							<qualityStructureFactors>
 								<!---   for 1..n zones travelled -->
-								<QualityStructureFactor id="de:vvs:QualityStructureFactor:3@4_trips" version="any">
+								<QualityStructureFactor id="de:vvs:QualityStructureFactor:3@4_trips" version="1">
 									<Name>4 trips</Name>
 									<Factor>Trip</Factor>
 									<Value>4</Value>
@@ -1528,16 +1693,17 @@ Zones		Price	HandyTicket	Price	HandyTicket
 							</qualityStructureFactors>
 							<fareStructureElements>
 								<!-- NK Rules relating to access rights to the network : Where can I go-->
-								<FareStructureElement id="de:vvs:FareStructureElement:3@carnet" version="any">
+								<FareStructureElement id="de:vvs:FareStructureElement:3@carnet" version="1">
+									<TariffBasis>zone</TariffBasis>
 									<!-- NK all the intervals may be placed in one element. User chooses 1 -->
-									<TypeOfFareStructureElementRef versionRef="efp" ref="efp:carnet"/>
+									<TypeOfFareStructureElementRef versionRef="efp:v1.0" ref="efp:carnet_units"/>
 									<!--  NK in this case only one option of 4 trips is offered: might have say 4. 10, 20 -->
 									<qualityStructureFactors>
-										<QualityStructureFactorRef ref="de:vvs:QualityStructureFactor:3@4_trips" version="any"/>
+										<QualityStructureFactorRef ref="de:vvs:QualityStructureFactor:3@4_trips" version="1"/>
 									</qualityStructureFactors>
-									<GenericParameterAssignment id="de:vvs:GenericParameterAssignment:3@carnet" version="any" order="1">
+									<GenericParameterAssignment id="de:vvs:GenericParameterAssignment:3@carnet" version="1">
 										<Name>Trip right to make trips  </Name>
-										<PreassignedFareProductRef ref="de:vvs:PreassignedFareProduct:02011" version="any"/>
+										<PreassignedFareProductRef ref="de:vvs:PreassignedFareProduct:02011" version="1"/>
 									</GenericParameterAssignment>
 								</FareStructureElement>
 							</fareStructureElements>
@@ -1545,56 +1711,58 @@ Zones		Price	HandyTicket	Price	HandyTicket
 					</tariffs>
 					<!---Fare Products (Tickets you can buy) -->
 					<fareProducts>
-						<AmountOfPriceUnitProduct id="de:vvs:AmountOfPriceUnitProduct:02041" version="any">
+						<AmountOfPriceUnitProduct id="de:vvs:AmountOfPriceUnitProduct:02041" version="1">
 							<Name>Carnet 4 Trip adult  </Name>
+							<Description>Buy four trips and save</Description>
 							<InfoUrl>https://en.vvs.de/tickets/4-trip-ticket</InfoUrl>
 							<ChargingMomentType>beforeTravel</ChargingMomentType>
-							<OperatorRef version="any" ref="de:vvs:Operator:69"/>
+							<OperatorRef version="1" ref="de:vvs:Operator:69"/>
 							<ConditionSummary>
-								<TariffBasis>distance</TariffBasis>
+								<FareStructureType>zonalFare</FareStructureType>
 								<IsPersonal>false</IsPersonal>
 								<IsRefundable>true</IsRefundable>
 							</ConditionSummary>
 							<validableElements>
-								<ValidableElement id="de:vvs:ValidableElement:02041@1" version="any">
+								<ValidableElement id="de:vvs:ValidableElement:02041@1" version="1">
 									<fareStructureElements>
 										<!-- purchase will choose a zone  option fas specifed in access parameter-->
-										<FareStructureElementRef ref="de:vvs:FareStructureElement:1@access" version="any"/>
-										<FareStructureElementRef ref="de:vvs:FareStructureElement:3@carnet" version="any"/>
-										<FareStructureElementRef ref="de:vvs:FareStructureElement:0@eligibility@erwachsene" version="any"/>
+										<FareStructureElementRef ref="de:vvs:FareStructureElement:1@access" version="1"/>
+										<FareStructureElementRef ref="de:vvs:FareStructureElement:3@carnet" version="1"/>
+										<FareStructureElementRef ref="de:vvs:FareStructureElement:0@eligibility@erwachsene" version="1"/>
 									</fareStructureElements>
 								</ValidableElement>
 							</validableElements>
 							<accessRightsInProduct>
-								<AccessRightInProduct id="de:vvs:ValidableElement:02041" version="any" order="1">
-									<ValidableElementRef ref="de:vvs:ValidableElement:02041@1" version="any"/>
+								<AccessRightInProduct id="de:vvs:ValidableElement:02041" version="1">
+									<ValidableElementRef ref="de:vvs:ValidableElement:02041@1" version="1"/>
 								</AccessRightInProduct>
 							</accessRightsInProduct>
 							<ProductType>tripCarnet</ProductType>
 						</AmountOfPriceUnitProduct>
-						<AmountOfPriceUnitProduct id="de:vvs:AmountOfPriceUnitProduct:02042" version="any">
+						<AmountOfPriceUnitProduct id="de:vvs:AmountOfPriceUnitProduct:02042" version="1">
 							<Name>Carnet 4 Trip child  </Name>
+							<Description>Buy four trips and save</Description>
 							<InfoUrl>https://en.vvs.de/tickets/4-trip-ticket</InfoUrl>
 							<ChargingMomentType>beforeTravel</ChargingMomentType>
-							<OperatorRef version="any" ref="de:vvs:Operator:69"/>
+							<OperatorRef version="1" ref="de:vvs:Operator:69"/>
 							<ConditionSummary>
-								<TariffBasis>distance</TariffBasis>
+								<FareStructureType>zonalFare</FareStructureType>
 								<IsPersonal>false</IsPersonal>
 								<IsRefundable>true</IsRefundable>
 							</ConditionSummary>
 							<validableElements>
-								<ValidableElement id="de:vvs:ValidableElement:02042@1" version="any">
+								<ValidableElement id="de:vvs:ValidableElement:02042@1" version="1">
 									<fareStructureElements>
 										<!-- purchase will choose a zone  option fas specifed in access parameter-->
-										<FareStructureElementRef ref="de:vvs:FareStructureElement:1@access" version="any"/>
-										<FareStructureElementRef ref="de:vvs:FareStructureElement:3@carnet" version="any"/>
-										<FareStructureElementRef ref="de:vvs:FareStructureElement:0@eligibility@kind" version="any"/>
+										<FareStructureElementRef ref="de:vvs:FareStructureElement:1@access" version="1"/>
+										<FareStructureElementRef ref="de:vvs:FareStructureElement:3@carnet" version="1"/>
+										<FareStructureElementRef ref="de:vvs:FareStructureElement:0@eligibility@kind" version="1"/>
 									</fareStructureElements>
 								</ValidableElement>
 							</validableElements>
 							<accessRightsInProduct>
-								<AccessRightInProduct id="de:vvs:ValidableElement:02042" version="any" order="1">
-									<ValidableElementRef ref="de:vvs:ValidableElement:02042@1" version="any"/>
+								<AccessRightInProduct id="de:vvs:ValidableElement:02042" version="1">
+									<ValidableElementRef ref="de:vvs:ValidableElement:02042@1" version="1"/>
 								</AccessRightInProduct>
 							</accessRightsInProduct>
 							<ProductType>tripCarnet</ProductType>
@@ -1603,10 +1771,14 @@ Zones		Price	HandyTicket	Price	HandyTicket
 					<!--==== Sales Packages==== -->
 					<salesOfferPackages>
 						<!-- paper -->
-						<SalesOfferPackage id="de:vvs:SalesOfferPackage:7" version="any">
-							<Name>Carnet   paper ticket</Name>
+						<SalesOfferPackage id="de:vvs:SalesOfferPackage:7" version="1">
+							<Name>Carnet paper ticket (adult)</Name>
+							<Description>Adult paper carnet for four separate journeys in the selected zones.</Description>
+							<ConditionSummary>
+								<HasZoneRestrictions>false</HasZoneRestrictions>
+							</ConditionSummary>
 							<distributionAssignments>
-								<DistributionAssignment id="de:vvs:DistributionAssignment:7@1" version="any" order="1">
+								<DistributionAssignment id="de:vvs:DistributionAssignment:7:1" version="1">
 									<Name>Onboard</Name>
 									<Description>Pay for ticket onboard</Description>
 									<DistributionChannelRef versionRef="EFP" ref="efp:on_board"/>
@@ -1614,7 +1786,7 @@ Zones		Price	HandyTicket	Price	HandyTicket
 									<TicketingServiceFacilityList>purchase</TicketingServiceFacilityList>
 									<PaymentMethods>cashAndCard</PaymentMethods>
 								</DistributionAssignment>
-								<DistributionAssignment id="de:vvs:DistributionAssignment:7@3" version="any" order="2">
+								<DistributionAssignment id="de:vvs:DistributionAssignment:7:2" version="1">
 									<Name>Ticket Machine</Name>
 									<Description>buy ticket at vending machine at stop</Description>
 									<DistributionChannelType>atStop</DistributionChannelType>
@@ -1623,35 +1795,46 @@ Zones		Price	HandyTicket	Price	HandyTicket
 								</DistributionAssignment>
 							</distributionAssignments>
 							<salesOfferPackageElements>
-								<SalesOfferPackageElement id="de:vvs:SalesOfferPackageElement:7" version="any" order="1">
-									<TypeOfTravelDocumentRef ref="de:vvs:paper_ticket" version="any"/>
-									<AmountOfPriceUnitProductRef ref="de:vvs:AmountOfPriceUnitProduct:02041" version="any"/>
+								<SalesOfferPackageElement id="de:vvs:SalesOfferPackageElement:7" version="1">
+									<TypeOfTravelDocumentRef ref="de:vvs:paper_ticket" version="1"/>
+									<AmountOfPriceUnitProductRef ref="de:vvs:AmountOfPriceUnitProduct:02041" version="1"/>
 								</SalesOfferPackageElement>
 							</salesOfferPackageElements>
 						</SalesOfferPackage>
-						<SalesOfferPackage id="de:vvs:SalesOfferPackage:8" version="any">
-							<Name>Carnet   mobile app  ticket - Child</Name>
+						<SalesOfferPackage id="de:vvs:SalesOfferPackage:8" version="1">
+							<Name>Carnet paper ticket (child)</Name>
+							<Description>Child paper carnet for four separate journeys in the selected zones.</Description>
+							<ConditionSummary>
+								<HasZoneRestrictions>false</HasZoneRestrictions>
+							</ConditionSummary>
 							<distributionAssignments>
-								<DistributionAssignment id="de:vvs:DistributionAssignment:8@1" version="any" order="1">
-									<Name>Handy</Name>
-									<Description>Pay for ticket with app</Description>
-									<DistributionChannelRef versionRef="EFP" ref="efp:app"/>
-									<DistributionChannelType>mobileDevice</DistributionChannelType>
+								<DistributionAssignment id="de:vvs:DistributionAssignment:8:1" version="1">
+									<Name>Onboard</Name>
+									<Description>Pay for ticket onboard</Description>
+									<DistributionChannelRef versionRef="EFP" ref="efp:on_board"/>
+									<DistributionChannelType>onBoard</DistributionChannelType>
 									<TicketingServiceFacilityList>purchase</TicketingServiceFacilityList>
-									<PaymentMethods>mobileApp</PaymentMethods>
+									<PaymentMethods>cashAndCard</PaymentMethods>
+								</DistributionAssignment>
+								<DistributionAssignment id="de:vvs:DistributionAssignment:8:2" version="1">
+									<Name>Ticket Machine</Name>
+									<Description>buy ticket at vending machine at stop</Description>
+									<DistributionChannelType>atStop</DistributionChannelType>
+									<TicketingServiceFacilityList>purchase</TicketingServiceFacilityList>
+									<PaymentMethods>cashAndCard</PaymentMethods>
 								</DistributionAssignment>
 							</distributionAssignments>
 							<salesOfferPackageElements>
-								<SalesOfferPackageElement id="de:vvs:SalesOfferPackageElement:8" version="any" order="1">
-									<TypeOfTravelDocumentRef ref="de:vvs:mobile_app" version="any"/>
-									<AmountOfPriceUnitProductRef ref="de:vvs:AmountOfPriceUnitProduct:02042" version="any"/>
+								<SalesOfferPackageElement id="de:vvs:SalesOfferPackageElement:8" version="1">
+									<TypeOfTravelDocumentRef ref="de:vvs:paper_ticket" version="1"/>
+									<AmountOfPriceUnitProductRef ref="de:vvs:AmountOfPriceUnitProduct:02042" version="1"/>
 								</SalesOfferPackageElement>
 							</salesOfferPackageElements>
 						</SalesOfferPackage>
 					</salesOfferPackages>
 				</FareFrame>
 				<!--  == = PRICEs ===   -->
-				<FareFrame id="de:vvs:FareFrame:vvs:4_TRIP_CARNET@Prices" version="any">
+				<FareFrame id="de:vvs:FareFrame:vvs:4_TRIP_CARNET@Prices" version="1">
 					<!-- NK Place prices in a separate frame -->
 					<Name>Prices for 4 Trip carnet</Name>
 					<Description>
@@ -1664,113 +1847,120 @@ Zones	Price	Price
 5	27,20	13,30
 6	31,80	15,20
 7 and more (entire network)	35,40	17,10		</Description>
+					<TypeOfFrameRef ref="efp:EU_FP_FARE_PRICE" versionRef="efp:v1.0"/>
 					<FrameDefaults>
 						<DefaultCurrency>EUR</DefaultCurrency>
 					</FrameDefaults>
+					<prerequisites>
+						<FareFrameRef version="1" ref="de:vvs:FareFrame:vvs:4_TRIP_CARNET@products"/>
+					</prerequisites>
 					<fareTables>
-						<FareTable id="de:vvs:FareTable:02041" version="any">
-							<Name>Prices carnet 4 trip  tickets    </Name>
+						<FareTable id="de:vvs:FareTable:02041" version="1">
+							<Name>Prices carnet 4 trip  tickets  adults</Name>
 							<pricesFor>
-								<PreassignedFareProductRef ref="de:vvs:PreassignedFareProduct:02031"/>
+								<AmountOfPriceUnitProductRef ref="de:vvs:AmountOfPriceUnitProduct:02041" version="1"/>
+								<AmountOfPriceUnitProductRef ref="de:vvs:AmountOfPriceUnitProduct:02042" version="1"/>
 							</pricesFor>
 							<usedIn>
-								<TariffRef ref="de:vvs:Tariff:3" version="any"/>
+								<TariffRef ref="de:vvs:Tariff:3" version="1"/>
 							</usedIn>
-							<OperatorRef version="any" ref="de:vvs:Operator:69"/>
+							<OperatorRef version="1" ref="de:vvs:Operator:69"/>
 							<includes>
-								<FareTable id="de:vvs:FareTable:7" version="any">
-									<Name>Prices short  trip  for   paper tickets</Name>
+								<FareTable id="de:vvs:FareTable:7" version="1">
+									<Name>Prices for 4 trip tickets adults</Name>
 									<pricesFor>
-										<SalesOfferPackageRef ref="de:vvs:SalesOfferPackage:5" version="any"/>
+										<SalesOfferPackageRef ref="de:vvs:SalesOfferPackage:7" version="1"/>
+										<AmountOfPriceUnitProductRef ref="de:vvs:AmountOfPriceUnitProduct:02041" version="1"/>
 									</pricesFor>
 									<cells>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:7@1" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:7@1" version="1">
 											<Name>Price for 1 zone</Name>
 											<Amount>11.00</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@1_zone" version="any"/>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@1_zone" version="1"/>
 										</GeographicalIntervalPrice>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:7@2" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:7@2" version="1">
 											<Name>Price for 2 zones</Name>
 											<Amount>13.50</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@2_zones" version="any"/>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@2_zones" version="1"/>
 										</GeographicalIntervalPrice>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:7@3" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:7@3" version="1">
 											<Name>Price for 3 zones</Name>
 											<Amount>18.10</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@3_zones" version="any"/>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@3_zones" version="1"/>
 										</GeographicalIntervalPrice>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:7@4" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:7@4" version="1">
 											<Name>Price for 4 zones</Name>
 											<Amount>22.20</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@4_zones" version="any"/>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@4_zones" version="1"/>
 										</GeographicalIntervalPrice>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:7@5" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:7@5" version="1">
 											<Name>Price for 5 zones</Name>
 											<Amount>27.20</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@5_zones" version="any"/>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@5_zones" version="1"/>
 										</GeographicalIntervalPrice>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:7@6" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:7@6" version="1">
 											<Name>Price for 6 zones</Name>
 											<Amount>31.80</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@6_zones" version="any"/>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@6_zones" version="1"/>
 										</GeographicalIntervalPrice>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:7@7" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:7@7" version="1">
 											<Name>Price for 7 zones</Name>
 											<Amount>35.40</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@7_zones" version="any"/>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@7_zones" version="1"/>
 										</GeographicalIntervalPrice>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:7@8" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:7@8" version="1">
 											<Name>Price for 8 zones</Name>
 											<Amount>35.40</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@8_zones" version="any"/>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@8_zones" version="1"/>
 										</GeographicalIntervalPrice>
 									</cells>
 								</FareTable>
-								<FareTable id="de:vvs:FareTable:8" version="any">
-									<Name>Prices short  trip  for   mobile app  tickets</Name>
+								<FareTable id="de:vvs:FareTable:8" version="1">
+									<Name>Prices for 4 trip tickets children</Name>
 									<pricesFor>
-										<SalesOfferPackageRef ref="de:vvs:SalesOfferPackage:8" version="any"/>
+										<SalesOfferPackageRef ref="de:vvs:SalesOfferPackage:8" version="1"/>
+										<AmountOfPriceUnitProductRef ref="de:vvs:AmountOfPriceUnitProduct:02042" version="1"/>
 									</pricesFor>
 									<cells>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:8@1" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:8@1" version="1">
 											<Name>Price for 1 zone</Name>
 											<Amount>5.30</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@1_zone" version="any"/>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@1_zone" version="1"/>
 										</GeographicalIntervalPrice>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:8@2" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:8@2" version="1">
 											<Name>Price for 2 zones</Name>
 											<Amount>6.40</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@2_zones" version="any"/>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@2_zones" version="1"/>
 										</GeographicalIntervalPrice>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:8@3" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:8@3" version="1">
 											<Name>Price for 3 zones</Name>
 											<Amount>8.70</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@3_zones" version="any"/>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@3_zones" version="1"/>
 										</GeographicalIntervalPrice>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:8@4" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:8@4" version="1">
 											<Name>Price for 4 zones</Name>
 											<Amount>11.00</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@4_zones" version="any"/>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@4_zones" version="1"/>
 										</GeographicalIntervalPrice>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:8@5" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:8@5" version="1">
 											<Name>Price for 5 zones</Name>
 											<Amount>13.3</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@5_zones" version="any"/>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@5_zones" version="1"/>
 										</GeographicalIntervalPrice>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:8@6" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:8@6" version="1">
 											<Name>Price for 6 zones</Name>
 											<Amount>15.20</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@6_zones" version="any"/>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@6_zones" version="1"/>
 										</GeographicalIntervalPrice>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:8@7" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:8@7" version="1">
 											<Name>Price for 7 zones</Name>
 											<Amount>17.10</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@7_zones" version="any"/>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@7_zones" version="1"/>
 										</GeographicalIntervalPrice>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:8@8" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:8@8" version="1">
 											<Name>Price for 7 zones</Name>
 											<Amount>17.10</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@8_zones" version="any"/>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@8_zones" version="1"/>
 										</GeographicalIntervalPrice>
 									</cells>
 								</FareTable>
@@ -1788,7 +1978,8 @@ Zones	Price	Price
 					<ToDate>2023-12-31T00:00:00Z</ToDate>
 				</ValidBetween>
 			</validityConditions>
-			<Name>Stuttgart Day Pass  Fares </Name>
+			<Name>Stuttgart Day Pass Fares </Name>
+			<TypeOfFrameRef ref="efp:EU_FP_NETWORK_FARE_OFFER" versionRef="efp:v1.0"/>
 			<!--- =======FRAME DEFAULTS======== -->
 			<FrameDefaults>
 				<DefaultCodespaceRef ref="vvs"/>
@@ -1800,107 +1991,117 @@ Zones	Price	Price
 				<FareFrame version="1" id="de:vvs:FareFrame:vvs:DAY_PASS@products">
 					<!-- NK add separate product in separate frame -->
 					<Name>Day Pass Product</Name>
+					<TypeOfFrameRef ref="efp:EU_FP_FARE_PRODUCT" versionRef="efp:v1.0"/>
+					<prerequisites>
+						<FareFrameRef version="1" ref="de:vvs:FareFrame:vvs:COMMON@products"/>
+						<FareFrameRef version="1" ref="de:vvs:FareFrame:vvs:SINGLE_TRIP@products"/>
+						<ServiceCalendarFrameRef version="1" ref="de:vvs:ServiceCalendarFrame:vvs"/>
+					</prerequisites>
 					<tariffs>
-						<Tariff version="any" id="de:vvs:Tariff:4">
+						<Tariff version="1" id="de:vvs:Tariff:4">
 							<Name>VVS  Pass fare </Name>
-							<OperatorRef version="any" ref="de:vvs:Operator:69"/>
+							<AuthorityRef ref="de:vvs:Authority:vvs" version="1"/>
+							<TariffBasis>zone</TariffBasis>
 							<timeIntervals>
 								<!---   for 1..n zones travelled -->
-								<TimeInterval id="de:vvs:TimeInterval:4@1_day" version="any">
+								<TimeInterval id="de:vvs:TimeInterval:4@1_day" version="1">
 									<Name>1 day</Name>
 									<Duration>P1D</Duration>
 								</TimeInterval>
-								<TimeInterval id="de:vvs:TimeInterval:4@10_day" version="any">
+								<TimeInterval id="de:vvs:TimeInterval:4@10_day" version="1">
 									<Name>10 day</Name>
 									<Duration>P10D</Duration>
 								</TimeInterval>
 							</timeIntervals>
 							<fareStructureElements>
 								<!-- NK Rules relating to access rights to the network : Where can I go-->
-								<FareStructureElement id="de:vvs:FareStructureElement:4@access" version="any">
-									<TypeOfFareStructureElementRef versionRef="efp" ref="efp:access"/>
+								<FareStructureElement id="de:vvs:FareStructureElement:4@access" version="1">
+									<TariffBasis>zone</TariffBasis>
+									<TypeOfFareStructureElementRef versionRef="efp:v1.0" ref="efp:access"/>
 									<geographicalIntervals>
-										<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@1_zone" version="any"/>
-										<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@2_zones" version="any"/>
-										<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@3_zones" version="any"/>
-										<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@4_zones" version="any"/>
-										<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@8_zones" version="any"/>
+										<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@1_zone" version="1"/>
+										<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@2_zones" version="1"/>
+										<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@3_zones" version="1"/>
+										<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@4_zones" version="1"/>
+										<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@8_zones" version="1"/>
 									</geographicalIntervals>
 									<!-- this will be anded with the access -->
 									<!-- it is not allowed to travel within the grey zones, but you can travel from orange to green -->
-									<GroupOfDistanceMatrixElementsRef ref="de:vvs:1@GroupOfDistanceMatrixElements:1" version="any"/>
+									<GroupOfDistanceMatrixElementsRef ref="de:vvs:1@GroupOfDistanceMatrixElements:1" version="1"/>
 									<!-- Permitted modes. This is anded with previous -->
-									<GenericParameterAssignment id="de:vvs:FareStructureElement:4@access" version="any" order="1">
+									<GenericParameterAssignment id="de:vvs:FareStructureElement:4@access" version="1">
 										<Name>Permitted modes</Name>
 										<TypeOfAccessRightAssignmentRef versionRef="efp" ref="efp:access_mode"/>
 										<IncludesGroupingType>AND</IncludesGroupingType>
 										<includes>
-											<GenericParameterAssignment id="de:vvs:FareStructureElement:4@access@local" version="any" order="1">
+											<GenericParameterAssignment id="de:vvs:FareStructureElement:4@access@local:1" version="1">
 												<Description>S-Bahn, regional trains (RB, RE, IRE), city railway, buses, rack railway and funicular railway</Description>
 												<validityParameters>
 													<VehicleModes>rail metro bus tram funicular</VehicleModes>
 												</validityParameters>
 											</GenericParameterAssignment>
-											<GenericParameterAssignment id="de:vvs:FareStructureElement:4@access@ICE" version="any" order="2">
+											<GenericParameterAssignment id="de:vvs:FareStructureElement:4@access@local:2" version="1">
 												<Name>VVS tickets are also valid on IC trains between Stuttgart and Bondorf.</Name>
 												<validityParameters>
 													<VehicleModes>rail  </VehicleModes>
 													<TypeOfProductCategoryRef ref="de:vvs:ProductCategory:ICE" versionRef="efp"/>
-													<LineRef ref="de:vvs:Line:Stuttgart-Bondorf" version="any"/>
+													<LineRef ref="de:vvs:Line:Stuttgart-Bondorf" version="1"/>
 												</validityParameters>
 											</GenericParameterAssignment>
 										</includes>
 									</GenericParameterAssignment>
 								</FareStructureElement>
-								<!-- NK Rules relating to access rights to the network : For how long  can I travle -->
-								<FareStructureElement id="de:vvs:FareStructureElement:4@durations" version="any">
-									<TypeOfFareStructureElementRef versionRef="efp" ref="efp:access"/>
+								<!-- NK Rules relating to access rights to the network : For how long  can I travel -->
+								<FareStructureElement id="de:vvs:FareStructureElement:4@durations" version="1">
+									<TariffBasis>zone</TariffBasis>
+									<TypeOfFareStructureElementRef versionRef="efp:v1.0" ref="efp:durations"/>
 									<timeIntervals>
-										<TimeIntervalRef ref="de:vvs:TimeInterval:4@1_day" version="any"/>
+										<TimeIntervalRef ref="de:vvs:TimeInterval:4@1_day" version="1"/>
 									</timeIntervals>
 								</FareStructureElement>
-								<FareStructureElement id="de:vvs:FareStructureElement:4@eligibility@erwachsene" version="any">
+								<FareStructureElement id="de:vvs:FareStructureElement:4@eligibility@erwachsene" version="1">
 									<Name>Adult  user type on PAs</Name>
-									<TypeOfFareStructureElementRef versionRef="efp" ref="efp:eligibility"/>
-									<GenericParameterAssignment order="1" id="de:vvs:GenericParameterAssignment:4@eligibility@erwachsene" version="1.0">
+									<TariffBasis>zone</TariffBasis>
+									<TypeOfFareStructureElementRef versionRef="efp:v1.0" ref="efp:eligibility"/>
+									<GenericParameterAssignment id="de:vvs:GenericParameterAssignment:4@eligibility@erwachsene" version="1.0">
 										<TypeOfAccessRightAssignmentRef versionRef="EFP" ref="efp:eligible"/>
 										<LimitationGroupingType>XOR</LimitationGroupingType>
 										<limitations>
-											<UserProfile version="any" id="de:vvs:4@pass_erwachsene">
+											<UserProfile version="1" id="de:vvs:4@pass_erwachsene">
 												<Name>Erwachsene</Name>
 												<TypeOfConcessionRef versionRef="efp" ref="efp:erwachsene"/>
-												<MinimumAge>18</MinimumAge>
+												<MinimumAge>15</MinimumAge>
 												<companionProfiles>
-													<CompanionProfile version="any" id="de:vvs:CompanionProfile:pass_erwachsene@hund">
+													<CompanionProfile version="1" id="de:vvs:CompanionProfile:pass_erwachsene@hund">
 														<Description>One dog can be taken along free of charge for holders of valid time tickets</Description>
 														<UserProfileRef versionRef="EFP" ref="efp:hund"/>
 														<MaximumNumberOfPersons>1</MaximumNumberOfPersons>
 														<DiscountBasis>free</DiscountBasis>
 													</CompanionProfile>
-													<CompanionProfile version="any" id="de:vvs:CompanionProfile:pass_erwachsene@own_children">
+													<CompanionProfile version="1" id="de:vvs:CompanionProfile:pass_erwachsene@own_children">
 														<validityConditions>
-															<AvailabilityCondition version="any" id="de:vvs:AvailabilityCondition:pass_erwachsene@kinder">
+															<AvailabilityCondition version="1" id="de:vvs:AvailabilityCondition:pass_erwachsene@kinder">
 																<Name> on Saturdays, Sundays and public holidays</Name>
 																<dayTypes>
-																	<DayTypeRef version="any" ref="de:vvs:DayType:sat_sun"/>
-																	<DayTypeRef version="any" ref="de:vvs:DayType:holiday"/>
+																	<DayTypeRef version="1" ref="de:vvs:DayType:sat_sun"/>
+																	<DayTypeRef version="1" ref="de:vvs:DayType:holiday"/>
 																</dayTypes>
 															</AvailabilityCondition>
 														</validityConditions>
 														<Name>Mitnahmeregelung</Name>
 														<Description>With personal time tickets (annual, monthly and weekly tickets for everyone, (9 a.m.) company subscriptions, 9 a.m. tickets, senior tickets) you can take .... all of your own children (6 – 17 years) possible. Extended take-along regulation for
 transferable Annual TicketPlus. </Description>
-														<UserProfileRef version="any" ref="de:vvs:kind"/>
+														<UserProfileRef version="1" ref="de:vvs:kind"/>
 														<CompanionRelationshipType>child</CompanionRelationshipType>
 														<DiscountBasis>free</DiscountBasis>
 													</CompanionProfile>
-													<CompanionProfile version="any" id="de:vvs:CompanionProfile:pass_erwachsene@other_children">
+													<CompanionProfile version="1" id="de:vvs:CompanionProfile:pass_erwachsene@other_children">
 														<validityConditions>
-															<AvailabilityConditionRef version="any" ref="de:vvs:AvailabilityCondition:pass_erwachsene@kinder"/>
+															<AvailabilityConditionRef version="1" ref="de:vvs:AvailabilityCondition:pass_erwachsene@kinder"/>
 														</validityConditions>
 														<Description>With personal time tickets (annual, monthly and weekly tickets for everyone, (9 a.m.) company subscriptions, 9 a.m. tickets, senior tickets) you can take up to 3 people free of charge on Saturdays, Sundays and public holidays
 Children (6 – 17 years)   </Description>
-														<UserProfileRef version="any" ref="de:vvs:kind"/>
+														<UserProfileRef version="1" ref="de:vvs:kind"/>
 														<MaximumNumberOfPersons>3</MaximumNumberOfPersons>
 														<DiscountBasis>free</DiscountBasis>
 													</CompanionProfile>
@@ -1909,28 +2110,29 @@ Children (6 – 17 years)   </Description>
 										</limitations>
 									</GenericParameterAssignment>
 								</FareStructureElement>
-								<FareStructureElement id="de:vvs:FareStructureElement:4@eligibility@group" version="any">
+								<FareStructureElement id="de:vvs:FareStructureElement:4@eligibility@group" version="1">
 									<Name>Child user types</Name>
-									<TypeOfFareStructureElementRef versionRef="efp" ref="efp:eligibility"/>
-									<GenericParameterAssignment order="1" id="de:vvs:FareStructureElement:4@eligibility@group" version="1.0">
+									<TariffBasis>zone</TariffBasis>
+									<TypeOfFareStructureElementRef versionRef="efp:v1.0" ref="efp:groups"/>
+									<GenericParameterAssignment id="de:vvs:FareStructureElement:4@eligibility@group" version="1.0">
 										<TypeOfAccessRightAssignmentRef versionRef="EFP" ref="efp:eligible"/>
 										<LimitationGroupingType>XOR</LimitationGroupingType>
 										<limitations>
-											<GroupTicket version="any" id="de:vvs:4@eligibility@group">
+											<GroupTicket version="1" id="de:vvs:4@eligibility@group">
 												<Name>Group</Name>
 												<Description>From the moment of purchase or validation, the Group Day Ticket is valid for up to five persons (irrespective of age) or for parents/one parent with any number of their own children up to and including the age of 17, until 7 am on the following day.
 .</Description>
 												<MaximumNumberOfPersons>5</MaximumNumberOfPersons>
 												<companionProfiles>
-													<CompanionProfile version="any" id="de:vvs:4@eligibility@group@adult">
+													<CompanionProfile version="1" id="de:vvs:4@eligibility@group@adult">
 														<Description>Up to five adults</Description>
-														<UserProfileRef version="any" ref="de:vvs:erwachsene"/>
+														<UserProfileRef version="1" ref="de:vvs:erwachsene"/>
 														<MinimumNumberOfPersons>1</MinimumNumberOfPersons>
 														<MaximumNumberOfPersons>5</MaximumNumberOfPersons>
 													</CompanionProfile>
-													<CompanionProfile version="any" id="de:vvs:4@eligibility@group@kind">
+													<CompanionProfile version="1" id="de:vvs:4@eligibility@group@kind">
 														<Description>Unlimited number of own children </Description>
-														<UserProfileRef version="any" ref="de:vvs:kind"/>
+														<UserProfileRef version="1" ref="de:vvs:kind"/>
 														<CompanionRelationshipType>child</CompanionRelationshipType>
 													</CompanionProfile>
 												</companionProfiles>
@@ -1940,25 +2142,26 @@ Children (6 – 17 years)   </Description>
 									</GenericParameterAssignment>
 								</FareStructureElement>
 								<!-- NK Rules relating to Conditions of travel? -->
-								<FareStructureElement id="de:vvs:FareStructureElement:4@conditions_of_travel" version="any">
+								<FareStructureElement id="de:vvs:FareStructureElement:4@conditions_of_travel" version="1">
 									<Name>Conditions of Travel</Name>
-									<TypeOfFareStructureElementRef versionRef="efp" ref="efp:conditions_of_travel"/>
-									<GenericParameterAssignment order="1" id="de:vvs:FareStructureElement:4@conditions_of_travel" version="1.0">
+									<TariffBasis>zone</TariffBasis>
+									<TypeOfFareStructureElementRef versionRef="efp:v1.0" ref="efp:travel_conditions"/>
+									<GenericParameterAssignment id="de:vvs:FareStructureElement:4@conditions_of_travel" version="1.0">
 										<TypeOfAccessRightAssignmentRef versionRef="EFP" ref="efp:conditions_of_travel"/>
 										<LimitationGroupingType>AND</LimitationGroupingType>
 										<limitations>
-											<RoundTrip version="any" id="de:vvs:4@conditions_of_travel@round_trip">
+											<RoundTrip version="1" id="de:vvs:4@conditions_of_travel@round_trip">
 												<Name>Valid for an unlimited number of journeys within the selected fare zones.</Name>
 												<TripType>multiple</TripType>
 											</RoundTrip>
-											<Interchanging version="any" id="de:vvs:4@conditions_of_travel@interchanging">
-												<Name>Interchange allowedd</Name>
+											<Interchanging version="1" id="de:vvs:4@conditions_of_travel@interchanging">
+												<Name>Interchange allowed</Name>
 												<CanInterchange>true</CanInterchange>
 											</Interchanging>
-											<FrequencyOfUse version="any" id="de:vvs:4@conditions_of_travel@frequency">
+											<FrequencyOfUse version="1" id="de:vvs:4@conditions_of_travel@frequency">
 												<FrequencyOfUseType>unlimited</FrequencyOfUseType>
 											</FrequencyOfUse>
-											<UsageValidityPeriod version="any" id="de:vvs:4@conditions_of_travel@validity">
+											<UsageValidityPeriod version="1" id="de:vvs:4@conditions_of_travel@validity">
 												<Description>From the moment of purchase or validation, the Day Ticket is valid for one person until 7 am on the following day.
  </Description>
 												<UsageTrigger>activation</UsageTrigger>
@@ -1973,55 +2176,67 @@ Children (6 – 17 years)   </Description>
 					</tariffs>
 					<!---Fare Products (Tickets you can buy) -->
 					<fareProducts>
-						<PreassignedFareProduct id="de:vvs:PreassignedFareProduct:02052" version="any">
-							<Name>Day Pass adult</Name>
+						<PreassignedFareProduct id="de:vvs:PreassignedFareProduct:02052" version="1">
+							<Name>Tagesticket</Name>
+							<Description>Use bus and train for one day</Description>
 							<InfoUrl>https://en.vvs.de/tickets/day-ticket</InfoUrl>
 							<ChargingMomentType>beforeTravel</ChargingMomentType>
-							<OperatorRef version="any" ref="de:vvs:Operator:69"/>
+							<OperatorRef version="1" ref="de:vvs:Operator:69"/>
 							<ConditionSummary>
+								<FareStructureType>zonalFare</FareStructureType>
 								<TariffBasis>zone</TariffBasis>
 								<IsPersonal>false</IsPersonal>
+								<HasTravelTimeRestrictions>true</HasTravelTimeRestrictions>
 								<TrainRestrictions>restricted</TrainRestrictions>
-								<CanBreakJourney>false</CanBreakJourney>
+								<HasZoneRestrictions>false</HasZoneRestrictions>
+								<CanBreakJourney>true</CanBreakJourney>
 								<IsRefundable>false</IsRefundable>
 							</ConditionSummary>
 							<validableElements>
-								<ValidableElement id="de:vvs:ValidableElement:02052@1" version="any">
+								<ValidableElement id="de:vvs:ValidableElement:02052@1" version="1">
 									<fareStructureElements>
 										<!-- purchase will choose a zone  option fas specifed in access parameter-->
-										<FareStructureElementRef ref="de:vvs:FareStructureElement:4@access" version="any"/>
-										<FareStructureElementRef ref="de:vvs:FareStructureElement:4@durations" version="any"/>
-										<FareStructureElementRef ref="de:vvs:FareStructureElement:4@eligibility@erwachsene" version="any"/>
-										<FareStructureElementRef ref="de:vvs:FareStructureElement:4@conditions_of_travel" version="any"/>
+										<FareStructureElementRef ref="de:vvs:FareStructureElement:4@access" version="1"/>
+										<FareStructureElementRef ref="de:vvs:FareStructureElement:4@durations" version="1"/>
+										<FareStructureElementRef ref="de:vvs:FareStructureElement:4@eligibility@erwachsene" version="1"/>
+										<FareStructureElementRef ref="de:vvs:FareStructureElement:4@conditions_of_travel" version="1"/>
 									</fareStructureElements>
 								</ValidableElement>
 							</validableElements>
 							<accessRightsInProduct>
-								<AccessRightInProduct id="de:vvs:ValidableElement:02052" version="any" order="1">
-									<ValidableElementRef ref="de:vvs:ValidableElement:02052@1" version="any"/>
+								<AccessRightInProduct id="de:vvs:ValidableElement:02052" version="1">
+									<ValidableElementRef ref="de:vvs:ValidableElement:02052@1" version="1"/>
 								</AccessRightInProduct>
 							</accessRightsInProduct>
 							<ProductType>dayPass</ProductType>
 						</PreassignedFareProduct>
-						<PreassignedFareProduct id="de:vvs:PreassignedFareProduct:02053" version="any">
-							<Name>Day Pass group  </Name>
+						<PreassignedFareProduct id="de:vvs:PreassignedFareProduct:02053" version="1">
+							<Name>GruppenTagesTicket</Name>
+							<Description>Travel cheaply as a group</Description>
 							<InfoUrl>https://en.vvs.de/tickets/day-ticket</InfoUrl>
 							<ChargingMomentType>beforeTravel</ChargingMomentType>
-							<OperatorRef version="any" ref="de:vvs:Operator:69"/>
+							<OperatorRef version="1" ref="de:vvs:Operator:69"/>
+							<ConditionSummary>
+								<FareStructureType>zonalFare</FareStructureType>
+								<TariffBasis>zone</TariffBasis>
+								<HasTravelTimeRestrictions>true</HasTravelTimeRestrictions>
+								<HasZoneRestrictions>false</HasZoneRestrictions>
+								<CanBreakJourney>true</CanBreakJourney>
+							</ConditionSummary>
 							<validableElements>
-								<ValidableElement id="de:vvs:ValidableElement:02053@1" version="any">
+								<ValidableElement id="de:vvs:ValidableElement:02053@1" version="1">
 									<fareStructureElements>
 										<!-- purchase will choose a zone  option fas specifed in access parameter-->
-										<FareStructureElementRef ref="de:vvs:FareStructureElement:4@access" version="any"/>
-										<FareStructureElementRef ref="de:vvs:FareStructureElement:4@durations" version="any"/>
-										<FareStructureElementRef ref="de:vvs:FareStructureElement:4@eligibility@group" version="any"/>
-										<FareStructureElementRef ref="de:vvs:FareStructureElement:4@conditions_of_travel" version="any"/>
+										<FareStructureElementRef ref="de:vvs:FareStructureElement:4@access" version="1"/>
+										<FareStructureElementRef ref="de:vvs:FareStructureElement:4@durations" version="1"/>
+										<FareStructureElementRef ref="de:vvs:FareStructureElement:4@eligibility@group" version="1"/>
+										<FareStructureElementRef ref="de:vvs:FareStructureElement:4@conditions_of_travel" version="1"/>
 									</fareStructureElements>
 								</ValidableElement>
 							</validableElements>
 							<accessRightsInProduct>
-								<AccessRightInProduct id="de:vvs:ValidableElement:02053" version="any" order="1">
-									<ValidableElementRef ref="de:vvs:ValidableElement:02053@1" version="any"/>
+								<AccessRightInProduct id="de:vvs:ValidableElement:02053" version="1">
+									<ValidableElementRef ref="de:vvs:ValidableElement:02053@1" version="1"/>
 								</AccessRightInProduct>
 							</accessRightsInProduct>
 							<ProductType>dayPass</ProductType>
@@ -2030,10 +2245,14 @@ Children (6 – 17 years)   </Description>
 					<!--==== Sales Packages==== -->
 					<salesOfferPackages>
 						<!-- paper -->
-						<SalesOfferPackage id="de:vvs:SalesOfferPackage:9" version="any">
-							<Name>Day Pass   paper ticket</Name>
+						<SalesOfferPackage id="de:vvs:SalesOfferPackage:9" version="1">
+							<Name>Day Pass paper ticket</Name>
+							<Description>Adult paper day pass for unlimited journeys in the selected zones from activation until 07:00 the following day.</Description>
+							<ConditionSummary>
+								<HasZoneRestrictions>false</HasZoneRestrictions>
+							</ConditionSummary>
 							<distributionAssignments>
-								<DistributionAssignment id="de:vvs:DistributionAssignment:9@1" version="any" order="1">
+								<DistributionAssignment id="de:vvs:DistributionAssignment:9:1" version="1">
 									<Name>Onboard</Name>
 									<Description>Pay for ticket onboard</Description>
 									<DistributionChannelRef versionRef="EFP" ref="efp:on_board"/>
@@ -2041,7 +2260,7 @@ Children (6 – 17 years)   </Description>
 									<TicketingServiceFacilityList>purchase</TicketingServiceFacilityList>
 									<PaymentMethods>cashAndCard</PaymentMethods>
 								</DistributionAssignment>
-								<DistributionAssignment id="de:vvs:DistributionAssignment:9@2" version="any" order="2">
+								<DistributionAssignment id="de:vvs:DistributionAssignment:9:2" version="1">
 									<Name>Ticket Machine</Name>
 									<Description>buy ticket at vending machine at stop</Description>
 									<DistributionChannelType>atStop</DistributionChannelType>
@@ -2050,16 +2269,20 @@ Children (6 – 17 years)   </Description>
 								</DistributionAssignment>
 							</distributionAssignments>
 							<salesOfferPackageElements>
-								<SalesOfferPackageElement id="de:vvs:SalesOfferPackageElement:9" version="any" order="1">
-									<TypeOfTravelDocumentRef ref="de:vvs:paper_ticket" version="any"/>
-									<PreassignedFareProductRef ref="de:vvs:PreassignedFareProduct:02052" version="any"/>
+								<SalesOfferPackageElement id="de:vvs:SalesOfferPackageElement:9" version="1">
+									<TypeOfTravelDocumentRef ref="de:vvs:paper_ticket" version="1"/>
+									<PreassignedFareProductRef ref="de:vvs:PreassignedFareProduct:02052" version="1"/>
 								</SalesOfferPackageElement>
 							</salesOfferPackageElements>
 						</SalesOfferPackage>
-						<SalesOfferPackage id="de:vvs:SalesOfferPackage:10" version="any">
-							<Name>&gt;Day Pass   mobile app  ticket -  </Name>
+						<SalesOfferPackage id="de:vvs:SalesOfferPackage:10" version="1">
+							<Name>Day Pass mobile app ticket</Name>
+							<Description>Adult mobile day pass for unlimited journeys in the selected zones from activation until 07:00 the following day.</Description>
+							<ConditionSummary>
+								<HasZoneRestrictions>false</HasZoneRestrictions>
+							</ConditionSummary>
 							<distributionAssignments>
-								<DistributionAssignment id="de:vvs:DistributionAssignment:10@1" version="any" order="1">
+								<DistributionAssignment id="de:vvs:DistributionAssignment:10" version="1">
 									<Name>Handy</Name>
 									<Description>Pay for ticket with app</Description>
 									<DistributionChannelRef versionRef="EFP" ref="efp:app"/>
@@ -2069,17 +2292,21 @@ Children (6 – 17 years)   </Description>
 								</DistributionAssignment>
 							</distributionAssignments>
 							<salesOfferPackageElements>
-								<SalesOfferPackageElement id="de:vvs:SalesOfferPackageElement:10" version="any" order="1">
-									<TypeOfTravelDocumentRef ref="de:vvs:mobile_app" version="any"/>
-									<PreassignedFareProductRef ref="de:vvs:PreassignedFareProduct:02052" version="any"/>
+								<SalesOfferPackageElement id="de:vvs:SalesOfferPackageElement:10" version="1">
+									<TypeOfTravelDocumentRef ref="de:vvs:mobile_app" version="1"/>
+									<PreassignedFareProductRef ref="de:vvs:PreassignedFareProduct:02052" version="1"/>
 								</SalesOfferPackageElement>
 							</salesOfferPackageElements>
 						</SalesOfferPackage>
 						<!--  Group tickets -->
-						<SalesOfferPackage id="de:vvs:SalesOfferPackage:11" version="any">
-							<Name>Day Pass Group   paper ticket</Name>
+						<SalesOfferPackage id="de:vvs:SalesOfferPackage:11" version="1">
+							<Name>Day Pass Group paper ticket</Name>
+							<Description>Paper group day pass for unlimited journeys in the selected zones from activation until 07:00 the following day. Valid for up to five people or a parent with their own children aged up to 17.</Description>
+							<ConditionSummary>
+								<HasZoneRestrictions>false</HasZoneRestrictions>
+							</ConditionSummary>
 							<distributionAssignments>
-								<DistributionAssignment id="de:vvs:DistributionAssignment:11@1" version="any" order="1">
+								<DistributionAssignment id="de:vvs:DistributionAssignment:11:1" version="1">
 									<Name>Onboard</Name>
 									<Description>Pay for ticket onboard</Description>
 									<DistributionChannelRef versionRef="EFP" ref="efp:on_board"/>
@@ -2087,7 +2314,7 @@ Children (6 – 17 years)   </Description>
 									<TicketingServiceFacilityList>purchase</TicketingServiceFacilityList>
 									<PaymentMethods>cashAndCard</PaymentMethods>
 								</DistributionAssignment>
-								<DistributionAssignment id="de:vvs:DistributionAssignment:11@2" version="any" order="2">
+								<DistributionAssignment id="de:vvs:DistributionAssignment:11:2" version="1">
 									<Name>Ticket Machine</Name>
 									<Description>buy ticket at vending machine at stop</Description>
 									<DistributionChannelType>atStop</DistributionChannelType>
@@ -2096,16 +2323,21 @@ Children (6 – 17 years)   </Description>
 								</DistributionAssignment>
 							</distributionAssignments>
 							<salesOfferPackageElements>
-								<SalesOfferPackageElement id="de:vvs:SalesOfferPackageElement:11" version="any" order="1">
-									<TypeOfTravelDocumentRef ref="de:vvs:paper_ticket" version="any"/>
-									<PreassignedFareProductRef ref="de:vvs:PreassignedFareProduct:02053" version="any"/>
+								<SalesOfferPackageElement id="de:vvs:SalesOfferPackageElement:11" version="1">
+									<TypeOfTravelDocumentRef ref="de:vvs:paper_ticket" version="1"/>
+									<PreassignedFareProductRef ref="de:vvs:PreassignedFareProduct:02053" version="1"/>
 								</SalesOfferPackageElement>
 							</salesOfferPackageElements>
 						</SalesOfferPackage>
-						<SalesOfferPackage id="de:vvs:SalesOfferPackage:12" version="any">
-							<Name>&gt;Day Pass Group   mobile app  ticket -  </Name>
+						<SalesOfferPackage id="de:vvs:SalesOfferPackage:12" version="1">
+							<Name>Day Pass Group mobile app  ticket</Name>
+							<Description>Mobile group day pass for unlimited journeys in the selected zones from activation until 07:00 the following day. Valid for up to five people or a parent with their own children aged up to 17.</Description>
+							<ConditionSummary>
+								<HasZoneRestrictions>false</HasZoneRestrictions>
+							</ConditionSummary>
 							<distributionAssignments>
-								<DistributionAssignment id="de:vvs:DistributionAssignment:12@1" version="any" order="1">
+								<DistributionAssignment id="de:vvs:DistributionAssignment:12" version="1">
+									<Name>Handy</Name>
 									<Description>Pay for ticket with app</Description>
 									<DistributionChannelRef versionRef="EFP" ref="efp:app"/>
 									<DistributionChannelType>mobileDevice</DistributionChannelType>
@@ -2114,23 +2346,27 @@ Children (6 – 17 years)   </Description>
 								</DistributionAssignment>
 							</distributionAssignments>
 							<salesOfferPackageElements>
-								<SalesOfferPackageElement id="de:vvs:SalesOfferPackageElement:12" version="any" order="1">
-									<TypeOfTravelDocumentRef ref="de:vvs:mobile_app" version="any"/>
-									<PreassignedFareProductRef ref="de:vvs:PreassignedFareProduct:02053" version="any"/>
+								<SalesOfferPackageElement id="de:vvs:SalesOfferPackageElement:12" version="1">
+									<TypeOfTravelDocumentRef ref="de:vvs:mobile_app" version="1"/>
+									<PreassignedFareProductRef ref="de:vvs:PreassignedFareProduct:02053" version="1"/>
 								</SalesOfferPackageElement>
 							</salesOfferPackageElements>
 						</SalesOfferPackage>
 					</salesOfferPackages>
 				</FareFrame>
 				<!--  == = PRICEs ===   -->
-				<FareFrame id="de:vvs:FareFrame:vvs:DAY_PASS@Prices" version="any">
+				<FareFrame id="de:vvs:FareFrame:vvs:DAY_PASS@Prices" version="1">
 					<Name>Prices for Day Pass</Name>
+					<TypeOfFrameRef ref="efp:EU_FP_FARE_PRICE" versionRef="efp:v1.0"/>
 					<FrameDefaults>
 						<DefaultCurrency>EUR</DefaultCurrency>
 					</FrameDefaults>
+					<prerequisites>
+						<FareFrameRef version="1" ref="de:vvs:FareFrame:vvs:DAY_PASS@products"/>
+					</prerequisites>
 					<fareTables>
-						<FareTable id="de:vvs:FareTable:02052" version="any">
-							<Name>Prices Day PAss   tickets    </Name>
+						<FareTable id="de:vvs:FareTable:02052" version="1">
+							<Name>Prices day pass   tickets    </Name>
 							<Description>
 Zones	HandyTicket/Online Ticket	Bus, ticket machine, ticket
 1	5,50	5,80
@@ -2141,82 +2377,82 @@ Zones	HandyTicket/Online Ticket	Bus, ticket machine, ticket
 </Description>
 							<pricesFor>
 								<PreassignedFareProductRef ref="de:vvs:PreassignedFareProduct:02052"/>
-								<TimeIntervalRef ref="de:vvs:TimeInterval:4@1_day" version="any"/>
+								<TimeIntervalRef ref="de:vvs:TimeInterval:4@1_day" version="1"/>
 							</pricesFor>
 							<usedIn>
-								<TariffRef ref="de:vvs:Tariff:4" version="any"/>
+								<TariffRef ref="de:vvs:Tariff:4" version="1"/>
 							</usedIn>
-							<OperatorRef version="any" ref="de:vvs:Operator:69"/>
+							<OperatorRef version="1" ref="de:vvs:Operator:69"/>
 							<includes>
-								<FareTable id="de:vvs:FareTable:9" version="any">
-									<Name>Prices short  trip  for   paper tickets</Name>
+								<FareTable id="de:vvs:FareTable:9" version="1">
+									<Name>Prices day pass mobile ticket</Name>
 									<pricesFor>
-										<SalesOfferPackageRef ref="de:vvs:SalesOfferPackage:9" version="any"/>
+										<SalesOfferPackageRef ref="de:vvs:SalesOfferPackage:10" version="1"/>
 									</pricesFor>
 									<cells>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:9@1" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:9@1" version="1">
 											<Name>Price for 1 zone</Name>
 											<Amount>5.50</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@1_zone" version="any"/>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@1_zone" version="1"/>
 										</GeographicalIntervalPrice>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:9@2" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:9@2" version="1">
 											<Name>Price for 2 zones</Name>
 											<Amount>6.74</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@2_zones" version="any"/>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@2_zones" version="1"/>
 										</GeographicalIntervalPrice>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:9@3" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:9@3" version="1">
 											<Name>Price for 3 zones</Name>
 											<Amount>9.04</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@3_zones" version="any"/>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@3_zones" version="1"/>
 										</GeographicalIntervalPrice>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:9@4" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:9@4" version="1">
 											<Name>Price for 4 zones</Name>
 											<Amount>11.10</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@4_zones" version="any"/>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@4_zones" version="1"/>
 										</GeographicalIntervalPrice>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:9@5" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:9@5" version="1">
 											<Name>Price for 5 or more  zones</Name>
-											<Amount>13.0</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@8_zones" version="any"/>
+											<Amount>13.60</Amount>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@8_zones" version="1"/>
 										</GeographicalIntervalPrice>
 									</cells>
 								</FareTable>
-								<FareTable id="de:vvs:FareTable:10" version="any">
-									<Name>Prices Day PAss  for   mobile app  tickets</Name>
+								<FareTable id="de:vvs:FareTable:10" version="1">
+									<Name>Prices day pass adult for paper tickets</Name>
 									<pricesFor>
-										<SalesOfferPackageRef ref="de:vvs:SalesOfferPackage:10" version="any"/>
+										<SalesOfferPackageRef ref="de:vvs:SalesOfferPackage:9" version="1"/>
 									</pricesFor>
 									<cells>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:10@1" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:10@1" version="1">
 											<Name>Price for 1 zone</Name>
 											<Amount>5.80</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@1_zone" version="any"/>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@1_zone" version="1"/>
 										</GeographicalIntervalPrice>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:10@2" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:10@2" version="1">
 											<Name>Price for 2 zones</Name>
 											<Amount>7.40</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@2_zones" version="any"/>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@2_zones" version="1"/>
 										</GeographicalIntervalPrice>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:10@3" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:10@3" version="1">
 											<Name>Price for 3 zones</Name>
 											<Amount>9.60</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@3_zones" version="any"/>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@3_zones" version="1"/>
 										</GeographicalIntervalPrice>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:10@4" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:10@4" version="1">
 											<Name>Price for 4 zones</Name>
 											<Amount>11.80</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@4_zones" version="any"/>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@4_zones" version="1"/>
 										</GeographicalIntervalPrice>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:10@5" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:10@5" version="1">
 											<Name>Price for 5 or more  zones</Name>
 											<Amount>14.40</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@8_zones" version="any"/>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@8_zones" version="1"/>
 										</GeographicalIntervalPrice>
 									</cells>
 								</FareTable>
 							</includes>
 						</FareTable>
-						<FareTable id="de:vvs:FareTable:02053" version="any">
+						<FareTable id="de:vvs:FareTable:02053" version="1">
 							<Name>Prices Group Day PAss   tickets    </Name>
 							<Description>
 							Prices Group Day Ticket 2023
@@ -2230,77 +2466,77 @@ Zones	HandyTicket/Online Ticket	Bus, ticket machine, ticket office
 							</Description>
 							<pricesFor>
 								<PreassignedFareProductRef ref="de:vvs:PreassignedFareProduct:02053"/>
-								<TimeIntervalRef ref="de:vvs:TimeInterval:4@1_day" version="any"/>
-								<GroupTicketRef version="any" ref="de:vvs:4@eligibility@group"/>
+								<TimeIntervalRef ref="de:vvs:TimeInterval:4@1_day" version="1"/>
+								<GroupTicketRef version="1" ref="de:vvs:4@eligibility@group"/>
 							</pricesFor>
 							<usedIn>
-								<TariffRef ref="de:vvs:Tariff:4" version="any"/>
+								<TariffRef ref="de:vvs:Tariff:4" version="1"/>
 							</usedIn>
-							<OperatorRef version="any" ref="de:vvs:Operator:69"/>
+							<OperatorRef version="1" ref="de:vvs:Operator:69"/>
 							<includes>
-								<FareTable id="de:vvs:FareTable:12" version="any">
-									<Name>Prices short  trip  for   paper tickets</Name>
+								<FareTable id="de:vvs:FareTable:12" version="1">
+									<Name>Prices day pass groups for mobile tickets</Name>
 									<pricesFor>
-										<SalesOfferPackageRef ref="de:vvs:SalesOfferPackage:9" version="any"/>
+										<SalesOfferPackageRef ref="de:vvs:SalesOfferPackage:12" version="1"/>
 									</pricesFor>
 									<cells>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice::12@1" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice::12@1" version="1">
 											<Name>Price for 1 zone</Name>
 											<Amount>11.00</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@1_zone" version="any"/>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@1_zone" version="1"/>
 										</GeographicalIntervalPrice>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice::12@2" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice::12@2" version="1">
 											<Name>Price for 2 zones</Name>
 											<Amount>13.48</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@2_zones" version="any"/>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@2_zones" version="1"/>
 										</GeographicalIntervalPrice>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice::12@3" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice::12@3" version="1">
 											<Name>Price for 3 zones</Name>
 											<Amount>16.90</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@3_zones" version="any"/>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@3_zones" version="1"/>
 										</GeographicalIntervalPrice>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice::124" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice::124" version="1">
 											<Name>Price for 4 zones</Name>
-											<Amount>18.04</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@4_zones" version="any"/>
+											<Amount>18.40</Amount>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@4_zones" version="1"/>
 										</GeographicalIntervalPrice>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice::12@5" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice::12@5" version="1">
 											<Name>Price for 5 or more zones</Name>
-											<Amount>20.06</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@8_zones" version="any"/>
+											<Amount>20.60</Amount>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@8_zones" version="1"/>
 										</GeographicalIntervalPrice>
 									</cells>
 								</FareTable>
-								<FareTable id="de:vvs:FareTable:11" version="any">
-									<Name>Prices Day PAss  for   mobile app  tickets</Name>
+								<FareTable id="de:vvs:FareTable:11" version="1">
+									<Name>Prices day pass group for paper tickets</Name>
 									<pricesFor>
-										<SalesOfferPackageRef ref="de:vvs:SalesOfferPackage:11" version="any"/>
+										<SalesOfferPackageRef ref="de:vvs:SalesOfferPackage:11" version="1"/>
 									</pricesFor>
 									<cells>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:11@1" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:11@1" version="1">
 											<Name>Price for 1 zone</Name>
 											<Amount>11.60</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@1_zone" version="any"/>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@1_zone" version="1"/>
 										</GeographicalIntervalPrice>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:11@2" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:11@2" version="1">
 											<Name>Price for 2 zones</Name>
 											<Amount>14.40</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@2_zones" version="any"/>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@2_zones" version="1"/>
 										</GeographicalIntervalPrice>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:11@3" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:11@3" version="1">
 											<Name>Price for 3 zones</Name>
 											<Amount>17.10</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@3_zones" version="any"/>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@3_zones" version="1"/>
 										</GeographicalIntervalPrice>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:11@4" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:11@4" version="1">
 											<Name>Price for 4 zones</Name>
-											<Amount>18.10</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@4_zones" version="any"/>
+											<Amount>18.60</Amount>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@4_zones" version="1"/>
 										</GeographicalIntervalPrice>
-										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:11@5" version="any">
+										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:11@5" version="1">
 											<Name>Price for 5 zones</Name>
 											<Amount>20.80</Amount>
-											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@8_zones" version="any"/>
+											<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@8_zones" version="1"/>
 										</GeographicalIntervalPrice>
 									</cells>
 								</FareTable>
