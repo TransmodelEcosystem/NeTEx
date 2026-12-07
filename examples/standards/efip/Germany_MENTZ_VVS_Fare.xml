@@ -55,7 +55,7 @@ This example includes text and prices taken from VVS web pages at  https://en.vv
 Böblingen, Esslingen, Göppingen, Ludwigsburg and Rems-Murr district) in S-Bahn trains and other trains
 local transport, light rail and SSB buses and buses from all private and municipal transport companies.
 In addition, various municipalities come under transitional regulations (see relevant explanations on
-tariff zone plan). The VVS conditions of carriage and tariff regulations apply. Partially apply to call taxis</Description>					
+tariff zone plan). The VVS conditions of carriage and tariff regulations apply. Partially apply to call taxis</Description>
 					<TypeOfFrameRef ref="efp:EU_FP_NETWORK" versionRef="efp:v1.0"/>
 					<directions>
 						<Direction id="de:vvs:Direction:H" version="1">
@@ -110,11 +110,11 @@ tariff zone plan). The VVS conditions of carriage and tariff regulations apply. 
 							<OperatorRef ref="de:vvs:Operator:01" version="1"/>
 						</Line>
 						<!-- add others  ETC ETC -->
-					</lines>	
+					</lines>
 				</ServiceFrame>
 				<!--- ======= COMMON FARE Definitions ======== -->
 				<FareFrame version="1" id="de:vvs:FareFrame:vvs:COMMON@products">
-					<Name>Common</Name>				
+					<Name>Common</Name>
 					<TypeOfFrameRef ref="efp:EU_FP_FARE_NETWORK" versionRef="efp:v1.0"/>
 					<prerequisites>
 						<ResourceFrameRef version="1" ref="de:vvs:ResourceFrame:vvs"/>
@@ -216,7 +216,7 @@ tariff zone plan). The VVS conditions of carriage and tariff regulations apply. 
 								<ScheduledStopPointRef versionRef="EXTERNAL" ref="de:vvs:ScheduledStopPoint:1601">Besigheim</ScheduledStopPointRef>
 								<ScheduledStopPointRef versionRef="EXTERNAL" ref="de:vvs:ScheduledStopPoint:1602">Hessigheim</ScheduledStopPointRef>
 								<ScheduledStopPointRef versionRef="EXTERNAL" ref="de:vvs:ScheduledStopPoint:1603">Pleidelsheim</ScheduledStopPointRef>
-								<ScheduledStopPointRef versionRef="EXTERNAL" ref="de:vvs:ScheduledStopPoint:1604">Mundelsheim</ScheduledStopPointRef>																
+								<ScheduledStopPointRef versionRef="EXTERNAL" ref="de:vvs:ScheduledStopPoint:1604">Mundelsheim</ScheduledStopPointRef>
 								<!-- many more stops... -->
 							</members>
 							<ZoneTopology>ring</ZoneTopology>
@@ -235,7 +235,7 @@ tariff zone plan). The VVS conditions of carriage and tariff regulations apply. 
 								<ScheduledStopPointRef versionRef="EXTERNAL" ref="de:vvs:ScheduledStopPoint:1701">Eberdingen</ScheduledStopPointRef>
 								<ScheduledStopPointRef versionRef="EXTERNAL" ref="de:vvs:ScheduledStopPoint:1702">Riexingen</ScheduledStopPointRef>
 								<ScheduledStopPointRef versionRef="EXTERNAL" ref="de:vvs:ScheduledStopPoint:1703">Ehningen</ScheduledStopPointRef>
-								<ScheduledStopPointRef versionRef="EXTERNAL" ref="de:vvs:ScheduledStopPoint:1704">Gärtringen</ScheduledStopPointRef>																
+								<ScheduledStopPointRef versionRef="EXTERNAL" ref="de:vvs:ScheduledStopPoint:1704">Gärtringen</ScheduledStopPointRef>
 								<!-- many more stops... -->
 							</members>
 							<ZoneTopology>ring</ZoneTopology>
@@ -254,7 +254,7 @@ tariff zone plan). The VVS conditions of carriage and tariff regulations apply. 
 								<ScheduledStopPointRef versionRef="EXTERNAL" ref="de:vvs:ScheduledStopPoint:1801">Waldhausen</ScheduledStopPointRef>
 								<ScheduledStopPointRef versionRef="EXTERNAL" ref="de:vvs:ScheduledStopPoint:1802">Rechberghausen</ScheduledStopPointRef>
 								<ScheduledStopPointRef versionRef="EXTERNAL" ref="de:vvs:ScheduledStopPoint:1803">Frickenhausen</ScheduledStopPointRef>
-								<ScheduledStopPointRef versionRef="EXTERNAL" ref="de:vvs:ScheduledStopPoint:1804">Dettenhausen</ScheduledStopPointRef>																
+								<ScheduledStopPointRef versionRef="EXTERNAL" ref="de:vvs:ScheduledStopPoint:1804">Dettenhausen</ScheduledStopPointRef>
 								<!-- many more stops... -->
 							</members>
 							<ZoneTopology>ring</ZoneTopology>
@@ -700,7 +700,7 @@ tariff zone plan). The VVS conditions of carriage and tariff regulations apply. 
 						</Operator>
 						<Authority id="de:vvs:Authority:vvs" version="1">
 							<Name>Verkehrsverbund Stuttgart GmbH</Name>
-							<ShortName>vvs</ShortName>						
+							<ShortName>vvs</ShortName>
 						</Authority>
 					</organisations>
 					<operationalContexts>
@@ -713,7 +713,7 @@ tariff zone plan). The VVS conditions of carriage and tariff regulations apply. 
 						</OperationalContext>
 					</operationalContexts>
 				</ResourceFrame>
-				<ServiceCalendarFrame id="de:vvs:ServiceCalendarFrame:vvs" version="1">					
+				<ServiceCalendarFrame id="de:vvs:ServiceCalendarFrame:vvs" version="1">
 					<TypeOfFrameRef ref="efp:EU_FP_CALENDAR" versionRef="efp:v1.0"/>
 					<dayTypes>
 						<FareDayType id="de:vvs:FareDayType:vvs" version="1">
@@ -1267,7 +1267,7 @@ Zones		Price	HandyTicket	Price	HandyTicket
 							<includes>
 								<FareTable id="de:vvs:FareTable:3" version="1">
 									<Name>Prices single tickets for children (paper)</Name>
-									<pricesFor>						
+									<pricesFor>
 										<SalesOfferPackageRef ref="de:vvs:SalesOfferPackage:2" version="1"/>
 									</pricesFor>
 									<cells>
@@ -1315,7 +1315,7 @@ Zones		Price	HandyTicket	Price	HandyTicket
 								</FareTable>
 								<FareTable id="de:vvs:FareTable:4" version="1">
 									<Name>Prices single tickets  for children (mobile)</Name>
-									<pricesFor>						
+									<pricesFor>
 										<SalesOfferPackageRef ref="de:vvs:SalesOfferPackage:4" version="1"/>
 									</pricesFor>
 									<cells>
@@ -1515,13 +1515,12 @@ Zones		Price	HandyTicket	Price	HandyTicket
 							<OperatorRef version="1" ref="de:vvs:Operator:69"/>
 							<ConditionSummary>
 								<FareStructureType>other</FareStructureType>
-								<TariffBasis>flat</TariffBasis>								
+								<TariffBasis>flat</TariffBasis>
 								<IsPersonal>false</IsPersonal>
 								<HasRouteRestrictions>false</HasRouteRestrictions>
 								<TrainRestrictions>restricted</TrainRestrictions>
 								<CanBreakJourney>false</CanBreakJourney>
 								<IsRefundable>false</IsRefundable>
-								
 							</ConditionSummary>
 							<validableElements>
 								<ValidableElement id="de:vvs:ValidableElement:02031@1" version="1">
@@ -1746,7 +1745,7 @@ Zones		Price	HandyTicket	Price	HandyTicket
 							<InfoUrl>https://en.vvs.de/tickets/4-trip-ticket</InfoUrl>
 							<ChargingMomentType>beforeTravel</ChargingMomentType>
 							<OperatorRef version="1" ref="de:vvs:Operator:69"/>
-							<ConditionSummary>	
+							<ConditionSummary>
 								<FareStructureType>zonalFare</FareStructureType>
 								<IsPersonal>false</IsPersonal>
 								<IsRefundable>true</IsRefundable>
@@ -1831,7 +1830,7 @@ Zones		Price	HandyTicket	Price	HandyTicket
 									<AmountOfPriceUnitProductRef ref="de:vvs:AmountOfPriceUnitProduct:02042" version="1"/>
 								</SalesOfferPackageElement>
 							</salesOfferPackageElements>
-						</SalesOfferPackage>						
+						</SalesOfferPackage>
 					</salesOfferPackages>
 				</FareFrame>
 				<!--  == = PRICEs ===   -->
@@ -1858,7 +1857,7 @@ Zones	Price	Price
 					<fareTables>
 						<FareTable id="de:vvs:FareTable:02041" version="1">
 							<Name>Prices carnet 4 trip  tickets  adults</Name>
-							<pricesFor>					
+							<pricesFor>
 								<AmountOfPriceUnitProductRef ref="de:vvs:AmountOfPriceUnitProduct:02041" version="1"/>
 								<AmountOfPriceUnitProductRef ref="de:vvs:AmountOfPriceUnitProduct:02042" version="1"/>
 							</pricesFor>
@@ -1869,9 +1868,9 @@ Zones	Price	Price
 							<includes>
 								<FareTable id="de:vvs:FareTable:7" version="1">
 									<Name>Prices for 4 trip tickets adults</Name>
-									<pricesFor>						
+									<pricesFor>
 										<SalesOfferPackageRef ref="de:vvs:SalesOfferPackage:7" version="1"/>
-										<AmountOfPriceUnitProductRef ref="de:vvs:AmountOfPriceUnitProduct:02041" version="1"/>										
+										<AmountOfPriceUnitProductRef ref="de:vvs:AmountOfPriceUnitProduct:02041" version="1"/>
 									</pricesFor>
 									<cells>
 										<GeographicalIntervalPrice id="de:vvs:GeographicalIntervalPrice:7@1" version="1">
@@ -2018,7 +2017,7 @@ Zones	Price	Price
 								<!-- NK Rules relating to access rights to the network : Where can I go-->
 								<FareStructureElement id="de:vvs:FareStructureElement:4@access" version="1">
 									<TariffBasis>zone</TariffBasis>
-									<TypeOfFareStructureElementRef versionRef="efp:v1.0" ref="efp:access"/>									
+									<TypeOfFareStructureElementRef versionRef="efp:v1.0" ref="efp:access"/>
 									<geographicalIntervals>
 										<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@1_zone" version="1"/>
 										<GeographicalIntervalRef ref="de:vvs:GeographicalInterval:0@2_zones" version="1"/>
@@ -2387,7 +2386,7 @@ Zones	HandyTicket/Online Ticket	Bus, ticket machine, ticket
 							<includes>
 								<FareTable id="de:vvs:FareTable:9" version="1">
 									<Name>Prices day pass mobile ticket</Name>
-									<pricesFor>						
+									<pricesFor>
 										<SalesOfferPackageRef ref="de:vvs:SalesOfferPackage:10" version="1"/>
 									</pricesFor>
 									<cells>
@@ -2420,7 +2419,7 @@ Zones	HandyTicket/Online Ticket	Bus, ticket machine, ticket
 								</FareTable>
 								<FareTable id="de:vvs:FareTable:10" version="1">
 									<Name>Prices day pass adult for paper tickets</Name>
-									<pricesFor>						
+									<pricesFor>
 										<SalesOfferPackageRef ref="de:vvs:SalesOfferPackage:9" version="1"/>
 									</pricesFor>
 									<cells>
@@ -2477,7 +2476,7 @@ Zones	HandyTicket/Online Ticket	Bus, ticket machine, ticket office
 							<includes>
 								<FareTable id="de:vvs:FareTable:12" version="1">
 									<Name>Prices day pass groups for mobile tickets</Name>
-									<pricesFor>						
+									<pricesFor>
 										<SalesOfferPackageRef ref="de:vvs:SalesOfferPackage:12" version="1"/>
 									</pricesFor>
 									<cells>
@@ -2510,7 +2509,7 @@ Zones	HandyTicket/Online Ticket	Bus, ticket machine, ticket office
 								</FareTable>
 								<FareTable id="de:vvs:FareTable:11" version="1">
 									<Name>Prices day pass group for paper tickets</Name>
-									<pricesFor>						
+									<pricesFor>
 										<SalesOfferPackageRef ref="de:vvs:SalesOfferPackage:11" version="1"/>
 									</pricesFor>
 									<cells>
