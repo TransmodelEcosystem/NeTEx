@@ -440,7 +440,12 @@ Rail transport, Roads and Road transport
 			<xsd:enumeration value="identityDocument"/>
 			<xsd:enumeration value="medicalDocument"/>
 			<xsd:enumeration value="studentCard"/>
-			<xsd:enumeration value="letterWIthAddress"/>
+			<xsd:enumeration value="letterWIthAddress">
+				<xsd:annotation>
+					<xsd:documentation>DEPRECATED - Use the value letterWithAddress</xsd:documentation>
+				</xsd:annotation>
+			</xsd:enumeration>
+			<xsd:enumeration value="letterWithAddress"/>
 			<xsd:enumeration value="mobileDevice"/>
 			<xsd:enumeration value="emailAccount"/>
 			<xsd:enumeration value="measurement"/>
