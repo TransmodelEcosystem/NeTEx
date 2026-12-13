@@ -121,7 +121,12 @@ Rail transport, Roads and Road transport
 					<xsd:documentation>pti23_16_1</xsd:documentation>
 				</xsd:annotation>
 			</xsd:enumeration>
-			<xsd:enumeration value="suitableForHeaviliyDisabled"/>
+			<xsd:enumeration value="suitableForHeaviliyDisabled">
+				<xsd:annotation>
+					<xsd:documentation>DEPRECATED - Use suitableForHeavilyDisabled instead -v2.0</xsd:documentation>
+				</xsd:annotation>
+			</xsd:enumeration>
+			<xsd:enumeration value="suitableForHeavilyDisabled"/>
 			<xsd:enumeration value="boardingAssistance">
 				<xsd:annotation>
 					<xsd:documentation>pti23_16_2</xsd:documentation>
