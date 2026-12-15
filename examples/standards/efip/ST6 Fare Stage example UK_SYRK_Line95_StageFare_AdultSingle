@@ -1,0 +1,1997 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 
+==== Stagecoach Yorkshire line 95, Barnsley - Kexborough: Adult Single, priced by fare stage ====
+
+EFIP Fare Product Types in this example: ST-6 (fare stage), single ticket (occasional, adult).
+
+An example of a UK stage fare: one journey on one bus line, where the price depends on the fare stage the
+passenger boards in and the fare stage they get off in.
+
+
+EFIP Fare Product Types in this example: ST-6 (fare stage), single ticket (occasional, adult).
+Described in NeTEx 2.1 following the European Fare Information Profile (EFIP, prCEN/TS 18415, working draft) and
+validated against the v2.1-wip-efip XSD.
+Ticket name as published by Stagecoach in its BODS data: Single (Adult).
+
+
+MODELLING
+=========
+- Fare stage -> one FareZone per stage: TypeOfZone EFIP:fare_stage, ZoneTopology sequence, ScopingMethod
+    explicitStops, every stop of the stage listed as a member, the operator's stage code in PrivateCode
+    (type fareStage). Line 95 has 7 stages. Inbound serves all 7; outbound runs a different way and serves 5
+    (it has no stops in Hospital/B'ness Pk or Rose & Crown). Each stage has one FareZone for both directions, so its
+    members are the stops on both sides of the road.
+- Stage order -> one ServiceJourneyPattern per direction lists the stops in running order, with a comment at the
+    first stop of each stage. NeTEx also has FarePointInPattern (IsFareStage) and FareSection for this. They are
+    not used: a FarePointInPattern can only sit in a SeriesConstraint, not in the pointsInSequence of a
+    journey pattern.
+- Stops -> 42 ScheduledStopPoints with Name (NaPTAN common name and indicator), Description (NPTG locality name
+    and code), Location (WGS84), PublicCode (NaPTAN SMS code) and StopType. No SiteFrame (StopPlace, Quay) or
+    PassengerStopAssignments: ScheduledStopPoints are enough to define the fare stages.
+- Stage to stage -> one DistanceMatrixElement for each pair of boarding stage and later alighting stage in the
+    direction of travel (StartTariffZoneRef, EndTariffZoneRef): 10 outbound and 21 inbound. TariffBasis is
+    zoneToZone because Stagecoach publishes the whole stage matrix.
+    The prices also fit a count rule: up to 2 stages GBP 2.70, 3 stages or more GBP 3.00, counting on the full
+    list of 7 stages. So outbound Victoria Cres to B. Green X Rds counts as 2 and costs GBP 2.70, as if the
+    Hospital/B'ness Pk stage lay between them, although the outbound bus does not serve it. The Description of each DistanceMatrixElement
+    gives that count. A tariff defined by the count would use TariffBasis unitSection with GeographicalIntervals;
+- Same stage -> one DistanceMatrixElement per stage with the same start and end FareZone (7 in all, used in
+    either direction), priced at GBP 2.70. The BODS data has no price for a journey within one stage; GBP 2.70
+    is the lowest single on the line and was chosen for this example, so treat it as illustrative.
+- Single journey -> RoundTrip single, FrequencyOfUse single, Interchanging (CanInterchange false: no change of
+    bus) and Transferability (CanTransfer false), as in the source.
+- Adult -> one UserProfile, UserType adult..
+- Where it can be used -> the access FareStructureElement holds the DistanceMatrixElements and limits the product
+    to mode bus and line 95.
+- Product -> PreassignedFareProduct, ProductType singleTrip, ChargingMomentType beforeTravel, tagged with
+    TypeOfFareProduct EFIP:ST-6.
+- Sales -> two SalesOfferPackages: a paper ticket bought from the driver (cash or contactless card), and an
+    m-ticket in the Stagecoach Bus app (credit or debit card). An unused m-ticket expires 3 months after purchase,
+    at 03:59:59 (UsageValidityPeriod on the m-ticket SalesOfferPackageElement).
+- Prices -> one FareTable in a FareFrame of its own: pricesFor the product, both SalesOfferPackages and the adult
+    UserProfile; usedIn the Tariff. Each Cell holds the price, the DistanceMatrixElement, the UserProfile and the
+    SalesOfferPackage, following the rule proposed at the EFIP meeting of 15 October 2026: 38 stage pairs
+    (31 from BODS, 7 same-stage) x 2 packages = 76 cells. Paper and m-ticket prices are the same.
+
+
+DATA SOURCE
+===========
+- Bus Open Data Service (BODS) fares data for Stagecoach Yorkshire (NOC SYRK), in the BODS fares download of
+  3 December 2026: 5357_130688_2026-11-24_04-01-16_stagecoach-syrk-fares-data-netex.zip, files
+  FX_PI_01_UK_SYRK_LINE_FARE_95_O_Adult-Single_wef-20261025_20261123-1502.xml (outbound) and
+  FX_PI_01_UK_SYRK_LINE_FARE_95_I_Adult-Single_wef-20261025_20261123-1502.xml (inbound), in the UK BODS NeTEx
+  fares profile. Prices valid from 25 October 2026.
+- Copied from the source: stage names, numbers and member stops; stop names, indicators, NaPTAN ATCO codes and
+  NPTG localities; prices between stages; sales channels and payment methods; operator details. The BODS line id
+  SYRK:PB0000092:40:95 is kept in the Line's keyList.
+- Changed from the source: BODS has two FareZones per stage and direction (boarding and alighting, with the same
+  members); here there is one FareZone per stage. The indicator (adj, opp, nr) is added to the stop name in
+  brackets, and the NPTG locality goes in the stop's Description.
+- Stop positions (WGS84), SMS codes (PublicCode) and stop types: NaPTAN area 370 (South Yorkshire, export of
+  5 November 2026). Barnsley Interchange/A6 is a bus station bay (NaPTAN BCS, StopType busStation), the others are on-street stops (BCT, onstreetBus).
+- Not from any source: the GBP 2.70 same-stage fare (see MODELLING).
+
+CONVENTIONS
+===========
+- ids are "<codespace>:<Class>:<name>". Codespaces: trc (frames), syrk (Stagecoach Yorkshire fare and network
+  objects), noc (operator, by NOC), atco (stop points, by NaPTAN ATCO code), EFIP (shared EFIP types).
+- EFIP types are written as short ids such as EFIP:access, the form used in NO_Nordland_Carnet.xml. EFIP:access
+  and EFIP:eligibility are taken from that file; EFIP:ST-6, EFIP:fare_stage, EFIP:travel_conditions,
+  EFIP:can_access, EFIP:eligible and EFIP:condition_of_use are proposals for the shared library of EFIP types.
+  All of them are defined in the ResourceFrame so the file validates on its own.
+- Frames EU_PI_COMMON, EU_PI_NETWORK, EU_PI_FARE_NETWORK, EU_PI_FARE_PRODUCT and EU_PI_FARE_PRICE in one
+  CompositeFrame EU_PI_FARE_OFFER.
+- PublicationDelivery version "2.1" (two-digit NeTEx version, as agreed on 4 December 2026); version "1" on all
+  objects; DefaultLanguage "eng" (three-letter ISO 639 code); ParticipantRef TRC.
+- Use case: passenger information (fare look-up), as for the other EFIP examples.
+
+-->
+<PublicationDelivery xmlns="http://www.netex.org.uk/netex" xmlns:siri="http://www.siri.org.uk/siri" xmlns:gml="http://www.opengis.net/gml/3.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.1" xsi:schemaLocation="http://www.netex.org.uk/netex ../../../xsd/NeTEx_publication.xsd">
+	<PublicationTimestamp>2026-12-14T18:00:00Z</PublicationTimestamp>
+	<ParticipantRef>TRC</ParticipantRef>
+	<Description>EFIP example ST-6 (fare stage): Stagecoach Yorkshire line 95 Barnsley - Kexborough, Adult Single</Description>
+	<dataObjects>
+		<CompositeFrame version="1" id="trc:CompositeFrame:EU_PI_FARE_OFFER_SYRK-95">
+			<ValidBetween>
+				<FromDate>2026-10-25T03:30:00Z</FromDate>
+			</ValidBetween>
+			<Name>Stagecoach Yorkshire line 95, Adult Single (fare stages)</Name>
+			<codespaces>
+				<Codespace id="trc">
+					<Xmlns>trc</Xmlns>
+					<XmlnsUrl>https://www.rtig.org.uk</XmlnsUrl>
+					<Description>Technical Reference Centre: frames and example objects</Description>
+				</Codespace>
+				<Codespace id="efip">
+					<Xmlns>EFIP</Xmlns>
+					<XmlnsUrl>https://netex-cen.eu/efip</XmlnsUrl>
+					<Description>European Fare Information Profile: shared types (provisional)</Description>
+				</Codespace>
+				<Codespace id="syrk">
+					<Xmlns>syrk</Xmlns>
+					<XmlnsUrl>https://www.stagecoachbus.com/regional-help-and-contact/yorkshire</XmlnsUrl>
+					<Description>Stagecoach Yorkshire fare objects</Description>
+				</Codespace>
+				<Codespace id="noc">
+					<Xmlns>noc</Xmlns>
+					<XmlnsUrl>https://www.travelinedata.org.uk/traveline-open-data/transport-operations/about-2/</XmlnsUrl>
+					<Description>GB National Operator Codes</Description>
+				</Codespace>
+				<Codespace id="atco">
+					<Xmlns>atco</Xmlns>
+					<XmlnsUrl>http://www.naptan.org.uk/</XmlnsUrl>
+					<Description>NaPTAN stop points (ATCO codes)</Description>
+				</Codespace>
+			</codespaces>
+			<FrameDefaults>
+				<DefaultCodespaceRef ref="syrk"/>
+				<DefaultLocale>
+					<TimeZone>Europe/London</TimeZone>
+					<DefaultLanguage>eng</DefaultLanguage>
+				</DefaultLocale>
+				<DefaultLocationSystem>WGS84</DefaultLocationSystem>
+				<DefaultCurrency>GBP</DefaultCurrency>
+			</FrameDefaults>
+			<frames>
+				<!-- ===================== RESOURCE FRAME: types and operator ===================== -->
+				<ResourceFrame version="1" id="trc:ResourceFrame:EU_PI_COMMON_SYRK-95">
+					<typesOfValue>
+						<!-- EFIP fare product type: the semantic tag agreed in principle on 4 December 2026 -->
+						<TypeOfFareProduct version="1" id="EFIP:ST-6">
+							<Name>ST-6 Stage fare</Name>
+							<Description>Price set by the boarding and alighting fare stages of a line</Description>
+						</TypeOfFareProduct>
+						<TypeOfZone version="1" id="EFIP:fare_stage">
+							<Name>Fare stage</Name>
+							<Description>Group of consecutive stops on a line that are priced as one point; stages follow each other along the line</Description>
+						</TypeOfZone>
+						<TypeOfFareStructureElement version="1" id="EFIP:access">
+							<Name>Access</Name>
+							<Description>Where the product can be used</Description>
+						</TypeOfFareStructureElement>
+						<TypeOfFareStructureElement version="1" id="EFIP:eligibility">
+							<Name>Eligibility</Name>
+							<Description>Who can use the product</Description>
+						</TypeOfFareStructureElement>
+						<TypeOfFareStructureElement version="1" id="EFIP:travel_conditions">
+							<Name>Conditions of travel</Name>
+							<Description>How the product can be used</Description>
+						</TypeOfFareStructureElement>
+						<TypeOfAccessRightAssignment version="1" id="EFIP:can_access">
+							<Name>Can access</Name>
+						</TypeOfAccessRightAssignment>
+						<TypeOfAccessRightAssignment version="1" id="EFIP:eligible">
+							<Name>Eligible</Name>
+						</TypeOfAccessRightAssignment>
+						<TypeOfAccessRightAssignment version="1" id="EFIP:condition_of_use">
+							<Name>Condition of use</Name>
+						</TypeOfAccessRightAssignment>
+						<TypeOfTravelDocument version="1" id="syrk:TypeOfTravelDocument:paper">
+							<Name>Printed ticket</Name>
+							<MediaType>paperTicket</MediaType>
+						</TypeOfTravelDocument>
+						<TypeOfTravelDocument version="1" id="syrk:TypeOfTravelDocument:mobileApp">
+							<Name>m-ticket stored on a mobile phone</Name>
+							<MediaType>mobileApp</MediaType>
+							<MachineReadable>barCode</MachineReadable>
+						</TypeOfTravelDocument>
+					</typesOfValue>
+					<organisations>
+						<Operator version="1" id="noc:SYRK">
+							<PublicCode>SYRK</PublicCode>
+							<PrivateCode type="nocTable">137882</PrivateCode>
+							<Name>Stagecoach Yorkshire</Name>
+							<LegalName>The Yorkshire Traction Co Ltd</LegalName>
+							<ContactDetails>
+								<Email>yorkshire.enquiries@stagecoachbus.com</Email>
+								<Phone>03452418000</Phone>
+								<Url>https://www.stagecoachbus.com/regional-help-and-contact/yorkshire</Url>
+							</ContactDetails>
+							<OrganisationType>operator</OrganisationType>
+							<PrimaryMode>bus</PrimaryMode>
+						</Operator>
+					</organisations>
+				</ResourceFrame>
+				<!-- ===================== SERVICE FRAME: line, stops and stop order in each direction ===================== -->
+				<ServiceFrame version="1" id="trc:ServiceFrame:EU_PI_NETWORK_SYRK-95">
+					<lines>
+						<Line version="1" id="syrk:Line:95">
+							<keyList>
+								<KeyValue>
+									<Key>BODS_LineRef</Key>
+									<Value>SYRK:PB0000092:40:95</Value>
+								</KeyValue>
+							</keyList>
+							<Name>Barnsley Interchange - Kexborough</Name>
+							<TransportMode>bus</TransportMode>
+							<PublicCode>95</PublicCode>
+							<OperatorRef version="1" ref="noc:SYRK"/>
+						</Line>
+					</lines>
+					<scheduledStopPoints>
+						<ScheduledStopPoint version="1" id="atco:370010273">
+							<Name>Barnsley Interchange/A6</Name>
+							<Location>
+								<Longitude>-1.477773854</Longitude>
+								<Latitude>53.553863014</Latitude>
+							</Location>
+							<Description>Barnsley Town Centre (NPTG locality E0057864)</Description>
+							<PublicCode>37010273</PublicCode>
+							<StopType>busStation</StopType>
+						</ScheduledStopPoint>
+						<ScheduledStopPoint version="1" id="atco:370055063">
+							<Name>Eldon Street/Market Hill (nr)</Name>
+							<Location>
+								<Longitude>-1.480971583</Longitude>
+								<Latitude>53.552816290</Latitude>
+							</Location>
+							<Description>Barnsley Town Centre (NPTG locality E0057864)</Description>
+							<PublicCode>37055063</PublicCode>
+							<StopType>onstreetBus</StopType>
+						</ScheduledStopPoint>
+						<ScheduledStopPoint version="1" id="atco:370055053">
+							<Name>St Marys Place/Shambles Street (adj)</Name>
+							<Location>
+								<Longitude>-1.483102566</Longitude>
+								<Latitude>53.553832218</Latitude>
+							</Location>
+							<Description>Barnsley Town Centre (NPTG locality E0057864)</Description>
+							<PublicCode>37055053</PublicCode>
+							<StopType>onstreetBus</StopType>
+						</ScheduledStopPoint>
+						<ScheduledStopPoint version="1" id="atco:370050048">
+							<Name>Church Lane/Church Street (adj)</Name>
+							<Location>
+								<Longitude>-1.483479351</Longitude>
+								<Latitude>53.556359593</Latitude>
+							</Location>
+							<Description>Barnsley Town Centre (NPTG locality E0057864)</Description>
+							<PublicCode>37050048</PublicCode>
+							<StopType>onstreetBus</StopType>
+						</ScheduledStopPoint>
+						<ScheduledStopPoint version="1" id="atco:370050080">
+							<Name>Victoria Road/Victoria Street (at)</Name>
+							<Location>
+								<Longitude>-1.485799662</Longitude>
+								<Latitude>53.556720134</Latitude>
+							</Location>
+							<Description>Barnsley Town Centre (NPTG locality E0057864)</Description>
+							<PublicCode>37050080</PublicCode>
+							<StopType>onstreetBus</StopType>
+						</ScheduledStopPoint>
+						<ScheduledStopPoint version="1" id="atco:370050078">
+							<Name>Gawber Road/Victoria Crescent (adj)</Name>
+							<Location>
+								<Longitude>-1.490338300</Longitude>
+								<Latitude>53.557144028</Latitude>
+							</Location>
+							<Description>Gawber (NPTG locality E0030181)</Description>
+							<PublicCode>37050078</PublicCode>
+							<StopType>onstreetBus</StopType>
+						</ScheduledStopPoint>
+						<ScheduledStopPoint version="1" id="atco:370050075">
+							<Name>Gawber Road/Queens Avenue (adj)</Name>
+							<Location>
+								<Longitude>-1.494836995</Longitude>
+								<Latitude>53.558394516</Latitude>
+							</Location>
+							<Description>Gawber (NPTG locality E0030181)</Description>
+							<PublicCode>37050075</PublicCode>
+							<StopType>onstreetBus</StopType>
+						</ScheduledStopPoint>
+						<ScheduledStopPoint version="1" id="atco:370055049">
+							<Name>Barugh Green Road/Higham Common Road (opp)</Name>
+							<Location>
+								<Longitude>-1.531852824</Longitude>
+								<Latitude>53.567937908</Latitude>
+							</Location>
+							<Description>Barugh Green (NPTG locality E0029991)</Description>
+							<PublicCode>37055049</PublicCode>
+							<StopType>onstreetBus</StopType>
+						</ScheduledStopPoint>
+						<ScheduledStopPoint version="1" id="atco:370050091">
+							<Name>Barugh Lane/Barugh Green Road (adj)</Name>
+							<Location>
+								<Longitude>-1.532565976</Longitude>
+								<Latitude>53.568992337</Latitude>
+							</Location>
+							<Description>Barugh (NPTG locality E0029990)</Description>
+							<PublicCode>37050091</PublicCode>
+							<StopType>onstreetBus</StopType>
+						</ScheduledStopPoint>
+						<ScheduledStopPoint version="1" id="atco:370050092">
+							<Name>Barugh Lane/Nethercroft (opp)</Name>
+							<Location>
+								<Longitude>-1.531695713</Longitude>
+								<Latitude>53.571227043</Latitude>
+							</Location>
+							<Description>Barugh (NPTG locality E0029990)</Description>
+							<PublicCode>37050092</PublicCode>
+							<StopType>onstreetBus</StopType>
+						</ScheduledStopPoint>
+						<ScheduledStopPoint version="1" id="atco:370050094">
+							<Name>Barugh Lane/Langdale Road (opp)</Name>
+							<Location>
+								<Longitude>-1.528517634</Longitude>
+								<Latitude>53.571852743</Latitude>
+							</Location>
+							<Description>Barugh (NPTG locality E0029990)</Description>
+							<PublicCode>37050094</PublicCode>
+							<StopType>onstreetBus</StopType>
+						</ScheduledStopPoint>
+						<ScheduledStopPoint version="1" id="atco:370050095">
+							<Name>Barnsley Road/Dearne Hall Road (opp)</Name>
+							<Location>
+								<Longitude>-1.526683045</Longitude>
+								<Latitude>53.573867889</Latitude>
+							</Location>
+							<Description>Barugh (NPTG locality E0029990)</Description>
+							<PublicCode>37050095</PublicCode>
+							<StopType>onstreetBus</StopType>
+						</ScheduledStopPoint>
+						<ScheduledStopPoint version="1" id="atco:370050435">
+							<Name>Barnsley Road/Bence Lane (adj)</Name>
+							<Location>
+								<Longitude>-1.529145408</Longitude>
+								<Latitude>53.579234674</Latitude>
+							</Location>
+							<Description>Darton (NPTG locality E0030118)</Description>
+							<PublicCode>37050435</PublicCode>
+							<StopType>onstreetBus</StopType>
+						</ScheduledStopPoint>
+						<ScheduledStopPoint version="1" id="atco:370050097">
+							<Name>Barnsley Road/Richard Road (nr)</Name>
+							<Location>
+								<Longitude>-1.530723422</Longitude>
+								<Latitude>53.581308195</Latitude>
+							</Location>
+							<Description>Darton (NPTG locality E0030118)</Description>
+							<PublicCode>37050097</PublicCode>
+							<StopType>onstreetBus</StopType>
+						</ScheduledStopPoint>
+						<ScheduledStopPoint version="1" id="atco:370055980">
+							<Name>Oakwood Square/Birthwaite Road (adj)</Name>
+							<Location>
+								<Longitude>-1.548945370</Longitude>
+								<Latitude>53.584973583</Latitude>
+							</Location>
+							<Description>Kexborough (NPTG locality E0030307)</Description>
+							<PublicCode>37055980</PublicCode>
+							<StopType>onstreetBus</StopType>
+						</ScheduledStopPoint>
+						<ScheduledStopPoint version="1" id="atco:370056043">
+							<Name>Highfields Road/Ballfield Lane (at)</Name>
+							<Location>
+								<Longitude>-1.550592708</Longitude>
+								<Latitude>53.586319043</Latitude>
+							</Location>
+							<Description>Kexborough (NPTG locality E0030307)</Description>
+							<PublicCode>37056043</PublicCode>
+							<StopType>onstreetBus</StopType>
+						</ScheduledStopPoint>
+						<ScheduledStopPoint version="1" id="atco:370055259">
+							<Name>Ballfield Lane/Priestley Avenue (adj)</Name>
+							<Location>
+								<Longitude>-1.547775724</Longitude>
+								<Latitude>53.584169206</Latitude>
+							</Location>
+							<Description>Kexborough (NPTG locality E0030307)</Description>
+							<PublicCode>37055259</PublicCode>
+							<StopType>onstreetBus</StopType>
+						</ScheduledStopPoint>
+						<ScheduledStopPoint version="1" id="atco:370055251">
+							<Name>Churchfield Lane/Ballfield Lane (O/S)</Name>
+							<Location>
+								<Longitude>-1.546787548</Longitude>
+								<Latitude>53.581936356</Latitude>
+							</Location>
+							<Description>Kexborough (NPTG locality E0030307)</Description>
+							<PublicCode>37055251</PublicCode>
+							<StopType>onstreetBus</StopType>
+						</ScheduledStopPoint>
+						<ScheduledStopPoint version="1" id="atco:370055262">
+							<Name>Churchfield Lane/Churchfield Avenue (adj)</Name>
+							<Location>
+								<Longitude>-1.543415437</Longitude>
+								<Latitude>53.582292065</Latitude>
+							</Location>
+							<Description>Kexborough (NPTG locality E0030307)</Description>
+							<PublicCode>37055262</PublicCode>
+							<StopType>onstreetBus</StopType>
+						</ScheduledStopPoint>
+						<ScheduledStopPoint version="1" id="atco:370055261">
+							<Name>Churchfield Lane/Allendale Road (adj)</Name>
+							<Location>
+								<Longitude>-1.537861727</Longitude>
+								<Latitude>53.583241499</Latitude>
+							</Location>
+							<Description>Kexborough (NPTG locality E0030307)</Description>
+							<PublicCode>37055261</PublicCode>
+							<StopType>onstreetBus</StopType>
+						</ScheduledStopPoint>
+						<ScheduledStopPoint version="1" id="atco:370055168">
+							<Name>Churchfield Lane/Huddersfield Road (adj)</Name>
+							<Location>
+								<Longitude>-1.533632520</Longitude>
+								<Latitude>53.584600318</Latitude>
+							</Location>
+							<Description>Darton (NPTG locality E0030118)</Description>
+							<PublicCode>37055168</PublicCode>
+							<StopType>onstreetBus</StopType>
+						</ScheduledStopPoint>
+						<ScheduledStopPoint version="1" id="atco:370055216">
+							<Name>Barnsley Road/Bence Lane (opp)</Name>
+							<Location>
+								<Longitude>-1.528381565</Longitude>
+								<Latitude>53.578656411</Latitude>
+							</Location>
+							<Description>Darton (NPTG locality E0030118)</Description>
+							<PublicCode>37055216</PublicCode>
+							<StopType>onstreetBus</StopType>
+						</ScheduledStopPoint>
+						<ScheduledStopPoint version="1" id="atco:370055209">
+							<Name>Barnsley Road/Barugh Lane (opp)</Name>
+							<Location>
+								<Longitude>-1.526477053</Longitude>
+								<Latitude>53.573381702</Latitude>
+							</Location>
+							<Description>Barugh (NPTG locality E0029990)</Description>
+							<PublicCode>37055209</PublicCode>
+							<StopType>onstreetBus</StopType>
+						</ScheduledStopPoint>
+						<ScheduledStopPoint version="1" id="atco:370055484">
+							<Name>Barugh Lane/Langdale Road (adj)</Name>
+							<Location>
+								<Longitude>-1.528458133</Longitude>
+								<Latitude>53.571771613</Latitude>
+							</Location>
+							<Description>Barugh (NPTG locality E0029990)</Description>
+							<PublicCode>37055484</PublicCode>
+							<StopType>onstreetBus</StopType>
+						</ScheduledStopPoint>
+						<ScheduledStopPoint version="1" id="atco:370050093">
+							<Name>Barugh Lane/Nethercroft (adj)</Name>
+							<Location>
+								<Longitude>-1.531348216</Longitude>
+								<Latitude>53.571243660</Latitude>
+							</Location>
+							<Description>Barugh (NPTG locality E0029990)</Description>
+							<PublicCode>37050093</PublicCode>
+							<StopType>onstreetBus</StopType>
+						</ScheduledStopPoint>
+						<ScheduledStopPoint version="1" id="atco:370055833">
+							<Name>Barugh Lane/Barugh Green Road (nr)</Name>
+							<Location>
+								<Longitude>-1.532445183</Longitude>
+								<Latitude>53.568991865</Latitude>
+							</Location>
+							<Description>Barugh (NPTG locality E0029990)</Description>
+							<PublicCode>37055833</PublicCode>
+							<StopType>onstreetBus</StopType>
+						</ScheduledStopPoint>
+						<ScheduledStopPoint version="1" id="atco:370055020">
+							<Name>Barugh Green Road/Higham Common Road (adj)</Name>
+							<Location>
+								<Longitude>-1.531293574</Longitude>
+								<Latitude>53.567989650</Latitude>
+							</Location>
+							<Description>Barugh Green (NPTG locality E0029991)</Description>
+							<PublicCode>37055020</PublicCode>
+							<StopType>onstreetBus</StopType>
+						</ScheduledStopPoint>
+						<ScheduledStopPoint version="1" id="atco:370050083">
+							<Name>Barugh Green Road/Metro Trading Centre (O/S)</Name>
+							<Location>
+								<Longitude>-1.527372000</Longitude>
+								<Latitude>53.567605705</Latitude>
+							</Location>
+							<Description>Barugh Green (NPTG locality E0029991)</Description>
+							<PublicCode>37050083</PublicCode>
+							<StopType>onstreetBus</StopType>
+						</ScheduledStopPoint>
+						<ScheduledStopPoint version="1" id="atco:370055018">
+							<Name>Barugh Green Road/Claycliffe Avenue (adj)</Name>
+							<Location>
+								<Longitude>-1.518971345</Longitude>
+								<Latitude>53.566754295</Latitude>
+							</Location>
+							<Description>Redbrook (NPTG locality E0030482)</Description>
+							<PublicCode>37055018</PublicCode>
+							<StopType>onstreetBus</StopType>
+						</ScheduledStopPoint>
+						<ScheduledStopPoint version="1" id="atco:370050063">
+							<Name>Wilthorpe Road/Dayhouse Way (opp)</Name>
+							<Location>
+								<Longitude>-1.512327048</Longitude>
+								<Latitude>53.565504985</Latitude>
+							</Location>
+							<Description>Wilthorpe (NPTG locality E0030692)</Description>
+							<PublicCode>37050063</PublicCode>
+							<StopType>onstreetBus</StopType>
+						</ScheduledStopPoint>
+						<ScheduledStopPoint version="1" id="atco:370050061">
+							<Name>Wilthorpe Road/The Crescent (nr)</Name>
+							<Location>
+								<Longitude>-1.508926911</Longitude>
+								<Latitude>53.565760735</Latitude>
+							</Location>
+							<Description>Wilthorpe (NPTG locality E0030692)</Description>
+							<PublicCode>37050061</PublicCode>
+							<StopType>onstreetBus</StopType>
+						</ScheduledStopPoint>
+						<ScheduledStopPoint version="1" id="atco:370055013">
+							<Name>Wilthorpe Road/Ripley Grove (opp)</Name>
+							<Location>
+								<Longitude>-1.506598275</Longitude>
+								<Latitude>53.566056764</Latitude>
+							</Location>
+							<Description>Wilthorpe (NPTG locality E0030692)</Description>
+							<PublicCode>37055013</PublicCode>
+							<StopType>onstreetBus</StopType>
+						</ScheduledStopPoint>
+						<ScheduledStopPoint version="1" id="atco:370050058">
+							<Name>Wilthorpe Road/The Crescent (Adj)</Name>
+							<Location>
+								<Longitude>-1.502571212</Longitude>
+								<Latitude>53.565689548</Latitude>
+							</Location>
+							<Description>Wilthorpe (NPTG locality E0030692)</Description>
+							<PublicCode>37050058</PublicCode>
+							<StopType>onstreetBus</StopType>
+						</ScheduledStopPoint>
+						<ScheduledStopPoint version="1" id="atco:370050419">
+							<Name>Huddersfield Road/Wilthorpe Avenue (Opp)</Name>
+							<Location>
+								<Longitude>-1.497755958</Longitude>
+								<Latitude>53.564312189</Latitude>
+							</Location>
+							<Description>Wilthorpe (NPTG locality E0030692)</Description>
+							<PublicCode>37050419</PublicCode>
+							<StopType>onstreetBus</StopType>
+						</ScheduledStopPoint>
+						<ScheduledStopPoint version="1" id="atco:370051207">
+							<Name>Queens Drive/Huddersfield Road (adj)</Name>
+							<Location>
+								<Longitude>-1.496856724</Longitude>
+								<Latitude>53.563751130</Latitude>
+							</Location>
+							<Description>Wilthorpe (NPTG locality E0030692)</Description>
+							<PublicCode>37051207</PublicCode>
+							<StopType>onstreetBus</StopType>
+						</ScheduledStopPoint>
+						<ScheduledStopPoint version="1" id="atco:370055627">
+							<Name>Queens Drive/Queensway (adj)</Name>
+							<Location>
+								<Longitude>-1.497365074</Longitude>
+								<Latitude>53.561623013</Latitude>
+							</Location>
+							<Description>Wilthorpe (NPTG locality E0030692)</Description>
+							<PublicCode>37055627</PublicCode>
+							<StopType>onstreetBus</StopType>
+						</ScheduledStopPoint>
+						<ScheduledStopPoint version="1" id="atco:370055011">
+							<Name>Gawber Road/Barnsley Hospital (at)</Name>
+							<Location>
+								<Longitude>-1.498222911</Longitude>
+								<Latitude>53.559298613</Latitude>
+							</Location>
+							<Description>Gawber (NPTG locality E0030181)</Description>
+							<PublicCode>37055011</PublicCode>
+							<StopType>onstreetBus</StopType>
+						</ScheduledStopPoint>
+						<ScheduledStopPoint version="1" id="atco:370050076">
+							<Name>Gawber Road/Haverdale Rise (adj)</Name>
+							<Location>
+								<Longitude>-1.493388814</Longitude>
+								<Latitude>53.558307498</Latitude>
+							</Location>
+							<Description>Gawber (NPTG locality E0030181)</Description>
+							<PublicCode>37050076</PublicCode>
+							<StopType>onstreetBus</StopType>
+						</ScheduledStopPoint>
+						<ScheduledStopPoint version="1" id="atco:370050077">
+							<Name>Gawber Road/Victoria Crescent (opp)</Name>
+							<Location>
+								<Longitude>-1.490622620</Longitude>
+								<Latitude>53.557351972</Latitude>
+							</Location>
+							<Description>Gawber (NPTG locality E0030181)</Description>
+							<PublicCode>37050077</PublicCode>
+							<StopType>onstreetBus</StopType>
+						</ScheduledStopPoint>
+						<ScheduledStopPoint version="1" id="atco:370050079">
+							<Name>Victoria Road/Hopwood Street (adj)</Name>
+							<Location>
+								<Longitude>-1.486539083</Longitude>
+								<Latitude>53.556741286</Latitude>
+							</Location>
+							<Description>Barnsley Town Centre (NPTG locality E0057864)</Description>
+							<PublicCode>37050079</PublicCode>
+							<StopType>onstreetBus</StopType>
+						</ScheduledStopPoint>
+						<ScheduledStopPoint version="1" id="atco:370050081">
+							<Name>Victoria Road/Huddersfield Road (Adj)</Name>
+							<Location>
+								<Longitude>-1.484377487</Longitude>
+								<Latitude>53.556983668</Latitude>
+							</Location>
+							<Description>Barnsley Town Centre (NPTG locality E0057864)</Description>
+							<PublicCode>37050081</PublicCode>
+							<StopType>onstreetBus</StopType>
+						</ScheduledStopPoint>
+						<ScheduledStopPoint version="1" id="atco:370050534">
+							<Name>Regent Street/County Way (adj)</Name>
+							<Location>
+								<Longitude>-1.480196553</Longitude>
+								<Latitude>53.554475786</Latitude>
+							</Location>
+							<Description>Barnsley Town Centre (NPTG locality E0057864)</Description>
+							<PublicCode>37050534</PublicCode>
+							<StopType>onstreetBus</StopType>
+						</ScheduledStopPoint>
+					</scheduledStopPoints>
+					<journeyPatterns>
+						<ServiceJourneyPattern version="1" id="syrk:ServiceJourneyPattern:95-outbound">
+							<Name>Barnsley Interchange to Kexborough</Name>
+							<DirectionType>outbound</DirectionType>
+							<pointsInSequence>
+								<!-- fare stage 1: BARNSLEY INT (stage 1) -->
+								<StopPointInJourneyPattern version="1" order="1" id="syrk:StopPointInJourneyPattern:95-outbound-01">
+									<ScheduledStopPointRef version="1" ref="atco:370010273"/>
+								</StopPointInJourneyPattern>
+								<StopPointInJourneyPattern version="1" order="2" id="syrk:StopPointInJourneyPattern:95-outbound-02">
+									<ScheduledStopPointRef version="1" ref="atco:370055063"/>
+								</StopPointInJourneyPattern>
+								<StopPointInJourneyPattern version="1" order="3" id="syrk:StopPointInJourneyPattern:95-outbound-03">
+									<ScheduledStopPointRef version="1" ref="atco:370055053"/>
+								</StopPointInJourneyPattern>
+								<StopPointInJourneyPattern version="1" order="4" id="syrk:StopPointInJourneyPattern:95-outbound-04">
+									<ScheduledStopPointRef version="1" ref="atco:370050048"/>
+								</StopPointInJourneyPattern>
+								<StopPointInJourneyPattern version="1" order="5" id="syrk:StopPointInJourneyPattern:95-outbound-05">
+									<ScheduledStopPointRef version="1" ref="atco:370050080"/>
+								</StopPointInJourneyPattern>
+								<!-- fare stage 2: Victoria Cres (stage 242) -->
+								<StopPointInJourneyPattern version="1" order="6" id="syrk:StopPointInJourneyPattern:95-outbound-06">
+									<ScheduledStopPointRef version="1" ref="atco:370050078"/>
+								</StopPointInJourneyPattern>
+								<StopPointInJourneyPattern version="1" order="7" id="syrk:StopPointInJourneyPattern:95-outbound-07">
+									<ScheduledStopPointRef version="1" ref="atco:370050075"/>
+								</StopPointInJourneyPattern>
+								<!-- fare stage 3: B. Green X Rds (stage 249) -->
+								<StopPointInJourneyPattern version="1" order="8" id="syrk:StopPointInJourneyPattern:95-outbound-08">
+									<ScheduledStopPointRef version="1" ref="atco:370055049"/>
+								</StopPointInJourneyPattern>
+								<StopPointInJourneyPattern version="1" order="9" id="syrk:StopPointInJourneyPattern:95-outbound-09">
+									<ScheduledStopPointRef version="1" ref="atco:370050091"/>
+								</StopPointInJourneyPattern>
+								<StopPointInJourneyPattern version="1" order="10" id="syrk:StopPointInJourneyPattern:95-outbound-10">
+									<ScheduledStopPointRef version="1" ref="atco:370050092"/>
+								</StopPointInJourneyPattern>
+								<StopPointInJourneyPattern version="1" order="11" id="syrk:StopPointInJourneyPattern:95-outbound-11">
+									<ScheduledStopPointRef version="1" ref="atco:370050094"/>
+								</StopPointInJourneyPattern>
+								<StopPointInJourneyPattern version="1" order="12" id="syrk:StopPointInJourneyPattern:95-outbound-12">
+									<ScheduledStopPointRef version="1" ref="atco:370050095"/>
+								</StopPointInJourneyPattern>
+								<!-- fare stage 4: Bence Lane (stage 252) -->
+								<StopPointInJourneyPattern version="1" order="13" id="syrk:StopPointInJourneyPattern:95-outbound-13">
+									<ScheduledStopPointRef version="1" ref="atco:370050435"/>
+								</StopPointInJourneyPattern>
+								<StopPointInJourneyPattern version="1" order="14" id="syrk:StopPointInJourneyPattern:95-outbound-14">
+									<ScheduledStopPointRef version="1" ref="atco:370050097"/>
+								</StopPointInJourneyPattern>
+								<!-- fare stage 5: Kexbrough (stage 258) -->
+								<StopPointInJourneyPattern version="1" order="15" id="syrk:StopPointInJourneyPattern:95-outbound-15">
+									<ScheduledStopPointRef version="1" ref="atco:370055980"/>
+								</StopPointInJourneyPattern>
+							</pointsInSequence>
+						</ServiceJourneyPattern>
+						<ServiceJourneyPattern version="1" id="syrk:ServiceJourneyPattern:95-inbound">
+							<Name>Kexborough to Barnsley Interchange</Name>
+							<DirectionType>inbound</DirectionType>
+							<pointsInSequence>
+								<!-- fare stage 1: Kexbrough (stage 258) -->
+								<StopPointInJourneyPattern version="1" order="1" id="syrk:StopPointInJourneyPattern:95-inbound-01">
+									<ScheduledStopPointRef version="1" ref="atco:370055980"/>
+								</StopPointInJourneyPattern>
+								<StopPointInJourneyPattern version="1" order="2" id="syrk:StopPointInJourneyPattern:95-inbound-02">
+									<ScheduledStopPointRef version="1" ref="atco:370056043"/>
+								</StopPointInJourneyPattern>
+								<StopPointInJourneyPattern version="1" order="3" id="syrk:StopPointInJourneyPattern:95-inbound-03">
+									<ScheduledStopPointRef version="1" ref="atco:370055259"/>
+								</StopPointInJourneyPattern>
+								<StopPointInJourneyPattern version="1" order="4" id="syrk:StopPointInJourneyPattern:95-inbound-04">
+									<ScheduledStopPointRef version="1" ref="atco:370055251"/>
+								</StopPointInJourneyPattern>
+								<StopPointInJourneyPattern version="1" order="5" id="syrk:StopPointInJourneyPattern:95-inbound-05">
+									<ScheduledStopPointRef version="1" ref="atco:370055262"/>
+								</StopPointInJourneyPattern>
+								<StopPointInJourneyPattern version="1" order="6" id="syrk:StopPointInJourneyPattern:95-inbound-06">
+									<ScheduledStopPointRef version="1" ref="atco:370055261"/>
+								</StopPointInJourneyPattern>
+								<!-- fare stage 2: Rose &amp; Crown (stage 257) -->
+								<StopPointInJourneyPattern version="1" order="7" id="syrk:StopPointInJourneyPattern:95-inbound-07">
+									<ScheduledStopPointRef version="1" ref="atco:370055168"/>
+								</StopPointInJourneyPattern>
+								<!-- fare stage 3: Bence Lane (stage 252) -->
+								<StopPointInJourneyPattern version="1" order="8" id="syrk:StopPointInJourneyPattern:95-inbound-08">
+									<ScheduledStopPointRef version="1" ref="atco:370055216"/>
+								</StopPointInJourneyPattern>
+								<StopPointInJourneyPattern version="1" order="9" id="syrk:StopPointInJourneyPattern:95-inbound-09">
+									<ScheduledStopPointRef version="1" ref="atco:370055209"/>
+								</StopPointInJourneyPattern>
+								<StopPointInJourneyPattern version="1" order="10" id="syrk:StopPointInJourneyPattern:95-inbound-10">
+									<ScheduledStopPointRef version="1" ref="atco:370055484"/>
+								</StopPointInJourneyPattern>
+								<StopPointInJourneyPattern version="1" order="11" id="syrk:StopPointInJourneyPattern:95-inbound-11">
+									<ScheduledStopPointRef version="1" ref="atco:370050093"/>
+								</StopPointInJourneyPattern>
+								<StopPointInJourneyPattern version="1" order="12" id="syrk:StopPointInJourneyPattern:95-inbound-12">
+									<ScheduledStopPointRef version="1" ref="atco:370055833"/>
+								</StopPointInJourneyPattern>
+								<!-- fare stage 4: B. Green X Rds (stage 249) -->
+								<StopPointInJourneyPattern version="1" order="13" id="syrk:StopPointInJourneyPattern:95-inbound-13">
+									<ScheduledStopPointRef version="1" ref="atco:370055020"/>
+								</StopPointInJourneyPattern>
+								<StopPointInJourneyPattern version="1" order="14" id="syrk:StopPointInJourneyPattern:95-inbound-14">
+									<ScheduledStopPointRef version="1" ref="atco:370050083"/>
+								</StopPointInJourneyPattern>
+								<StopPointInJourneyPattern version="1" order="15" id="syrk:StopPointInJourneyPattern:95-inbound-15">
+									<ScheduledStopPointRef version="1" ref="atco:370055018"/>
+								</StopPointInJourneyPattern>
+								<StopPointInJourneyPattern version="1" order="16" id="syrk:StopPointInJourneyPattern:95-inbound-16">
+									<ScheduledStopPointRef version="1" ref="atco:370050063"/>
+								</StopPointInJourneyPattern>
+								<StopPointInJourneyPattern version="1" order="17" id="syrk:StopPointInJourneyPattern:95-inbound-17">
+									<ScheduledStopPointRef version="1" ref="atco:370050061"/>
+								</StopPointInJourneyPattern>
+								<!-- fare stage 5: Hospital/B'ness Pk (stage 256) -->
+								<StopPointInJourneyPattern version="1" order="18" id="syrk:StopPointInJourneyPattern:95-inbound-18">
+									<ScheduledStopPointRef version="1" ref="atco:370055013"/>
+								</StopPointInJourneyPattern>
+								<StopPointInJourneyPattern version="1" order="19" id="syrk:StopPointInJourneyPattern:95-inbound-19">
+									<ScheduledStopPointRef version="1" ref="atco:370050058"/>
+								</StopPointInJourneyPattern>
+								<StopPointInJourneyPattern version="1" order="20" id="syrk:StopPointInJourneyPattern:95-inbound-20">
+									<ScheduledStopPointRef version="1" ref="atco:370050419"/>
+								</StopPointInJourneyPattern>
+								<StopPointInJourneyPattern version="1" order="21" id="syrk:StopPointInJourneyPattern:95-inbound-21">
+									<ScheduledStopPointRef version="1" ref="atco:370051207"/>
+								</StopPointInJourneyPattern>
+								<StopPointInJourneyPattern version="1" order="22" id="syrk:StopPointInJourneyPattern:95-inbound-22">
+									<ScheduledStopPointRef version="1" ref="atco:370055627"/>
+								</StopPointInJourneyPattern>
+								<StopPointInJourneyPattern version="1" order="23" id="syrk:StopPointInJourneyPattern:95-inbound-23">
+									<ScheduledStopPointRef version="1" ref="atco:370055011"/>
+								</StopPointInJourneyPattern>
+								<StopPointInJourneyPattern version="1" order="24" id="syrk:StopPointInJourneyPattern:95-inbound-24">
+									<ScheduledStopPointRef version="1" ref="atco:370050076"/>
+								</StopPointInJourneyPattern>
+								<!-- fare stage 6: Victoria Cres (stage 242) -->
+								<StopPointInJourneyPattern version="1" order="25" id="syrk:StopPointInJourneyPattern:95-inbound-25">
+									<ScheduledStopPointRef version="1" ref="atco:370050077"/>
+								</StopPointInJourneyPattern>
+								<StopPointInJourneyPattern version="1" order="26" id="syrk:StopPointInJourneyPattern:95-inbound-26">
+									<ScheduledStopPointRef version="1" ref="atco:370050079"/>
+								</StopPointInJourneyPattern>
+								<StopPointInJourneyPattern version="1" order="27" id="syrk:StopPointInJourneyPattern:95-inbound-27">
+									<ScheduledStopPointRef version="1" ref="atco:370050081"/>
+								</StopPointInJourneyPattern>
+								<StopPointInJourneyPattern version="1" order="28" id="syrk:StopPointInJourneyPattern:95-inbound-28">
+									<ScheduledStopPointRef version="1" ref="atco:370050534"/>
+								</StopPointInJourneyPattern>
+								<!-- fare stage 7: BARNSLEY INT (stage 1) -->
+								<StopPointInJourneyPattern version="1" order="29" id="syrk:StopPointInJourneyPattern:95-inbound-29">
+									<ScheduledStopPointRef version="1" ref="atco:370010273"/>
+								</StopPointInJourneyPattern>
+							</pointsInSequence>
+						</ServiceJourneyPattern>
+					</journeyPatterns>
+				</ServiceFrame>
+				<!-- ===================== FARE FRAME: the fare stages ===================== -->
+				<FareFrame version="1" id="trc:FareFrame:EU_PI_FARE_NETWORK_SYRK-95">
+					<fareZones>
+						<FareZone version="1" id="syrk:FareZone:stage-1">
+							<Name>BARNSLEY INT</Name>
+							<Description>Stagecoach stage code 1; position on line 95: outbound 1, inbound 7</Description>
+							<PrivateCode type="fareStage">1</PrivateCode>
+							<members>
+								<ScheduledStopPointRef version="1" ref="atco:370010273"/>
+								<ScheduledStopPointRef version="1" ref="atco:370055063"/>
+								<ScheduledStopPointRef version="1" ref="atco:370055053"/>
+								<ScheduledStopPointRef version="1" ref="atco:370050048"/>
+								<ScheduledStopPointRef version="1" ref="atco:370050080"/>
+							</members>
+							<types>
+								<TypeOfZoneRef version="1" ref="EFIP:fare_stage"/>
+							</types>
+							<ZoneTopology>sequence</ZoneTopology>
+							<ScopingMethod>explicitStops</ScopingMethod>
+							<OperatorRef version="1" ref="noc:SYRK"/>
+						</FareZone>
+						<FareZone version="1" id="syrk:FareZone:stage-242">
+							<Name>Victoria Cres</Name>
+							<Description>Stagecoach stage code 242; position on line 95: outbound 2, inbound 6</Description>
+							<PrivateCode type="fareStage">242</PrivateCode>
+							<members>
+								<ScheduledStopPointRef version="1" ref="atco:370050078"/>
+								<ScheduledStopPointRef version="1" ref="atco:370050075"/>
+								<ScheduledStopPointRef version="1" ref="atco:370050077"/>
+								<ScheduledStopPointRef version="1" ref="atco:370050079"/>
+								<ScheduledStopPointRef version="1" ref="atco:370050081"/>
+								<ScheduledStopPointRef version="1" ref="atco:370050534"/>
+							</members>
+							<types>
+								<TypeOfZoneRef version="1" ref="EFIP:fare_stage"/>
+							</types>
+							<ZoneTopology>sequence</ZoneTopology>
+							<ScopingMethod>explicitStops</ScopingMethod>
+							<OperatorRef version="1" ref="noc:SYRK"/>
+						</FareZone>
+						<FareZone version="1" id="syrk:FareZone:stage-256">
+							<Name>Hospital/B'ness Pk</Name>
+							<Description>Stagecoach stage code 256; position on line 95: inbound 5</Description>
+							<PrivateCode type="fareStage">256</PrivateCode>
+							<members>
+								<ScheduledStopPointRef version="1" ref="atco:370055013"/>
+								<ScheduledStopPointRef version="1" ref="atco:370050058"/>
+								<ScheduledStopPointRef version="1" ref="atco:370050419"/>
+								<ScheduledStopPointRef version="1" ref="atco:370051207"/>
+								<ScheduledStopPointRef version="1" ref="atco:370055627"/>
+								<ScheduledStopPointRef version="1" ref="atco:370055011"/>
+								<ScheduledStopPointRef version="1" ref="atco:370050076"/>
+							</members>
+							<types>
+								<TypeOfZoneRef version="1" ref="EFIP:fare_stage"/>
+							</types>
+							<ZoneTopology>sequence</ZoneTopology>
+							<ScopingMethod>explicitStops</ScopingMethod>
+							<OperatorRef version="1" ref="noc:SYRK"/>
+						</FareZone>
+						<FareZone version="1" id="syrk:FareZone:stage-249">
+							<Name>B. Green X Rds</Name>
+							<Description>Stagecoach stage code 249; position on line 95: outbound 3, inbound 4</Description>
+							<PrivateCode type="fareStage">249</PrivateCode>
+							<members>
+								<ScheduledStopPointRef version="1" ref="atco:370055049"/>
+								<ScheduledStopPointRef version="1" ref="atco:370050091"/>
+								<ScheduledStopPointRef version="1" ref="atco:370050092"/>
+								<ScheduledStopPointRef version="1" ref="atco:370050094"/>
+								<ScheduledStopPointRef version="1" ref="atco:370050095"/>
+								<ScheduledStopPointRef version="1" ref="atco:370055020"/>
+								<ScheduledStopPointRef version="1" ref="atco:370050083"/>
+								<ScheduledStopPointRef version="1" ref="atco:370055018"/>
+								<ScheduledStopPointRef version="1" ref="atco:370050063"/>
+								<ScheduledStopPointRef version="1" ref="atco:370050061"/>
+							</members>
+							<types>
+								<TypeOfZoneRef version="1" ref="EFIP:fare_stage"/>
+							</types>
+							<ZoneTopology>sequence</ZoneTopology>
+							<ScopingMethod>explicitStops</ScopingMethod>
+							<OperatorRef version="1" ref="noc:SYRK"/>
+						</FareZone>
+						<FareZone version="1" id="syrk:FareZone:stage-252">
+							<Name>Bence Lane</Name>
+							<Description>Stagecoach stage code 252; position on line 95: outbound 4, inbound 3</Description>
+							<PrivateCode type="fareStage">252</PrivateCode>
+							<members>
+								<ScheduledStopPointRef version="1" ref="atco:370050435"/>
+								<ScheduledStopPointRef version="1" ref="atco:370050097"/>
+								<ScheduledStopPointRef version="1" ref="atco:370055216"/>
+								<ScheduledStopPointRef version="1" ref="atco:370055209"/>
+								<ScheduledStopPointRef version="1" ref="atco:370055484"/>
+								<ScheduledStopPointRef version="1" ref="atco:370050093"/>
+								<ScheduledStopPointRef version="1" ref="atco:370055833"/>
+							</members>
+							<types>
+								<TypeOfZoneRef version="1" ref="EFIP:fare_stage"/>
+							</types>
+							<ZoneTopology>sequence</ZoneTopology>
+							<ScopingMethod>explicitStops</ScopingMethod>
+							<OperatorRef version="1" ref="noc:SYRK"/>
+						</FareZone>
+						<FareZone version="1" id="syrk:FareZone:stage-257">
+							<Name>Rose &amp; Crown</Name>
+							<Description>Stagecoach stage code 257; position on line 95: inbound 2</Description>
+							<PrivateCode type="fareStage">257</PrivateCode>
+							<members>
+								<ScheduledStopPointRef version="1" ref="atco:370055168"/>
+							</members>
+							<types>
+								<TypeOfZoneRef version="1" ref="EFIP:fare_stage"/>
+							</types>
+							<ZoneTopology>sequence</ZoneTopology>
+							<ScopingMethod>explicitStops</ScopingMethod>
+							<OperatorRef version="1" ref="noc:SYRK"/>
+						</FareZone>
+						<FareZone version="1" id="syrk:FareZone:stage-258">
+							<Name>Kexbrough</Name>
+							<Description>Stagecoach stage code 258; position on line 95: outbound 5, inbound 1</Description>
+							<PrivateCode type="fareStage">258</PrivateCode>
+							<members>
+								<ScheduledStopPointRef version="1" ref="atco:370055980"/>
+								<ScheduledStopPointRef version="1" ref="atco:370056043"/>
+								<ScheduledStopPointRef version="1" ref="atco:370055259"/>
+								<ScheduledStopPointRef version="1" ref="atco:370055251"/>
+								<ScheduledStopPointRef version="1" ref="atco:370055262"/>
+								<ScheduledStopPointRef version="1" ref="atco:370055261"/>
+							</members>
+							<types>
+								<TypeOfZoneRef version="1" ref="EFIP:fare_stage"/>
+							</types>
+							<ZoneTopology>sequence</ZoneTopology>
+							<ScopingMethod>explicitStops</ScopingMethod>
+							<OperatorRef version="1" ref="noc:SYRK"/>
+						</FareZone>
+					</fareZones>
+				</FareFrame>
+				<!-- ===================== FARE FRAME: tariff, product and sales offer packages ===================== -->
+				<FareFrame version="1" id="trc:FareFrame:EU_PI_FARE_PRODUCT_SYRK-95">
+					<tariffs>
+						<Tariff version="1" id="syrk:Tariff:95-adult-single">
+							<validityConditions>
+								<ValidBetween>
+									<FromDate>2026-10-25T03:30:00Z</FromDate>
+								</ValidBetween>
+							</validityConditions>
+							<Name>Line 95 stage fares, Adult Single</Name>
+							<OperatorRef version="1" ref="noc:SYRK"/>
+							<LineRef version="1" ref="syrk:Line:95"/>
+							<TariffBasis>zoneToZone</TariffBasis>
+							<fareStructureElements>
+								<FareStructureElement version="1" id="syrk:FareStructureElement:95-adult-single-access">
+									<Name>Stage to stage on line 95</Name>
+									<TypeOfFareStructureElementRef version="1" ref="EFIP:access"/>
+									<distanceMatrixElements>
+										<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-outbound-1-242"/>
+										<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-outbound-1-249"/>
+										<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-outbound-1-252"/>
+										<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-outbound-1-258"/>
+										<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-outbound-242-249"/>
+										<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-outbound-242-252"/>
+										<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-outbound-242-258"/>
+										<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-outbound-249-252"/>
+										<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-outbound-249-258"/>
+										<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-outbound-252-258"/>
+										<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-inbound-258-257"/>
+										<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-inbound-258-252"/>
+										<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-inbound-258-249"/>
+										<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-inbound-258-256"/>
+										<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-inbound-258-242"/>
+										<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-inbound-258-1"/>
+										<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-inbound-257-252"/>
+										<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-inbound-257-249"/>
+										<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-inbound-257-256"/>
+										<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-inbound-257-242"/>
+										<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-inbound-257-1"/>
+										<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-inbound-252-249"/>
+										<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-inbound-252-256"/>
+										<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-inbound-252-242"/>
+										<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-inbound-252-1"/>
+										<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-inbound-249-256"/>
+										<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-inbound-249-242"/>
+										<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-inbound-249-1"/>
+										<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-inbound-256-242"/>
+										<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-inbound-256-1"/>
+										<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-inbound-242-1"/>
+										<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-1-1"/>
+										<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-242-242"/>
+										<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-256-256"/>
+										<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-249-249"/>
+										<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-252-252"/>
+										<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-257-257"/>
+										<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-258-258"/>
+									</distanceMatrixElements>
+									<GenericParameterAssignment version="1" order="1" id="syrk:GenericParameterAssignment:95-adult-single-access">
+										<TypeOfAccessRightAssignmentRef version="1" ref="EFIP:can_access"/>
+										<ValidityParameterGroupingType>AND</ValidityParameterGroupingType>
+										<validityParameters>
+											<TransportModes>bus</TransportModes>
+											<LineRef version="1" ref="syrk:Line:95"/>
+										</validityParameters>
+									</GenericParameterAssignment>
+								</FareStructureElement>
+								<FareStructureElement version="1" id="syrk:FareStructureElement:95-adult-single-eligibility">
+									<Name>Adult</Name>
+									<TypeOfFareStructureElementRef version="1" ref="EFIP:eligibility"/>
+									<GenericParameterAssignment version="1" order="1" id="syrk:GenericParameterAssignment:95-adult-single-eligibility">
+										<TypeOfAccessRightAssignmentRef version="1" ref="EFIP:eligible"/>
+										<limitations>
+											<UserProfile version="1" id="syrk:UserProfile:adult">
+												<Name>Adult</Name>
+												<UserType>adult</UserType>
+											</UserProfile>
+										</limitations>
+									</GenericParameterAssignment>
+								</FareStructureElement>
+								<FareStructureElement version="1" id="syrk:FareStructureElement:95-adult-single-conditions">
+									<Name>One journey, no change of bus, not transferable</Name>
+									<TypeOfFareStructureElementRef version="1" ref="EFIP:travel_conditions"/>
+									<GenericParameterAssignment version="1" order="1" id="syrk:GenericParameterAssignment:95-adult-single-conditions">
+										<TypeOfAccessRightAssignmentRef version="1" ref="EFIP:condition_of_use"/>
+										<LimitationGroupingType>AND</LimitationGroupingType>
+										<limitations>
+											<RoundTrip version="1" id="syrk:RoundTrip:single">
+												<Name>Single trip</Name>
+												<TripType>single</TripType>
+											</RoundTrip>
+											<FrequencyOfUse version="1" id="syrk:FrequencyOfUse:single">
+												<Name>One journey</Name>
+												<FrequencyOfUseType>single</FrequencyOfUseType>
+											</FrequencyOfUse>
+											<Interchanging version="1" id="syrk:Interchanging:none">
+												<Name>No change of bus</Name>
+												<CanInterchange>false</CanInterchange>
+											</Interchanging>
+											<Transferability version="1" id="syrk:Transferability:not_transferable">
+												<Name>Ticket is not transferable</Name>
+												<CanTransfer>false</CanTransfer>
+											</Transferability>
+										</limitations>
+									</GenericParameterAssignment>
+								</FareStructureElement>
+							</fareStructureElements>
+							<distanceMatrixElements>
+								<DistanceMatrixElement version="1" id="syrk:DistanceMatrixElement:95-outbound-1-242">
+									<Name>BARNSLEY INT to Victoria Cres</Name>
+									<Description>Outbound: 1 stage on from the boarding stage, counted on the full list of 7 stages</Description>
+									<StartTariffZoneRef version="1" ref="syrk:FareZone:stage-1"/>
+									<EndTariffZoneRef version="1" ref="syrk:FareZone:stage-242"/>
+								</DistanceMatrixElement>
+								<DistanceMatrixElement version="1" id="syrk:DistanceMatrixElement:95-outbound-1-249">
+									<Name>BARNSLEY INT to B. Green X Rds</Name>
+									<Description>Outbound: 3 stages on from the boarding stage, counted on the full list of 7 stages</Description>
+									<StartTariffZoneRef version="1" ref="syrk:FareZone:stage-1"/>
+									<EndTariffZoneRef version="1" ref="syrk:FareZone:stage-249"/>
+								</DistanceMatrixElement>
+								<DistanceMatrixElement version="1" id="syrk:DistanceMatrixElement:95-outbound-1-252">
+									<Name>BARNSLEY INT to Bence Lane</Name>
+									<Description>Outbound: 4 stages on from the boarding stage, counted on the full list of 7 stages</Description>
+									<StartTariffZoneRef version="1" ref="syrk:FareZone:stage-1"/>
+									<EndTariffZoneRef version="1" ref="syrk:FareZone:stage-252"/>
+								</DistanceMatrixElement>
+								<DistanceMatrixElement version="1" id="syrk:DistanceMatrixElement:95-outbound-1-258">
+									<Name>BARNSLEY INT to Kexbrough</Name>
+									<Description>Outbound: 6 stages on from the boarding stage, counted on the full list of 7 stages</Description>
+									<StartTariffZoneRef version="1" ref="syrk:FareZone:stage-1"/>
+									<EndTariffZoneRef version="1" ref="syrk:FareZone:stage-258"/>
+								</DistanceMatrixElement>
+								<DistanceMatrixElement version="1" id="syrk:DistanceMatrixElement:95-outbound-242-249">
+									<Name>Victoria Cres to B. Green X Rds</Name>
+									<Description>Outbound: 2 stages on from the boarding stage, counted on the full list of 7 stages</Description>
+									<StartTariffZoneRef version="1" ref="syrk:FareZone:stage-242"/>
+									<EndTariffZoneRef version="1" ref="syrk:FareZone:stage-249"/>
+								</DistanceMatrixElement>
+								<DistanceMatrixElement version="1" id="syrk:DistanceMatrixElement:95-outbound-242-252">
+									<Name>Victoria Cres to Bence Lane</Name>
+									<Description>Outbound: 3 stages on from the boarding stage, counted on the full list of 7 stages</Description>
+									<StartTariffZoneRef version="1" ref="syrk:FareZone:stage-242"/>
+									<EndTariffZoneRef version="1" ref="syrk:FareZone:stage-252"/>
+								</DistanceMatrixElement>
+								<DistanceMatrixElement version="1" id="syrk:DistanceMatrixElement:95-outbound-242-258">
+									<Name>Victoria Cres to Kexbrough</Name>
+									<Description>Outbound: 5 stages on from the boarding stage, counted on the full list of 7 stages</Description>
+									<StartTariffZoneRef version="1" ref="syrk:FareZone:stage-242"/>
+									<EndTariffZoneRef version="1" ref="syrk:FareZone:stage-258"/>
+								</DistanceMatrixElement>
+								<DistanceMatrixElement version="1" id="syrk:DistanceMatrixElement:95-outbound-249-252">
+									<Name>B. Green X Rds to Bence Lane</Name>
+									<Description>Outbound: 1 stage on from the boarding stage, counted on the full list of 7 stages</Description>
+									<StartTariffZoneRef version="1" ref="syrk:FareZone:stage-249"/>
+									<EndTariffZoneRef version="1" ref="syrk:FareZone:stage-252"/>
+								</DistanceMatrixElement>
+								<DistanceMatrixElement version="1" id="syrk:DistanceMatrixElement:95-outbound-249-258">
+									<Name>B. Green X Rds to Kexbrough</Name>
+									<Description>Outbound: 3 stages on from the boarding stage, counted on the full list of 7 stages</Description>
+									<StartTariffZoneRef version="1" ref="syrk:FareZone:stage-249"/>
+									<EndTariffZoneRef version="1" ref="syrk:FareZone:stage-258"/>
+								</DistanceMatrixElement>
+								<DistanceMatrixElement version="1" id="syrk:DistanceMatrixElement:95-outbound-252-258">
+									<Name>Bence Lane to Kexbrough</Name>
+									<Description>Outbound: 2 stages on from the boarding stage, counted on the full list of 7 stages</Description>
+									<StartTariffZoneRef version="1" ref="syrk:FareZone:stage-252"/>
+									<EndTariffZoneRef version="1" ref="syrk:FareZone:stage-258"/>
+								</DistanceMatrixElement>
+								<DistanceMatrixElement version="1" id="syrk:DistanceMatrixElement:95-inbound-258-257">
+									<Name>Kexbrough to Rose &amp; Crown</Name>
+									<Description>Inbound: 1 stage on from the boarding stage, counted on the full list of 7 stages</Description>
+									<StartTariffZoneRef version="1" ref="syrk:FareZone:stage-258"/>
+									<EndTariffZoneRef version="1" ref="syrk:FareZone:stage-257"/>
+								</DistanceMatrixElement>
+								<DistanceMatrixElement version="1" id="syrk:DistanceMatrixElement:95-inbound-258-252">
+									<Name>Kexbrough to Bence Lane</Name>
+									<Description>Inbound: 2 stages on from the boarding stage, counted on the full list of 7 stages</Description>
+									<StartTariffZoneRef version="1" ref="syrk:FareZone:stage-258"/>
+									<EndTariffZoneRef version="1" ref="syrk:FareZone:stage-252"/>
+								</DistanceMatrixElement>
+								<DistanceMatrixElement version="1" id="syrk:DistanceMatrixElement:95-inbound-258-249">
+									<Name>Kexbrough to B. Green X Rds</Name>
+									<Description>Inbound: 3 stages on from the boarding stage, counted on the full list of 7 stages</Description>
+									<StartTariffZoneRef version="1" ref="syrk:FareZone:stage-258"/>
+									<EndTariffZoneRef version="1" ref="syrk:FareZone:stage-249"/>
+								</DistanceMatrixElement>
+								<DistanceMatrixElement version="1" id="syrk:DistanceMatrixElement:95-inbound-258-256">
+									<Name>Kexbrough to Hospital/B'ness Pk</Name>
+									<Description>Inbound: 4 stages on from the boarding stage, counted on the full list of 7 stages</Description>
+									<StartTariffZoneRef version="1" ref="syrk:FareZone:stage-258"/>
+									<EndTariffZoneRef version="1" ref="syrk:FareZone:stage-256"/>
+								</DistanceMatrixElement>
+								<DistanceMatrixElement version="1" id="syrk:DistanceMatrixElement:95-inbound-258-242">
+									<Name>Kexbrough to Victoria Cres</Name>
+									<Description>Inbound: 5 stages on from the boarding stage, counted on the full list of 7 stages</Description>
+									<StartTariffZoneRef version="1" ref="syrk:FareZone:stage-258"/>
+									<EndTariffZoneRef version="1" ref="syrk:FareZone:stage-242"/>
+								</DistanceMatrixElement>
+								<DistanceMatrixElement version="1" id="syrk:DistanceMatrixElement:95-inbound-258-1">
+									<Name>Kexbrough to BARNSLEY INT</Name>
+									<Description>Inbound: 6 stages on from the boarding stage, counted on the full list of 7 stages</Description>
+									<StartTariffZoneRef version="1" ref="syrk:FareZone:stage-258"/>
+									<EndTariffZoneRef version="1" ref="syrk:FareZone:stage-1"/>
+								</DistanceMatrixElement>
+								<DistanceMatrixElement version="1" id="syrk:DistanceMatrixElement:95-inbound-257-252">
+									<Name>Rose &amp; Crown to Bence Lane</Name>
+									<Description>Inbound: 1 stage on from the boarding stage, counted on the full list of 7 stages</Description>
+									<StartTariffZoneRef version="1" ref="syrk:FareZone:stage-257"/>
+									<EndTariffZoneRef version="1" ref="syrk:FareZone:stage-252"/>
+								</DistanceMatrixElement>
+								<DistanceMatrixElement version="1" id="syrk:DistanceMatrixElement:95-inbound-257-249">
+									<Name>Rose &amp; Crown to B. Green X Rds</Name>
+									<Description>Inbound: 2 stages on from the boarding stage, counted on the full list of 7 stages</Description>
+									<StartTariffZoneRef version="1" ref="syrk:FareZone:stage-257"/>
+									<EndTariffZoneRef version="1" ref="syrk:FareZone:stage-249"/>
+								</DistanceMatrixElement>
+								<DistanceMatrixElement version="1" id="syrk:DistanceMatrixElement:95-inbound-257-256">
+									<Name>Rose &amp; Crown to Hospital/B'ness Pk</Name>
+									<Description>Inbound: 3 stages on from the boarding stage, counted on the full list of 7 stages</Description>
+									<StartTariffZoneRef version="1" ref="syrk:FareZone:stage-257"/>
+									<EndTariffZoneRef version="1" ref="syrk:FareZone:stage-256"/>
+								</DistanceMatrixElement>
+								<DistanceMatrixElement version="1" id="syrk:DistanceMatrixElement:95-inbound-257-242">
+									<Name>Rose &amp; Crown to Victoria Cres</Name>
+									<Description>Inbound: 4 stages on from the boarding stage, counted on the full list of 7 stages</Description>
+									<StartTariffZoneRef version="1" ref="syrk:FareZone:stage-257"/>
+									<EndTariffZoneRef version="1" ref="syrk:FareZone:stage-242"/>
+								</DistanceMatrixElement>
+								<DistanceMatrixElement version="1" id="syrk:DistanceMatrixElement:95-inbound-257-1">
+									<Name>Rose &amp; Crown to BARNSLEY INT</Name>
+									<Description>Inbound: 5 stages on from the boarding stage, counted on the full list of 7 stages</Description>
+									<StartTariffZoneRef version="1" ref="syrk:FareZone:stage-257"/>
+									<EndTariffZoneRef version="1" ref="syrk:FareZone:stage-1"/>
+								</DistanceMatrixElement>
+								<DistanceMatrixElement version="1" id="syrk:DistanceMatrixElement:95-inbound-252-249">
+									<Name>Bence Lane to B. Green X Rds</Name>
+									<Description>Inbound: 1 stage on from the boarding stage, counted on the full list of 7 stages</Description>
+									<StartTariffZoneRef version="1" ref="syrk:FareZone:stage-252"/>
+									<EndTariffZoneRef version="1" ref="syrk:FareZone:stage-249"/>
+								</DistanceMatrixElement>
+								<DistanceMatrixElement version="1" id="syrk:DistanceMatrixElement:95-inbound-252-256">
+									<Name>Bence Lane to Hospital/B'ness Pk</Name>
+									<Description>Inbound: 2 stages on from the boarding stage, counted on the full list of 7 stages</Description>
+									<StartTariffZoneRef version="1" ref="syrk:FareZone:stage-252"/>
+									<EndTariffZoneRef version="1" ref="syrk:FareZone:stage-256"/>
+								</DistanceMatrixElement>
+								<DistanceMatrixElement version="1" id="syrk:DistanceMatrixElement:95-inbound-252-242">
+									<Name>Bence Lane to Victoria Cres</Name>
+									<Description>Inbound: 3 stages on from the boarding stage, counted on the full list of 7 stages</Description>
+									<StartTariffZoneRef version="1" ref="syrk:FareZone:stage-252"/>
+									<EndTariffZoneRef version="1" ref="syrk:FareZone:stage-242"/>
+								</DistanceMatrixElement>
+								<DistanceMatrixElement version="1" id="syrk:DistanceMatrixElement:95-inbound-252-1">
+									<Name>Bence Lane to BARNSLEY INT</Name>
+									<Description>Inbound: 4 stages on from the boarding stage, counted on the full list of 7 stages</Description>
+									<StartTariffZoneRef version="1" ref="syrk:FareZone:stage-252"/>
+									<EndTariffZoneRef version="1" ref="syrk:FareZone:stage-1"/>
+								</DistanceMatrixElement>
+								<DistanceMatrixElement version="1" id="syrk:DistanceMatrixElement:95-inbound-249-256">
+									<Name>B. Green X Rds to Hospital/B'ness Pk</Name>
+									<Description>Inbound: 1 stage on from the boarding stage, counted on the full list of 7 stages</Description>
+									<StartTariffZoneRef version="1" ref="syrk:FareZone:stage-249"/>
+									<EndTariffZoneRef version="1" ref="syrk:FareZone:stage-256"/>
+								</DistanceMatrixElement>
+								<DistanceMatrixElement version="1" id="syrk:DistanceMatrixElement:95-inbound-249-242">
+									<Name>B. Green X Rds to Victoria Cres</Name>
+									<Description>Inbound: 2 stages on from the boarding stage, counted on the full list of 7 stages</Description>
+									<StartTariffZoneRef version="1" ref="syrk:FareZone:stage-249"/>
+									<EndTariffZoneRef version="1" ref="syrk:FareZone:stage-242"/>
+								</DistanceMatrixElement>
+								<DistanceMatrixElement version="1" id="syrk:DistanceMatrixElement:95-inbound-249-1">
+									<Name>B. Green X Rds to BARNSLEY INT</Name>
+									<Description>Inbound: 3 stages on from the boarding stage, counted on the full list of 7 stages</Description>
+									<StartTariffZoneRef version="1" ref="syrk:FareZone:stage-249"/>
+									<EndTariffZoneRef version="1" ref="syrk:FareZone:stage-1"/>
+								</DistanceMatrixElement>
+								<DistanceMatrixElement version="1" id="syrk:DistanceMatrixElement:95-inbound-256-242">
+									<Name>Hospital/B'ness Pk to Victoria Cres</Name>
+									<Description>Inbound: 1 stage on from the boarding stage, counted on the full list of 7 stages</Description>
+									<StartTariffZoneRef version="1" ref="syrk:FareZone:stage-256"/>
+									<EndTariffZoneRef version="1" ref="syrk:FareZone:stage-242"/>
+								</DistanceMatrixElement>
+								<DistanceMatrixElement version="1" id="syrk:DistanceMatrixElement:95-inbound-256-1">
+									<Name>Hospital/B'ness Pk to BARNSLEY INT</Name>
+									<Description>Inbound: 2 stages on from the boarding stage, counted on the full list of 7 stages</Description>
+									<StartTariffZoneRef version="1" ref="syrk:FareZone:stage-256"/>
+									<EndTariffZoneRef version="1" ref="syrk:FareZone:stage-1"/>
+								</DistanceMatrixElement>
+								<DistanceMatrixElement version="1" id="syrk:DistanceMatrixElement:95-inbound-242-1">
+									<Name>Victoria Cres to BARNSLEY INT</Name>
+									<Description>Inbound: 1 stage on from the boarding stage, counted on the full list of 7 stages</Description>
+									<StartTariffZoneRef version="1" ref="syrk:FareZone:stage-242"/>
+									<EndTariffZoneRef version="1" ref="syrk:FareZone:stage-1"/>
+								</DistanceMatrixElement>
+								<!-- same stage: no price in the BODS data; GBP 2.70 set for this example -->
+								<DistanceMatrixElement version="1" id="syrk:DistanceMatrixElement:95-1-1">
+									<Name>Within BARNSLEY INT</Name>
+									<Description>Boarding and getting off in the same stage, either direction</Description>
+									<StartTariffZoneRef version="1" ref="syrk:FareZone:stage-1"/>
+									<EndTariffZoneRef version="1" ref="syrk:FareZone:stage-1"/>
+								</DistanceMatrixElement>
+								<!-- same stage: no price in the BODS data; GBP 2.70 set for this example -->
+								<DistanceMatrixElement version="1" id="syrk:DistanceMatrixElement:95-242-242">
+									<Name>Within Victoria Cres</Name>
+									<Description>Boarding and getting off in the same stage, either direction</Description>
+									<StartTariffZoneRef version="1" ref="syrk:FareZone:stage-242"/>
+									<EndTariffZoneRef version="1" ref="syrk:FareZone:stage-242"/>
+								</DistanceMatrixElement>
+								<!-- same stage: no price in the BODS data; GBP 2.70 set for this example -->
+								<DistanceMatrixElement version="1" id="syrk:DistanceMatrixElement:95-256-256">
+									<Name>Within Hospital/B'ness Pk</Name>
+									<Description>Boarding and getting off in the same stage, either direction</Description>
+									<StartTariffZoneRef version="1" ref="syrk:FareZone:stage-256"/>
+									<EndTariffZoneRef version="1" ref="syrk:FareZone:stage-256"/>
+								</DistanceMatrixElement>
+								<!-- same stage: no price in the BODS data; GBP 2.70 set for this example -->
+								<DistanceMatrixElement version="1" id="syrk:DistanceMatrixElement:95-249-249">
+									<Name>Within B. Green X Rds</Name>
+									<Description>Boarding and getting off in the same stage, either direction</Description>
+									<StartTariffZoneRef version="1" ref="syrk:FareZone:stage-249"/>
+									<EndTariffZoneRef version="1" ref="syrk:FareZone:stage-249"/>
+								</DistanceMatrixElement>
+								<!-- same stage: no price in the BODS data; GBP 2.70 set for this example -->
+								<DistanceMatrixElement version="1" id="syrk:DistanceMatrixElement:95-252-252">
+									<Name>Within Bence Lane</Name>
+									<Description>Boarding and getting off in the same stage, either direction</Description>
+									<StartTariffZoneRef version="1" ref="syrk:FareZone:stage-252"/>
+									<EndTariffZoneRef version="1" ref="syrk:FareZone:stage-252"/>
+								</DistanceMatrixElement>
+								<!-- same stage: no price in the BODS data; GBP 2.70 set for this example -->
+								<DistanceMatrixElement version="1" id="syrk:DistanceMatrixElement:95-257-257">
+									<Name>Within Rose &amp; Crown</Name>
+									<Description>Boarding and getting off in the same stage, either direction</Description>
+									<StartTariffZoneRef version="1" ref="syrk:FareZone:stage-257"/>
+									<EndTariffZoneRef version="1" ref="syrk:FareZone:stage-257"/>
+								</DistanceMatrixElement>
+								<!-- same stage: no price in the BODS data; GBP 2.70 set for this example -->
+								<DistanceMatrixElement version="1" id="syrk:DistanceMatrixElement:95-258-258">
+									<Name>Within Kexbrough</Name>
+									<Description>Boarding and getting off in the same stage, either direction</Description>
+									<StartTariffZoneRef version="1" ref="syrk:FareZone:stage-258"/>
+									<EndTariffZoneRef version="1" ref="syrk:FareZone:stage-258"/>
+								</DistanceMatrixElement>
+							</distanceMatrixElements>
+							<fareTables>
+								<FareTableRef version="1" ref="syrk:FareTable:95-adult-single"/>
+							</fareTables>
+						</Tariff>
+					</tariffs>
+					<fareProducts>
+						<PreassignedFareProduct version="1" id="syrk:PreassignedFareProduct:95-adult-single">
+							<Name>Adult Single</Name>
+							<Description>One journey on line 95; the price depends on the boarding and alighting fare stages</Description>
+							<ChargingMomentType>beforeTravel</ChargingMomentType>
+							<TypeOfFareProductRef version="1" ref="EFIP:ST-6"/>
+							<OperatorRef version="1" ref="noc:SYRK"/>
+							<validableElements>
+								<ValidableElement version="1" id="syrk:ValidableElement:95-adult-single">
+									<Name>Single ride on line 95</Name>
+									<fareStructureElements>
+										<FareStructureElementRef version="1" ref="syrk:FareStructureElement:95-adult-single-access"/>
+										<FareStructureElementRef version="1" ref="syrk:FareStructureElement:95-adult-single-eligibility"/>
+										<FareStructureElementRef version="1" ref="syrk:FareStructureElement:95-adult-single-conditions"/>
+									</fareStructureElements>
+								</ValidableElement>
+							</validableElements>
+							<accessRightsInProduct>
+								<AccessRightInProduct version="1" order="1" id="syrk:AccessRightInProduct:95-adult-single">
+									<ValidableElementRef version="1" ref="syrk:ValidableElement:95-adult-single"/>
+								</AccessRightInProduct>
+							</accessRightsInProduct>
+							<ProductType>singleTrip</ProductType>
+						</PreassignedFareProduct>
+					</fareProducts>
+					<fulfilmentMethods>
+						<FulfilmentMethod version="1" id="syrk:FulfilmentMethod:onBoard">
+							<Name>Issued by the driver</Name>
+							<FulfilmentMethodType>conductor</FulfilmentMethodType>
+						</FulfilmentMethod>
+						<FulfilmentMethod version="1" id="syrk:FulfilmentMethod:mobileApp">
+							<Name>Stagecoach Bus app</Name>
+							<FulfilmentMethodType>mobileApp</FulfilmentMethodType>
+						</FulfilmentMethod>
+					</fulfilmentMethods>
+					<salesOfferPackages>
+						<SalesOfferPackage version="1" id="syrk:SalesOfferPackage:95-adult-single-paper">
+							<Name>Adult Single, bought on the bus (paper ticket)</Name>
+							<distributionAssignments>
+								<DistributionAssignment version="1" order="1" id="syrk:DistributionAssignment:95-adult-single-paper">
+									<DistributionChannelType>onBoard</DistributionChannelType>
+									<PaymentMethods>cash contactlessPaymentCard</PaymentMethods>
+									<FulfilmentMethodRef version="1" ref="syrk:FulfilmentMethod:onBoard"/>
+								</DistributionAssignment>
+							</distributionAssignments>
+							<salesOfferPackageElements>
+								<SalesOfferPackageElement version="1" order="1" id="syrk:SalesOfferPackageElement:95-adult-single-paper">
+									<TypeOfTravelDocumentRef version="1" ref="syrk:TypeOfTravelDocument:paper"/>
+									<PreassignedFareProductRef version="1" ref="syrk:PreassignedFareProduct:95-adult-single"/>
+								</SalesOfferPackageElement>
+							</salesOfferPackageElements>
+						</SalesOfferPackage>
+						<SalesOfferPackage version="1" id="syrk:SalesOfferPackage:95-adult-single-mticket">
+							<Name>Adult Single, m-ticket in the Stagecoach Bus app</Name>
+							<distributionAssignments>
+								<DistributionAssignment version="1" order="1" id="syrk:DistributionAssignment:95-adult-single-mticket">
+									<DistributionChannelType>mobileDevice</DistributionChannelType>
+									<PaymentMethods>creditCard debitCard</PaymentMethods>
+									<FulfilmentMethodRef version="1" ref="syrk:FulfilmentMethod:mobileApp"/>
+								</DistributionAssignment>
+							</distributionAssignments>
+							<salesOfferPackageElements>
+								<SalesOfferPackageElement version="1" order="1" id="syrk:SalesOfferPackageElement:95-adult-single-mticket">
+									<TypeOfTravelDocumentRef version="1" ref="syrk:TypeOfTravelDocument:mobileApp"/>
+									<PreassignedFareProductRef version="1" ref="syrk:PreassignedFareProduct:95-adult-single"/>
+									<validityParameterAssignments>
+										<GenericParameterAssignment version="1" order="1" id="syrk:GenericParameterAssignment:95-adult-single-mticket-expiry">
+											<Name>An unused m-ticket expires 3 months after purchase</Name>
+											<TypeOfAccessRightAssignmentRef version="1" ref="EFIP:condition_of_use"/>
+											<limitations>
+												<UsageValidityPeriod version="1" id="syrk:UsageValidityPeriod:mticket-expiry">
+													<UsageTrigger>purchase</UsageTrigger>
+													<UsageEnd>productExpiry</UsageEnd>
+													<StandardDuration>P3M</StandardDuration>
+													<EndTime>03:59:59</EndTime>
+												</UsageValidityPeriod>
+											</limitations>
+										</GenericParameterAssignment>
+									</validityParameterAssignments>
+								</SalesOfferPackageElement>
+							</salesOfferPackageElements>
+						</SalesOfferPackage>
+					</salesOfferPackages>
+				</FareFrame>
+				<!-- ===================== FARE FRAME: prices ===================== -->
+				<FareFrame version="1" id="trc:FareFrame:EU_PI_FARE_PRICE_SYRK-95">
+					<fareTables>
+						<FareTable version="1" id="syrk:FareTable:95-adult-single">
+							<validityConditions>
+								<ValidBetween>
+									<FromDate>2026-10-25T03:30:00Z</FromDate>
+								</ValidBetween>
+							</validityConditions>
+							<Name>Line 95 Adult Single, stage to stage prices</Name>
+							<pricesFor>
+								<PreassignedFareProductRef version="1" ref="syrk:PreassignedFareProduct:95-adult-single"/>
+								<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-paper"/>
+								<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-mticket"/>
+								<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+							</pricesFor>
+							<usedIn>
+								<TariffRef version="1" ref="syrk:Tariff:95-adult-single"/>
+							</usedIn>
+							<cells>
+								<Cell version="1" id="syrk:Cell:95-outbound-1-242-paper">
+									<CellPrice version="1" id="syrk:CellPrice:95-outbound-1-242-paper">
+										<Amount>2.70</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-outbound-1-242"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-paper"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-outbound-1-242-mticket">
+									<CellPrice version="1" id="syrk:CellPrice:95-outbound-1-242-mticket">
+										<Amount>2.70</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-outbound-1-242"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-mticket"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-outbound-1-249-paper">
+									<CellPrice version="1" id="syrk:CellPrice:95-outbound-1-249-paper">
+										<Amount>3.00</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-outbound-1-249"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-paper"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-outbound-1-249-mticket">
+									<CellPrice version="1" id="syrk:CellPrice:95-outbound-1-249-mticket">
+										<Amount>3.00</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-outbound-1-249"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-mticket"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-outbound-1-252-paper">
+									<CellPrice version="1" id="syrk:CellPrice:95-outbound-1-252-paper">
+										<Amount>3.00</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-outbound-1-252"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-paper"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-outbound-1-252-mticket">
+									<CellPrice version="1" id="syrk:CellPrice:95-outbound-1-252-mticket">
+										<Amount>3.00</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-outbound-1-252"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-mticket"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-outbound-1-258-paper">
+									<CellPrice version="1" id="syrk:CellPrice:95-outbound-1-258-paper">
+										<Amount>3.00</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-outbound-1-258"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-paper"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-outbound-1-258-mticket">
+									<CellPrice version="1" id="syrk:CellPrice:95-outbound-1-258-mticket">
+										<Amount>3.00</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-outbound-1-258"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-mticket"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-outbound-242-249-paper">
+									<CellPrice version="1" id="syrk:CellPrice:95-outbound-242-249-paper">
+										<Amount>2.70</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-outbound-242-249"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-paper"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-outbound-242-249-mticket">
+									<CellPrice version="1" id="syrk:CellPrice:95-outbound-242-249-mticket">
+										<Amount>2.70</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-outbound-242-249"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-mticket"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-outbound-242-252-paper">
+									<CellPrice version="1" id="syrk:CellPrice:95-outbound-242-252-paper">
+										<Amount>3.00</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-outbound-242-252"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-paper"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-outbound-242-252-mticket">
+									<CellPrice version="1" id="syrk:CellPrice:95-outbound-242-252-mticket">
+										<Amount>3.00</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-outbound-242-252"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-mticket"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-outbound-242-258-paper">
+									<CellPrice version="1" id="syrk:CellPrice:95-outbound-242-258-paper">
+										<Amount>3.00</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-outbound-242-258"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-paper"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-outbound-242-258-mticket">
+									<CellPrice version="1" id="syrk:CellPrice:95-outbound-242-258-mticket">
+										<Amount>3.00</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-outbound-242-258"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-mticket"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-outbound-249-252-paper">
+									<CellPrice version="1" id="syrk:CellPrice:95-outbound-249-252-paper">
+										<Amount>2.70</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-outbound-249-252"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-paper"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-outbound-249-252-mticket">
+									<CellPrice version="1" id="syrk:CellPrice:95-outbound-249-252-mticket">
+										<Amount>2.70</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-outbound-249-252"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-mticket"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-outbound-249-258-paper">
+									<CellPrice version="1" id="syrk:CellPrice:95-outbound-249-258-paper">
+										<Amount>3.00</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-outbound-249-258"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-paper"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-outbound-249-258-mticket">
+									<CellPrice version="1" id="syrk:CellPrice:95-outbound-249-258-mticket">
+										<Amount>3.00</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-outbound-249-258"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-mticket"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-outbound-252-258-paper">
+									<CellPrice version="1" id="syrk:CellPrice:95-outbound-252-258-paper">
+										<Amount>2.70</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-outbound-252-258"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-paper"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-outbound-252-258-mticket">
+									<CellPrice version="1" id="syrk:CellPrice:95-outbound-252-258-mticket">
+										<Amount>2.70</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-outbound-252-258"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-mticket"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-inbound-258-257-paper">
+									<CellPrice version="1" id="syrk:CellPrice:95-inbound-258-257-paper">
+										<Amount>2.70</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-inbound-258-257"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-paper"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-inbound-258-257-mticket">
+									<CellPrice version="1" id="syrk:CellPrice:95-inbound-258-257-mticket">
+										<Amount>2.70</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-inbound-258-257"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-mticket"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-inbound-258-252-paper">
+									<CellPrice version="1" id="syrk:CellPrice:95-inbound-258-252-paper">
+										<Amount>2.70</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-inbound-258-252"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-paper"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-inbound-258-252-mticket">
+									<CellPrice version="1" id="syrk:CellPrice:95-inbound-258-252-mticket">
+										<Amount>2.70</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-inbound-258-252"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-mticket"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-inbound-258-249-paper">
+									<CellPrice version="1" id="syrk:CellPrice:95-inbound-258-249-paper">
+										<Amount>3.00</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-inbound-258-249"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-paper"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-inbound-258-249-mticket">
+									<CellPrice version="1" id="syrk:CellPrice:95-inbound-258-249-mticket">
+										<Amount>3.00</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-inbound-258-249"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-mticket"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-inbound-258-256-paper">
+									<CellPrice version="1" id="syrk:CellPrice:95-inbound-258-256-paper">
+										<Amount>3.00</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-inbound-258-256"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-paper"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-inbound-258-256-mticket">
+									<CellPrice version="1" id="syrk:CellPrice:95-inbound-258-256-mticket">
+										<Amount>3.00</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-inbound-258-256"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-mticket"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-inbound-258-242-paper">
+									<CellPrice version="1" id="syrk:CellPrice:95-inbound-258-242-paper">
+										<Amount>3.00</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-inbound-258-242"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-paper"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-inbound-258-242-mticket">
+									<CellPrice version="1" id="syrk:CellPrice:95-inbound-258-242-mticket">
+										<Amount>3.00</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-inbound-258-242"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-mticket"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-inbound-258-1-paper">
+									<CellPrice version="1" id="syrk:CellPrice:95-inbound-258-1-paper">
+										<Amount>3.00</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-inbound-258-1"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-paper"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-inbound-258-1-mticket">
+									<CellPrice version="1" id="syrk:CellPrice:95-inbound-258-1-mticket">
+										<Amount>3.00</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-inbound-258-1"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-mticket"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-inbound-257-252-paper">
+									<CellPrice version="1" id="syrk:CellPrice:95-inbound-257-252-paper">
+										<Amount>2.70</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-inbound-257-252"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-paper"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-inbound-257-252-mticket">
+									<CellPrice version="1" id="syrk:CellPrice:95-inbound-257-252-mticket">
+										<Amount>2.70</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-inbound-257-252"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-mticket"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-inbound-257-249-paper">
+									<CellPrice version="1" id="syrk:CellPrice:95-inbound-257-249-paper">
+										<Amount>2.70</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-inbound-257-249"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-paper"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-inbound-257-249-mticket">
+									<CellPrice version="1" id="syrk:CellPrice:95-inbound-257-249-mticket">
+										<Amount>2.70</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-inbound-257-249"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-mticket"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-inbound-257-256-paper">
+									<CellPrice version="1" id="syrk:CellPrice:95-inbound-257-256-paper">
+										<Amount>3.00</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-inbound-257-256"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-paper"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-inbound-257-256-mticket">
+									<CellPrice version="1" id="syrk:CellPrice:95-inbound-257-256-mticket">
+										<Amount>3.00</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-inbound-257-256"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-mticket"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-inbound-257-242-paper">
+									<CellPrice version="1" id="syrk:CellPrice:95-inbound-257-242-paper">
+										<Amount>3.00</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-inbound-257-242"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-paper"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-inbound-257-242-mticket">
+									<CellPrice version="1" id="syrk:CellPrice:95-inbound-257-242-mticket">
+										<Amount>3.00</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-inbound-257-242"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-mticket"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-inbound-257-1-paper">
+									<CellPrice version="1" id="syrk:CellPrice:95-inbound-257-1-paper">
+										<Amount>3.00</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-inbound-257-1"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-paper"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-inbound-257-1-mticket">
+									<CellPrice version="1" id="syrk:CellPrice:95-inbound-257-1-mticket">
+										<Amount>3.00</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-inbound-257-1"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-mticket"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-inbound-252-249-paper">
+									<CellPrice version="1" id="syrk:CellPrice:95-inbound-252-249-paper">
+										<Amount>2.70</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-inbound-252-249"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-paper"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-inbound-252-249-mticket">
+									<CellPrice version="1" id="syrk:CellPrice:95-inbound-252-249-mticket">
+										<Amount>2.70</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-inbound-252-249"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-mticket"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-inbound-252-256-paper">
+									<CellPrice version="1" id="syrk:CellPrice:95-inbound-252-256-paper">
+										<Amount>2.70</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-inbound-252-256"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-paper"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-inbound-252-256-mticket">
+									<CellPrice version="1" id="syrk:CellPrice:95-inbound-252-256-mticket">
+										<Amount>2.70</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-inbound-252-256"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-mticket"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-inbound-252-242-paper">
+									<CellPrice version="1" id="syrk:CellPrice:95-inbound-252-242-paper">
+										<Amount>3.00</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-inbound-252-242"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-paper"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-inbound-252-242-mticket">
+									<CellPrice version="1" id="syrk:CellPrice:95-inbound-252-242-mticket">
+										<Amount>3.00</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-inbound-252-242"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-mticket"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-inbound-252-1-paper">
+									<CellPrice version="1" id="syrk:CellPrice:95-inbound-252-1-paper">
+										<Amount>3.00</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-inbound-252-1"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-paper"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-inbound-252-1-mticket">
+									<CellPrice version="1" id="syrk:CellPrice:95-inbound-252-1-mticket">
+										<Amount>3.00</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-inbound-252-1"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-mticket"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-inbound-249-256-paper">
+									<CellPrice version="1" id="syrk:CellPrice:95-inbound-249-256-paper">
+										<Amount>2.70</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-inbound-249-256"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-paper"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-inbound-249-256-mticket">
+									<CellPrice version="1" id="syrk:CellPrice:95-inbound-249-256-mticket">
+										<Amount>2.70</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-inbound-249-256"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-mticket"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-inbound-249-242-paper">
+									<CellPrice version="1" id="syrk:CellPrice:95-inbound-249-242-paper">
+										<Amount>2.70</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-inbound-249-242"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-paper"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-inbound-249-242-mticket">
+									<CellPrice version="1" id="syrk:CellPrice:95-inbound-249-242-mticket">
+										<Amount>2.70</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-inbound-249-242"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-mticket"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-inbound-249-1-paper">
+									<CellPrice version="1" id="syrk:CellPrice:95-inbound-249-1-paper">
+										<Amount>3.00</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-inbound-249-1"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-paper"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-inbound-249-1-mticket">
+									<CellPrice version="1" id="syrk:CellPrice:95-inbound-249-1-mticket">
+										<Amount>3.00</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-inbound-249-1"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-mticket"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-inbound-256-242-paper">
+									<CellPrice version="1" id="syrk:CellPrice:95-inbound-256-242-paper">
+										<Amount>2.70</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-inbound-256-242"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-paper"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-inbound-256-242-mticket">
+									<CellPrice version="1" id="syrk:CellPrice:95-inbound-256-242-mticket">
+										<Amount>2.70</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-inbound-256-242"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-mticket"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-inbound-256-1-paper">
+									<CellPrice version="1" id="syrk:CellPrice:95-inbound-256-1-paper">
+										<Amount>2.70</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-inbound-256-1"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-paper"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-inbound-256-1-mticket">
+									<CellPrice version="1" id="syrk:CellPrice:95-inbound-256-1-mticket">
+										<Amount>2.70</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-inbound-256-1"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-mticket"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-inbound-242-1-paper">
+									<CellPrice version="1" id="syrk:CellPrice:95-inbound-242-1-paper">
+										<Amount>2.70</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-inbound-242-1"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-paper"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-inbound-242-1-mticket">
+									<CellPrice version="1" id="syrk:CellPrice:95-inbound-242-1-mticket">
+										<Amount>2.70</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-inbound-242-1"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-mticket"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-same-1-1-paper">
+									<CellPrice version="1" id="syrk:CellPrice:95-same-1-1-paper">
+										<Amount>2.70</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-1-1"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-paper"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-same-1-1-mticket">
+									<CellPrice version="1" id="syrk:CellPrice:95-same-1-1-mticket">
+										<Amount>2.70</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-1-1"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-mticket"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-same-242-242-paper">
+									<CellPrice version="1" id="syrk:CellPrice:95-same-242-242-paper">
+										<Amount>2.70</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-242-242"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-paper"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-same-242-242-mticket">
+									<CellPrice version="1" id="syrk:CellPrice:95-same-242-242-mticket">
+										<Amount>2.70</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-242-242"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-mticket"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-same-256-256-paper">
+									<CellPrice version="1" id="syrk:CellPrice:95-same-256-256-paper">
+										<Amount>2.70</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-256-256"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-paper"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-same-256-256-mticket">
+									<CellPrice version="1" id="syrk:CellPrice:95-same-256-256-mticket">
+										<Amount>2.70</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-256-256"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-mticket"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-same-249-249-paper">
+									<CellPrice version="1" id="syrk:CellPrice:95-same-249-249-paper">
+										<Amount>2.70</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-249-249"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-paper"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-same-249-249-mticket">
+									<CellPrice version="1" id="syrk:CellPrice:95-same-249-249-mticket">
+										<Amount>2.70</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-249-249"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-mticket"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-same-252-252-paper">
+									<CellPrice version="1" id="syrk:CellPrice:95-same-252-252-paper">
+										<Amount>2.70</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-252-252"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-paper"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-same-252-252-mticket">
+									<CellPrice version="1" id="syrk:CellPrice:95-same-252-252-mticket">
+										<Amount>2.70</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-252-252"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-mticket"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-same-257-257-paper">
+									<CellPrice version="1" id="syrk:CellPrice:95-same-257-257-paper">
+										<Amount>2.70</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-257-257"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-paper"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-same-257-257-mticket">
+									<CellPrice version="1" id="syrk:CellPrice:95-same-257-257-mticket">
+										<Amount>2.70</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-257-257"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-mticket"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-same-258-258-paper">
+									<CellPrice version="1" id="syrk:CellPrice:95-same-258-258-paper">
+										<Amount>2.70</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-258-258"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-paper"/>
+								</Cell>
+								<Cell version="1" id="syrk:Cell:95-same-258-258-mticket">
+									<CellPrice version="1" id="syrk:CellPrice:95-same-258-258-mticket">
+										<Amount>2.70</Amount>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="syrk:DistanceMatrixElement:95-258-258"/>
+									<UserProfileRef version="1" ref="syrk:UserProfile:adult"/>
+									<SalesOfferPackageRef version="1" ref="syrk:SalesOfferPackage:95-adult-single-mticket"/>
+								</Cell>
+							</cells>
+						</FareTable>
+					</fareTables>
+				</FareFrame>
+			</frames>
+		</CompositeFrame>
+	</dataObjects>
+</PublicationDelivery>
