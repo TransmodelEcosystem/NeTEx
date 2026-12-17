@@ -1,0 +1,935 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ==== First Minute SŽ-ÖBB: Maribor - Dunaj / Gradec, enosmerna vozovnica ======
+     (First Minute SŽ-ÖBB: Maribor - Vienna / Graz, one-way early-booking ticket)
+The early-booking offer of Slovenske železnice (SŽ) and ÖBB for day trains from Maribor to Vienna and Graz in
+NeTEx (validated against the v2.1-wip-efip XSD), following the profile of Slovenia_IJPP_GeneralTickets.xml:
+  - First Minute SŽ-ÖBB Maribor - Dunaj (Maribor - Wien Hbf), three price levels EUR 29.90 / 39.90 / 49.90;
+  - First Minute SŽ-ÖBB Maribor - Gradec (Maribor - Graz Hbf), three price levels EUR 4.90 / 9.90 / 9.90;
+  - redna enosmerna vozovnica (standard one-way ticket), for comparison: EUR 69.50 and EUR 8.00.
+  "Z zgodnjim nakupom si zagotovite najnižjo ceno vozovnice za potovanje z dnevnimi vlaki" (SŽ flyer).
+File: examples/standards/efip/Slovenia_Rail_FirstMinute_SZ-OBB.xml (branch v2.1-wip-efip).
+
+EFIP FARE PRODUCT TYPES
+=======================
+Per product, and where the type is in this file (not yet in the EFIP fare product examples list):
+  - First Minute SŽ-ÖBB Maribor - Dunaj and Maribor - Gradec: SCT-8;
+  - redna enosmerna vozovnica: the comparison fare, not mapped.
+  SCT-8 Specific ticket: Yield prices (minimum price, maximum price, URI to fare engine):
+        minimum price      -> LimitingRule MinimumPrice (EUR 29.90 Maribor - Dunaj, EUR 4.90 Maribor - Gradec);
+        maximum price      -> LimitingRule MaximumPrice (EUR 49.90 Maribor - Dunaj, EUR 9.90 Maribor - Gradec);
+        URI to fare engine -> PricingService Url, referenced by both First Minute products.
+
+MODELLING
+=========
+- Nivoji cene (price levels) -> ONE FareStructureElement with three FareQuotaFactors (nivo cene 1, 2, 3).
+    Real mechanism: the number of tickets per level is limited and "Ko se prodajo vse vozovnice nivoja 1, je na
+    voljo nivo 2, nato 3" (SŽ flyer). The number of tickets per level is not published, so NumberOfUnits is not
+    given. Which level is still open for a train is decided at sale time by the PricingService.
+- Razpon cene (price range) -> a LimitingRule per product with MinimumPrice (level 1) and MaximumPrice (level 3),
+    referenced by the product together with the PricingService (SŽ sales system); ConditionSummary HasQuota and
+    HasDynamicPricing. The URL of the PricingService is the SŽ passenger site, not a published sales interface.
+- Relacija (origin and destination) -> DistanceMatrixElements Maribor - Wien Hbf and Maribor - Graz Hbf, both
+    directions; access limited to rail (RailSubmode international) and 2nd class (ClassOfUse). Night trains
+    EN 1272/1273 are not included: on them Maribor - Wien is sold as SparSchiene (Spar Night).
+- Dva izdelka (two products) -> one PreassignedFareProduct per route, because each route has its own price
+    range; both are sold in one SalesOfferPackage "First Minute SŽ-ÖBB".
+- Nemško ime (German name) -> the products carry a second Name Text in German, "Sparschiene Europa", the
+    name of the ÖBB early-booking ticket abroad. ÖBB does not use "First Minute"; that ÖBB sells the same
+    quota under this name is not confirmed (the ÖBB Sparschiene Slowenien page gives no Maribor prices), to be
+    confirmed with SŽ.
+- Vezava na vlak, vračilo (train-bound, refund) -> ConditionSummary TrainRestrictions specifiedTrainOnly,
+    IsRefundable and IsExchangable false. Not stated on the SŽ flyer: taken over from the ÖBB Sparschiene
+    conditions, to be confirmed with SŽ; the same holds for the quota counted per train and date.
+- Popusti za otroke (child discounts) -> First Minute: UserProfiles adult (15 and over) and child under 15
+    travelling with an adult (free); standard ticket: adult / child 6-14 (50%) / child under 6 (free).
+- Prodaja (sale) -> SalesOfferPackages with DistributionChannelType atStop: the flyer names only the SŽ sales
+    points ("prodajna mesta Slovenskih železnic", for information); online sale is not stated.
+- Cene (prices) -> one FareTable per First Minute product, one Cell per DistanceMatrixElement, price level and
+    UserProfile; one FareTable for the standard ticket, whose child prices (50%) are computed, not printed.
+
+DATA SOURCE
+===========
+- Prices, price levels, child rules, trains and timetable validity: SŽ flyers "Cene vozovnic Maribor - Dunaj"
+  and "Cene vozovnic Maribor - Gradec", June 2026, "Vozni red velja od 14. 6. 2026" (validity of the Tariff):
+  https://potniski.sz.si/wp-content/uploads/2026/06/Letak-Maribor%E2%80%93Dunaj-in-obratno.pdf
+  https://potniski.sz.si/wp-content/uploads/2026/06/Letak-Maribor%E2%80%93Gradec-in-obratno.pdf
+  The flyers say "Vozni redi in cene vozovnic so informativnega značaja".
+- German name and the ÖBB conditions referred to above: ÖBB, "Sparschiene" and "Sparschiene Slowenien" pages
+  (read 2026-12-17): https://www.oebb.at/de/tickets-kundenkarten/oesterreich-europa/sparschiene
+- Maribor station (StopPlace, Quay, ScheduledStopPoint, PassengerStopAssignment) and the operator SŽ: copied
+  unchanged from Slovenia_IJPP_GeneralTickets.xml (NAP.si NeTEx Fares export of 2026-09-25).
+- Graz Hbf, Wien Hbf and ÖBB are not in the NAP.si exports, so they are created for this example, without
+  coordinates.
+
+CONVENTIONS
+===========
+- ids follow the Slovenian NAP profile, "SI:SI0:<Class>:<uuid>:IJPP" (frames ":NAP"); objects created for this
+  example use the uuid block "1177-00f3"; the copied objects keep their NAP.si ids.
+- PublicationDelivery version "2.1:EFIP" = NeTEx 2.1 + EFIP profile (provisional identifier).
+- External references, not defined in this file: the ntx:* types and the place type monomodalStopPlace (as in
+  Slovenia_IJPP_GeneralTickets.xml).
+-->
+<PublicationDelivery xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:gml="http://www.opengis.net/gml/3.2" xmlns="http://www.netex.org.uk/netex" version="2.1:EFIP" xsi:schemaLocation="http://www.netex.org.uk/netex ../../../xsd/NeTEx_publication.xsd">
+	<PublicationTimestamp>2026-12-17T10:31:27.4836120Z</PublicationTimestamp>
+	<ParticipantRef>NAP</ParticipantRef>
+	<dataObjects>
+		<CompositeFrame id="SI:SI0:CompositeFrame:EU_PI_FARE_PRODUCT_9b2e4c71-3f5a-4d8e-a61c-2e7f0d9b5a34:NAP" created="2026-12-17T10:31:27.4836120Z" version="any">
+			<FrameDefaults>
+				<DefaultLocale>
+					<TimeZone>CET</TimeZone>
+					<SummerTimeZoneOffset>+1</SummerTimeZoneOffset>
+					<DefaultLanguage>sl</DefaultLanguage>
+				</DefaultLocale>
+				<DefaultLocationSystem>WGS84</DefaultLocationSystem>
+				<DefaultCurrency>EUR</DefaultCurrency>
+			</FrameDefaults>
+			<frames>
+				<!-- ===================== RESOURCE FRAME ===================== -->
+				<ResourceFrame id="SI:SI0:ResourceFrame:EU_PI_COMMON_9b2e4c71-3f5a-4d8e-a61c-2e7f0d9b5a34:NAP" created="2026-12-17T10:31:27.4836120Z" version="any">
+					<typesOfValue>
+						<TypeOfTravelDocument id="SI:SI0:TypeOfTravelDocument:00000000-1177-00f3-0000-000000000001:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+							<Name>Papirna vozovnica (paper ticket)</Name>
+							<Description>Ticket for the booked train; media (paper, print-at-home, mobile) to be confirmed with SŽ</Description>
+							<MediaType>paperTicket</MediaType>
+						</TypeOfTravelDocument>
+						<ClassOfUse id="SI:SI0:ClassOfUse:00000000-1177-00f3-0000-000000000003:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+							<Name>2. razred (2nd class)</Name>
+						</ClassOfUse>
+					</typesOfValue>
+					<organisations>
+						<Operator id="SI:SI0:Operator:00000000-1177-0001-0000-000000000489:IJPP" created="2023-10-06T04:51:58.9174842Z" version="1">
+							<PublicCode/>
+							<Name>SŽ - Potniški promet, d.o.o.</Name>
+							<ContactDetails>
+								<Email/>
+								<Phone/>
+								<Url>http://slo-zeleznice.si/</Url>
+							</ContactDetails>
+							<OrganisationType>operator</OrganisationType>
+						</Operator>
+						<Operator id="SI:SI0:Operator:00000000-1177-00f3-0000-000000000002:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+							<Name>ÖBB-Personenverkehr AG</Name>
+							<OrganisationType>operator</OrganisationType>
+						</Operator>
+					</organisations>
+				</ResourceFrame>
+				<!-- ===================== SITE FRAME ===================== -->
+				<!-- Maribor: NAP.si ids; Graz Hbf and Wien Hbf are created for this example, without coordinates -->
+				<SiteFrame id="SI:SI0:SiteFrame:9b2e4c71-3f5a-4d8e-a61c-2e7f0d9b5a34:NAP" created="2026-12-17T10:31:27.4836120Z" version="any">
+					<stopPlaces>
+						<StopPlace id="SI:SI0:StopPlace:00000000-1177-0002-0000-0000000216a0:IJPP" created="2024-09-08T02:55:18.9798296Z" version="1">
+							<Name>Maribor</Name>
+							<PrivateCode>136864</PrivateCode>
+							<Centroid>
+								<Location>
+									<Longitude>15.6583269889928</Longitude>
+									<Latitude>46.5622239210278</Latitude>
+								</Location>
+							</Centroid>
+							<placeTypes>
+								<TypeOfPlaceRef ref="monomodalStopPlace"/>
+							</placeTypes>
+							<AtCentre>true</AtCentre>
+							<TransportMode>rail</TransportMode>
+							<StopPlaceType>railStation</StopPlaceType>
+							<quays>
+								<Quay id="SI:SI0:Quay:00000000-1177-0003-0000-000000112261:IJPP" created="2024-09-08T02:55:18.9798296Z" version="1">
+									<Name>Maribor 01</Name>
+									<PrivateCode>1122913</PrivateCode>
+									<Covered>unknown</Covered>
+									<TransportMode>rail</TransportMode>
+									<QuayType>railPlatform</QuayType>
+								</Quay>
+							</quays>
+						</StopPlace>
+						<StopPlace id="SI:SI0:StopPlace:00000000-1177-00f3-0000-000000000101:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+							<Name>Gradec / Graz Hbf</Name>
+							<TransportMode>rail</TransportMode>
+							<StopPlaceType>railStation</StopPlaceType>
+							<quays>
+								<Quay id="SI:SI0:Quay:00000000-1177-00f3-0000-000000000111:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+									<Name>Graz Hbf</Name>
+								</Quay>
+							</quays>
+						</StopPlace>
+						<StopPlace id="SI:SI0:StopPlace:00000000-1177-00f3-0000-000000000102:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+							<Name>Dunaj / Wien Hbf</Name>
+							<TransportMode>rail</TransportMode>
+							<StopPlaceType>railStation</StopPlaceType>
+							<quays>
+								<Quay id="SI:SI0:Quay:00000000-1177-00f3-0000-000000000112:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+									<Name>Wien Hbf</Name>
+								</Quay>
+							</quays>
+						</StopPlace>
+					</stopPlaces>
+				</SiteFrame>
+				<!-- ===================== SERVICE FRAME ===================== -->
+				<ServiceFrame id="SI:SI0:ServiceFrame:EU_PI_NETWORK_9b2e4c71-3f5a-4d8e-a61c-2e7f0d9b5a34:NAP" created="2026-12-17T10:31:27.4836120Z" version="any">
+					<scheduledStopPoints>
+						<ScheduledStopPoint id="SI:SI0:ScheduledStopPoint:00000000-1177-0003-0000-000000112261:IJPP" created="2024-09-08T02:55:18.9798296Z" version="1">
+							<Name>Maribor 01</Name>
+						</ScheduledStopPoint>
+						<ScheduledStopPoint id="SI:SI0:ScheduledStopPoint:00000000-1177-00f3-0000-000000000111:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+							<Name>Graz Hbf</Name>
+						</ScheduledStopPoint>
+						<ScheduledStopPoint id="SI:SI0:ScheduledStopPoint:00000000-1177-00f3-0000-000000000112:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+							<Name>Wien Hbf</Name>
+						</ScheduledStopPoint>
+					</scheduledStopPoints>
+					<stopAssignments>
+						<PassengerStopAssignment id="SI:SI0:PassengerStopAssignment:00000000-1177-0003-0000-000000112261:IJPP" created="2024-09-08T02:55:18.9798296Z" version="1" order="1">
+							<ScheduledStopPointRef version="1" ref="SI:SI0:ScheduledStopPoint:00000000-1177-0003-0000-000000112261:IJPP"/>
+							<StopPlaceRef version="1" ref="SI:SI0:StopPlace:00000000-1177-0002-0000-0000000216a0:IJPP"/>
+							<QuayRef version="1" ref="SI:SI0:Quay:00000000-1177-0003-0000-000000112261:IJPP"/>
+						</PassengerStopAssignment>
+						<PassengerStopAssignment id="SI:SI0:PassengerStopAssignment:00000000-1177-00f3-0000-000000000111:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1" order="1">
+							<ScheduledStopPointRef version="1" ref="SI:SI0:ScheduledStopPoint:00000000-1177-00f3-0000-000000000111:IJPP"/>
+							<StopPlaceRef version="1" ref="SI:SI0:StopPlace:00000000-1177-00f3-0000-000000000101:IJPP"/>
+							<QuayRef version="1" ref="SI:SI0:Quay:00000000-1177-00f3-0000-000000000111:IJPP"/>
+						</PassengerStopAssignment>
+						<PassengerStopAssignment id="SI:SI0:PassengerStopAssignment:00000000-1177-00f3-0000-000000000112:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1" order="1">
+							<ScheduledStopPointRef version="1" ref="SI:SI0:ScheduledStopPoint:00000000-1177-00f3-0000-000000000112:IJPP"/>
+							<StopPlaceRef version="1" ref="SI:SI0:StopPlace:00000000-1177-00f3-0000-000000000102:IJPP"/>
+							<QuayRef version="1" ref="SI:SI0:Quay:00000000-1177-00f3-0000-000000000112:IJPP"/>
+						</PassengerStopAssignment>
+					</stopAssignments>
+				</ServiceFrame>
+				<!-- ===================== FARE FRAME ===================== -->
+				<FareFrame id="SI:SI0:FareFrame:EU_PI_FARE_PRODUCT_9b2e4c71-3f5a-4d8e-a61c-2e7f0d9b5a34:NAP" created="2026-12-17T10:31:27.4836120Z" version="any">
+					<Name>
+						<Text lang="sl">First Minute SŽ-ÖBB in redna enosmerna vozovnica Maribor - Dunaj / Gradec</Text>
+						<Text lang="en">First Minute SŽ-ÖBB and standard one-way ticket Maribor - Vienna / Graz</Text>
+					</Name>
+					<PricingParameterSet id="SI:SI0:PricingParameterSet:00000000-1177-00f3-0000-00000000000a:IJPP" version="1">
+						<pricingRules>
+							<DiscountingRule id="SI:SI0:DiscountingRule:00000000-1177-00f3-0000-000000000004:IJPP" version="1">
+								<Name>Brez popusta (0 %)</Name>
+								<DiscountAsPercentage>0</DiscountAsPercentage>
+							</DiscountingRule>
+							<DiscountingRule id="SI:SI0:DiscountingRule:00000000-1177-00f3-0000-000000000005:IJPP" version="1">
+								<Name>Otroci 6 do 14 let, 50 % (redna cena)</Name>
+								<DiscountAsPercentage>50</DiscountAsPercentage>
+							</DiscountingRule>
+							<DiscountingRule id="SI:SI0:DiscountingRule:00000000-1177-00f3-0000-000000000006:IJPP" version="1">
+								<Name>Brezplačno (100 %)</Name>
+								<DiscountAsPercentage>100</DiscountAsPercentage>
+							</DiscountingRule>
+							<LimitingRule id="SI:SI0:LimitingRule:00000000-1177-00f3-0000-000000000007:IJPP" version="1">
+								<Name>First Minute SŽ-ÖBB Maribor - Dunaj: razpon cene (price range)</Name>
+								<MinimumPrice>29.90</MinimumPrice>
+								<MaximumPrice>49.90</MaximumPrice>
+							</LimitingRule>
+							<LimitingRule id="SI:SI0:LimitingRule:00000000-1177-00f3-0000-000000000008:IJPP" version="1">
+								<Name>First Minute SŽ-ÖBB Maribor - Gradec: razpon cene (price range)</Name>
+								<MinimumPrice>4.90</MinimumPrice>
+								<MaximumPrice>9.90</MaximumPrice>
+							</LimitingRule>
+						</pricingRules>
+						<pricingServices>
+							<PricingService id="SI:SI0:PricingService:00000000-1177-00f3-0000-000000000009:IJPP" version="1">
+								<Name>Prodajni sistem SŽ: razpoložljivost nivojev cene First Minute po vlakih</Name>
+								<OperatorRef ref="SI:SI0:Operator:00000000-1177-0001-0000-000000000489:IJPP"/>
+								<!-- To be confirmed with SŽ: the public endpoint of the sales system; the passenger site is given here -->
+								<Url>https://potniski.sz.si/</Url>
+							</PricingService>
+						</pricingServices>
+					</PricingParameterSet>
+					<tariffs>
+						<Tariff id="SI:SI0:Tariff:00000000-1177-00f3-0000-000000000010:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+							<ValidBetween>
+								<FromDate>2026-06-14T00:00:00</FromDate>
+							</ValidBetween>
+							<Name>Mednarodni potniški promet SŽ-ÖBB: Maribor - Dunaj / Gradec</Name>
+							<Description>Joint SŽ-ÖBB fares for day trains from Maribor to Wien Hbf (direct EC or via Graz) and to Graz Hbf</Description>
+							<OperatorRef ref="SI:SI0:Operator:00000000-1177-0001-0000-000000000489:IJPP"/>
+							<TypeOfTariffRef ref="ntx:point_to_point"/>
+							<TariffBasis>pointToPoint</TariffBasis>
+							<fareStructureElements>
+								<FareStructureElement id="SI:SI0:FareStructureElement:00000000-1177-00f3-0000-000000000011:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+									<Name>Dostop - vlak, Maribor - Dunaj (2. razred)</Name>
+									<TariffBasis>pointToPoint</TariffBasis>
+									<distanceMatrixElements>
+										<DistanceMatrixElementRef version="1" ref="SI:SI0:DistanceMatrixElement:00000000-1177-00f3-0000-000000000201:IJPP"/>
+										<DistanceMatrixElementRef version="1" ref="SI:SI0:DistanceMatrixElement:00000000-1177-00f3-0000-000000000202:IJPP"/>
+									</distanceMatrixElements>
+									<GenericParameterAssignment id="SI:SI0:GenericParameterAssignment:00000000-1177-00f3-0000-000000000061:IJPP" version="1" order="1">
+										<TypeOfAccessRightAssignmentRef ref="ntx:can_access"/>
+										<ValidityParameterGroupingType>AND</ValidityParameterGroupingType>
+										<validityParameters>
+											<ClassOfUseRef version="1" ref="SI:SI0:ClassOfUse:00000000-1177-00f3-0000-000000000003:IJPP"/>
+											<TransportModes>rail</TransportModes>
+											<TransportSubmode>
+												<RailSubmode>international</RailSubmode>
+											</TransportSubmode>
+										</validityParameters>
+									</GenericParameterAssignment>
+								</FareStructureElement>
+								<FareStructureElement id="SI:SI0:FareStructureElement:00000000-1177-00f3-0000-000000000012:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+									<Name>Dostop - vlak, Maribor - Gradec (2. razred)</Name>
+									<TariffBasis>pointToPoint</TariffBasis>
+									<distanceMatrixElements>
+										<DistanceMatrixElementRef version="1" ref="SI:SI0:DistanceMatrixElement:00000000-1177-00f3-0000-000000000203:IJPP"/>
+										<DistanceMatrixElementRef version="1" ref="SI:SI0:DistanceMatrixElement:00000000-1177-00f3-0000-000000000204:IJPP"/>
+									</distanceMatrixElements>
+									<GenericParameterAssignment id="SI:SI0:GenericParameterAssignment:00000000-1177-00f3-0000-000000000062:IJPP" version="1" order="1">
+										<TypeOfAccessRightAssignmentRef ref="ntx:can_access"/>
+										<ValidityParameterGroupingType>AND</ValidityParameterGroupingType>
+										<validityParameters>
+											<ClassOfUseRef version="1" ref="SI:SI0:ClassOfUse:00000000-1177-00f3-0000-000000000003:IJPP"/>
+											<TransportModes>rail</TransportModes>
+											<TransportSubmode>
+												<RailSubmode>international</RailSubmode>
+											</TransportSubmode>
+										</validityParameters>
+									</GenericParameterAssignment>
+								</FareStructureElement>
+								<FareStructureElement id="SI:SI0:FareStructureElement:00000000-1177-00f3-0000-000000000013:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+									<Name>First Minute SŽ-ÖBB: nivoji cene (price levels with quotas)</Name>
+									<Description>The number of tickets per level is limited; when all level 1 tickets are sold, level 2 is offered, then level 3</Description>
+									<PricingServiceRef ref="SI:SI0:PricingService:00000000-1177-00f3-0000-000000000009:IJPP"/>
+									<qualityStructureFactors>
+										<FareQuotaFactor id="SI:SI0:FareQuotaFactor:00000000-1177-00f3-0000-000000000031:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+											<Name>Nivo cene 1</Name>
+											<Description>Lowest price; limited number of tickets per train</Description>
+										</FareQuotaFactor>
+										<FareQuotaFactor id="SI:SI0:FareQuotaFactor:00000000-1177-00f3-0000-000000000032:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+											<Name>Nivo cene 2</Name>
+											<Description>Sold only when level 1 is sold out for the train; limited number of tickets</Description>
+										</FareQuotaFactor>
+										<FareQuotaFactor id="SI:SI0:FareQuotaFactor:00000000-1177-00f3-0000-000000000033:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+											<Name>Nivo cene 3</Name>
+											<Description>Sold only when level 2 is sold out for the train; limited number of tickets</Description>
+										</FareQuotaFactor>
+									</qualityStructureFactors>
+								</FareStructureElement>
+								<FareStructureElement id="SI:SI0:FareStructureElement:00000000-1177-00f3-0000-000000000014:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+									<Name>Upravičenost First Minute (otroci do 15 let v spremstvu odraslega brezplačno)</Name>
+									<GenericParameterAssignment id="SI:SI0:GenericParameterAssignment:00000000-1177-00f3-0000-000000000063:IJPP" version="1" order="1">
+										<TypeOfAccessRightAssignmentRef ref="ntx:eligible"/>
+										<LimitationGroupingType>XOR</LimitationGroupingType>
+										<limitations>
+											<UserProfile id="SI:SI0:UserProfile:00000000-1177-00f3-0000-000000000041:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+												<Name>Odrasli (15 let in več)</Name>
+												<UserType>adult</UserType>
+												<MinimumAge>15</MinimumAge>
+											</UserProfile>
+											<UserProfile id="SI:SI0:UserProfile:00000000-1177-00f3-0000-000000000042:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+												<Name>Otroci do 15 let v spremstvu odrasle osebe (brezplačno)</Name>
+												<UserType>child</UserType>
+												<MaximumAge>14</MaximumAge>
+											</UserProfile>
+										</limitations>
+									</GenericParameterAssignment>
+								</FareStructureElement>
+								<FareStructureElement id="SI:SI0:FareStructureElement:00000000-1177-00f3-0000-000000000015:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+									<Name>Upravičenost redna cena</Name>
+									<GenericParameterAssignment id="SI:SI0:GenericParameterAssignment:00000000-1177-00f3-0000-000000000064:IJPP" version="1" order="1">
+										<TypeOfAccessRightAssignmentRef ref="ntx:eligible"/>
+										<LimitationGroupingType>XOR</LimitationGroupingType>
+										<limitations>
+											<UserProfile id="SI:SI0:UserProfile:00000000-1177-00f3-0000-000000000043:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+												<Name>Odrasli (15 let in več)</Name>
+												<UserType>adult</UserType>
+												<MinimumAge>15</MinimumAge>
+											</UserProfile>
+											<UserProfile id="SI:SI0:UserProfile:00000000-1177-00f3-0000-000000000044:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+												<Name>Otroci od 6 do 14 let (50 %)</Name>
+												<UserType>child</UserType>
+												<MinimumAge>6</MinimumAge>
+												<MaximumAge>14</MaximumAge>
+											</UserProfile>
+											<UserProfile id="SI:SI0:UserProfile:00000000-1177-00f3-0000-000000000045:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+												<Name>Otroci do 6 let (brezplačno)</Name>
+												<UserType>infant</UserType>
+												<MaximumAge>5</MaximumAge>
+											</UserProfile>
+										</limitations>
+									</GenericParameterAssignment>
+								</FareStructureElement>
+								<FareStructureElement id="SI:SI0:FareStructureElement:00000000-1177-00f3-0000-000000000016:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+									<Name>Pogoji uporabe - enosmerna vožnja</Name>
+									<GenericParameterAssignment id="SI:SI0:GenericParameterAssignment:00000000-1177-00f3-0000-000000000065:IJPP" version="1" order="1">
+										<TypeOfAccessRightAssignmentRef ref="ntx:condition_of_use"/>
+										<LimitationGroupingType>AND</LimitationGroupingType>
+										<limitations>
+											<RoundTrip id="SI:SI0:RoundTrip:00000000-1177-00f3-0000-000000000066:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+												<Name>Enosmerna vožnja</Name>
+												<TripType>single</TripType>
+											</RoundTrip>
+											<FrequencyOfUse id="SI:SI0:FrequencyOfUse:00000000-1177-00f3-0000-000000000067:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+												<Name>Ena vožnja</Name>
+												<FrequencyOfUseType>single</FrequencyOfUseType>
+											</FrequencyOfUse>
+										</limitations>
+									</GenericParameterAssignment>
+								</FareStructureElement>
+							</fareStructureElements>
+							<distanceMatrixElements>
+								<DistanceMatrixElement id="SI:SI0:DistanceMatrixElement:00000000-1177-00f3-0000-000000000201:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+									<Name>Maribor - Wien Hbf</Name>
+									<StartStopPointRef ref="SI:SI0:ScheduledStopPoint:00000000-1177-0003-0000-000000112261:IJPP"/>
+									<EndStopPointRef ref="SI:SI0:ScheduledStopPoint:00000000-1177-00f3-0000-000000000112:IJPP"/>
+								</DistanceMatrixElement>
+								<DistanceMatrixElement id="SI:SI0:DistanceMatrixElement:00000000-1177-00f3-0000-000000000202:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+									<Name>Wien Hbf - Maribor</Name>
+									<StartStopPointRef ref="SI:SI0:ScheduledStopPoint:00000000-1177-00f3-0000-000000000112:IJPP"/>
+									<EndStopPointRef ref="SI:SI0:ScheduledStopPoint:00000000-1177-0003-0000-000000112261:IJPP"/>
+								</DistanceMatrixElement>
+								<DistanceMatrixElement id="SI:SI0:DistanceMatrixElement:00000000-1177-00f3-0000-000000000203:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+									<Name>Maribor - Graz Hbf</Name>
+									<StartStopPointRef ref="SI:SI0:ScheduledStopPoint:00000000-1177-0003-0000-000000112261:IJPP"/>
+									<EndStopPointRef ref="SI:SI0:ScheduledStopPoint:00000000-1177-00f3-0000-000000000111:IJPP"/>
+								</DistanceMatrixElement>
+								<DistanceMatrixElement id="SI:SI0:DistanceMatrixElement:00000000-1177-00f3-0000-000000000204:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+									<Name>Graz Hbf - Maribor</Name>
+									<StartStopPointRef ref="SI:SI0:ScheduledStopPoint:00000000-1177-00f3-0000-000000000111:IJPP"/>
+									<EndStopPointRef ref="SI:SI0:ScheduledStopPoint:00000000-1177-0003-0000-000000112261:IJPP"/>
+								</DistanceMatrixElement>
+							</distanceMatrixElements>
+							<fareTables>
+								<FareTableRef ref="SI:SI0:FareTable:00000000-1177-00f3-0000-000000000050:IJPP"/>
+								<FareTableRef ref="SI:SI0:FareTable:00000000-1177-00f3-0000-000000000051:IJPP"/>
+								<FareTableRef ref="SI:SI0:FareTable:00000000-1177-00f3-0000-000000000052:IJPP"/>
+							</fareTables>
+						</Tariff>
+					</tariffs>
+					<!-- ===== FARE PRODUCTS ===== -->
+					<fareProducts>
+						<PreassignedFareProduct id="SI:SI0:PreassignedFareProduct:00000000-1177-00f3-0000-000000000020:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+							<Name>
+								<Text lang="sl">First Minute SŽ-ÖBB Maribor - Dunaj, enosmerna vozovnica</Text>
+								<Text lang="de">Sparschiene Europa Maribor - Wien, Einzelfahrt</Text>
+							</Name>
+							<Description>Early-booking one-way ticket for a day train Maribor - Wien Hbf (either direction), 2nd class, EUR 29.90 to 49.90 depending on the open price level; children under 15 with an adult free</Description>
+							<PricingServiceRef ref="SI:SI0:PricingService:00000000-1177-00f3-0000-000000000009:IJPP"/>
+							<LimitingRuleRef ref="SI:SI0:LimitingRule:00000000-1177-00f3-0000-000000000007:IJPP"/>
+							<ConditionSummary>
+								<FareStructureType>pointToPointFare</FareStructureType>
+								<TariffBasis>pointToPoint</TariffBasis>
+								<TrainRestrictions>specifiedTrainOnly</TrainRestrictions>
+								<NightTrain>false</NightTrain>
+								<IsRefundable>false</IsRefundable>
+								<IsExchangable>false</IsExchangable>
+								<HasDynamicPricing>true</HasDynamicPricing>
+								<HasQuota>true</HasQuota>
+							</ConditionSummary>
+							<validableElements>
+								<ValidableElement id="SI:SI0:ValidableElement:00000000-1177-00f3-0000-000000000081:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+									<Name>Vlak, 2. razred</Name>
+									<fareStructureElements>
+										<FareStructureElementRef ref="SI:SI0:FareStructureElement:00000000-1177-00f3-0000-000000000011:IJPP"/>
+										<FareStructureElementRef ref="SI:SI0:FareStructureElement:00000000-1177-00f3-0000-000000000013:IJPP"/>
+										<FareStructureElementRef ref="SI:SI0:FareStructureElement:00000000-1177-00f3-0000-000000000014:IJPP"/>
+										<FareStructureElementRef ref="SI:SI0:FareStructureElement:00000000-1177-00f3-0000-000000000016:IJPP"/>
+									</fareStructureElements>
+								</ValidableElement>
+							</validableElements>
+							<accessRightsInProduct>
+								<AccessRightInProduct id="SI:SI0:AccessRightInProduct:00000000-1177-00f3-0000-000000000082:IJPP" version="1" order="1">
+									<IsFirstInSequence>true</IsFirstInSequence>
+									<IsLastInSequence>true</IsLastInSequence>
+									<ValidableElementRef ref="SI:SI0:ValidableElement:00000000-1177-00f3-0000-000000000081:IJPP"/>
+								</AccessRightInProduct>
+							</accessRightsInProduct>
+							<ProductType>singleTrip</ProductType>
+						</PreassignedFareProduct>
+						<PreassignedFareProduct id="SI:SI0:PreassignedFareProduct:00000000-1177-00f3-0000-000000000021:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+							<Name>
+								<Text lang="sl">First Minute SŽ-ÖBB Maribor - Gradec, enosmerna vozovnica</Text>
+								<Text lang="de">Sparschiene Europa Maribor - Graz, Einzelfahrt</Text>
+							</Name>
+							<Description>Early-booking one-way ticket for a day train Maribor - Graz Hbf (either direction), 2nd class, EUR 4.90 to 9.90 depending on the open price level; children under 15 with an adult free</Description>
+							<PricingServiceRef ref="SI:SI0:PricingService:00000000-1177-00f3-0000-000000000009:IJPP"/>
+							<LimitingRuleRef ref="SI:SI0:LimitingRule:00000000-1177-00f3-0000-000000000008:IJPP"/>
+							<ConditionSummary>
+								<FareStructureType>pointToPointFare</FareStructureType>
+								<TariffBasis>pointToPoint</TariffBasis>
+								<TrainRestrictions>specifiedTrainOnly</TrainRestrictions>
+								<NightTrain>false</NightTrain>
+								<IsRefundable>false</IsRefundable>
+								<IsExchangable>false</IsExchangable>
+								<HasDynamicPricing>true</HasDynamicPricing>
+								<HasQuota>true</HasQuota>
+							</ConditionSummary>
+							<validableElements>
+								<ValidableElement id="SI:SI0:ValidableElement:00000000-1177-00f3-0000-000000000083:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+									<Name>Vlak, 2. razred</Name>
+									<fareStructureElements>
+										<FareStructureElementRef ref="SI:SI0:FareStructureElement:00000000-1177-00f3-0000-000000000012:IJPP"/>
+										<FareStructureElementRef ref="SI:SI0:FareStructureElement:00000000-1177-00f3-0000-000000000013:IJPP"/>
+										<FareStructureElementRef ref="SI:SI0:FareStructureElement:00000000-1177-00f3-0000-000000000014:IJPP"/>
+										<FareStructureElementRef ref="SI:SI0:FareStructureElement:00000000-1177-00f3-0000-000000000016:IJPP"/>
+									</fareStructureElements>
+								</ValidableElement>
+							</validableElements>
+							<accessRightsInProduct>
+								<AccessRightInProduct id="SI:SI0:AccessRightInProduct:00000000-1177-00f3-0000-000000000084:IJPP" version="1" order="1">
+									<IsFirstInSequence>true</IsFirstInSequence>
+									<IsLastInSequence>true</IsLastInSequence>
+									<ValidableElementRef ref="SI:SI0:ValidableElement:00000000-1177-00f3-0000-000000000083:IJPP"/>
+								</AccessRightInProduct>
+							</accessRightsInProduct>
+							<ProductType>singleTrip</ProductType>
+						</PreassignedFareProduct>
+						<PreassignedFareProduct id="SI:SI0:PreassignedFareProduct:00000000-1177-00f3-0000-000000000022:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+							<Name>Redna enosmerna vozovnica Maribor - Dunaj / Gradec</Name>
+							<Description>Standard one-way fare, any day train on the day of travel (not quota based); for comparison with the First Minute price range</Description>
+							<ConditionSummary>
+								<FareStructureType>pointToPointFare</FareStructureType>
+								<TariffBasis>pointToPoint</TariffBasis>
+								<NightTrain>false</NightTrain>
+								<HasQuota>false</HasQuota>
+							</ConditionSummary>
+							<validableElements>
+								<ValidableElement id="SI:SI0:ValidableElement:00000000-1177-00f3-0000-000000000085:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+									<Name>Vlak, 2. razred</Name>
+									<fareStructureElements>
+										<FareStructureElementRef ref="SI:SI0:FareStructureElement:00000000-1177-00f3-0000-000000000011:IJPP"/>
+										<FareStructureElementRef ref="SI:SI0:FareStructureElement:00000000-1177-00f3-0000-000000000012:IJPP"/>
+										<FareStructureElementRef ref="SI:SI0:FareStructureElement:00000000-1177-00f3-0000-000000000015:IJPP"/>
+										<FareStructureElementRef ref="SI:SI0:FareStructureElement:00000000-1177-00f3-0000-000000000016:IJPP"/>
+									</fareStructureElements>
+								</ValidableElement>
+							</validableElements>
+							<accessRightsInProduct>
+								<AccessRightInProduct id="SI:SI0:AccessRightInProduct:00000000-1177-00f3-0000-000000000086:IJPP" version="1" order="1">
+									<IsFirstInSequence>true</IsFirstInSequence>
+									<IsLastInSequence>true</IsLastInSequence>
+									<ValidableElementRef ref="SI:SI0:ValidableElement:00000000-1177-00f3-0000-000000000085:IJPP"/>
+								</AccessRightInProduct>
+							</accessRightsInProduct>
+							<ProductType>singleTrip</ProductType>
+						</PreassignedFareProduct>
+					</fareProducts>
+					<!-- ===== PRICES (fare tables) ===== -->
+					<fareTables>
+						<!-- Flyer June 2026: level 1 29.90, level 2 39.90, level 3 49.90 EUR -->
+						<FareTable id="SI:SI0:FareTable:00000000-1177-00f3-0000-000000000050:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+							<Name>First Minute SŽ-ÖBB Maribor - Dunaj: cene po nivojih</Name>
+							<pricesFor>
+								<PreassignedFareProductRef ref="SI:SI0:PreassignedFareProduct:00000000-1177-00f3-0000-000000000020:IJPP"/>
+								<SalesOfferPackageRef ref="SI:SI0:SalesOfferPackage:00000000-1177-00f3-0000-000000000070:IJPP"/>
+							</pricesFor>
+							<usedIn>
+								<TariffRef ref="SI:SI0:Tariff:00000000-1177-00f3-0000-000000000010:IJPP"/>
+							</usedIn>
+							<cells>
+								<Cell id="SI:SI0:Cell:00000000-1177-00f3-0000-000000000400:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+									<Name>Maribor - Wien Hbf, nivo cene 1, odrasli</Name>
+									<CellPrice id="SI:SI0:CellPrice:00000000-1177-00f3-0000-000000000400:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+										<Amount>29.90</Amount>
+										<DiscountingRuleRef ref="SI:SI0:DiscountingRule:00000000-1177-00f3-0000-000000000004:IJPP"/>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="SI:SI0:DistanceMatrixElement:00000000-1177-00f3-0000-000000000201:IJPP"/>
+									<FareQuotaFactorRef ref="SI:SI0:FareQuotaFactor:00000000-1177-00f3-0000-000000000031:IJPP"/>
+									<UserProfileRef ref="SI:SI0:UserProfile:00000000-1177-00f3-0000-000000000041:IJPP"/>
+								</Cell>
+								<Cell id="SI:SI0:Cell:00000000-1177-00f3-0000-000000000401:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+									<Name>Maribor - Wien Hbf, nivo cene 1, otroci do 15 let</Name>
+									<CellPrice id="SI:SI0:CellPrice:00000000-1177-00f3-0000-000000000401:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+										<Amount>0.00</Amount>
+										<DiscountingRuleRef ref="SI:SI0:DiscountingRule:00000000-1177-00f3-0000-000000000006:IJPP"/>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="SI:SI0:DistanceMatrixElement:00000000-1177-00f3-0000-000000000201:IJPP"/>
+									<FareQuotaFactorRef ref="SI:SI0:FareQuotaFactor:00000000-1177-00f3-0000-000000000031:IJPP"/>
+									<UserProfileRef ref="SI:SI0:UserProfile:00000000-1177-00f3-0000-000000000042:IJPP"/>
+								</Cell>
+								<Cell id="SI:SI0:Cell:00000000-1177-00f3-0000-000000000402:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+									<Name>Maribor - Wien Hbf, nivo cene 2, odrasli</Name>
+									<CellPrice id="SI:SI0:CellPrice:00000000-1177-00f3-0000-000000000402:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+										<Amount>39.90</Amount>
+										<DiscountingRuleRef ref="SI:SI0:DiscountingRule:00000000-1177-00f3-0000-000000000004:IJPP"/>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="SI:SI0:DistanceMatrixElement:00000000-1177-00f3-0000-000000000201:IJPP"/>
+									<FareQuotaFactorRef ref="SI:SI0:FareQuotaFactor:00000000-1177-00f3-0000-000000000032:IJPP"/>
+									<UserProfileRef ref="SI:SI0:UserProfile:00000000-1177-00f3-0000-000000000041:IJPP"/>
+								</Cell>
+								<Cell id="SI:SI0:Cell:00000000-1177-00f3-0000-000000000403:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+									<Name>Maribor - Wien Hbf, nivo cene 2, otroci do 15 let</Name>
+									<CellPrice id="SI:SI0:CellPrice:00000000-1177-00f3-0000-000000000403:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+										<Amount>0.00</Amount>
+										<DiscountingRuleRef ref="SI:SI0:DiscountingRule:00000000-1177-00f3-0000-000000000006:IJPP"/>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="SI:SI0:DistanceMatrixElement:00000000-1177-00f3-0000-000000000201:IJPP"/>
+									<FareQuotaFactorRef ref="SI:SI0:FareQuotaFactor:00000000-1177-00f3-0000-000000000032:IJPP"/>
+									<UserProfileRef ref="SI:SI0:UserProfile:00000000-1177-00f3-0000-000000000042:IJPP"/>
+								</Cell>
+								<Cell id="SI:SI0:Cell:00000000-1177-00f3-0000-000000000404:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+									<Name>Maribor - Wien Hbf, nivo cene 3, odrasli</Name>
+									<CellPrice id="SI:SI0:CellPrice:00000000-1177-00f3-0000-000000000404:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+										<Amount>49.90</Amount>
+										<DiscountingRuleRef ref="SI:SI0:DiscountingRule:00000000-1177-00f3-0000-000000000004:IJPP"/>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="SI:SI0:DistanceMatrixElement:00000000-1177-00f3-0000-000000000201:IJPP"/>
+									<FareQuotaFactorRef ref="SI:SI0:FareQuotaFactor:00000000-1177-00f3-0000-000000000033:IJPP"/>
+									<UserProfileRef ref="SI:SI0:UserProfile:00000000-1177-00f3-0000-000000000041:IJPP"/>
+								</Cell>
+								<Cell id="SI:SI0:Cell:00000000-1177-00f3-0000-000000000405:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+									<Name>Maribor - Wien Hbf, nivo cene 3, otroci do 15 let</Name>
+									<CellPrice id="SI:SI0:CellPrice:00000000-1177-00f3-0000-000000000405:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+										<Amount>0.00</Amount>
+										<DiscountingRuleRef ref="SI:SI0:DiscountingRule:00000000-1177-00f3-0000-000000000006:IJPP"/>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="SI:SI0:DistanceMatrixElement:00000000-1177-00f3-0000-000000000201:IJPP"/>
+									<FareQuotaFactorRef ref="SI:SI0:FareQuotaFactor:00000000-1177-00f3-0000-000000000033:IJPP"/>
+									<UserProfileRef ref="SI:SI0:UserProfile:00000000-1177-00f3-0000-000000000042:IJPP"/>
+								</Cell>
+								<Cell id="SI:SI0:Cell:00000000-1177-00f3-0000-000000000406:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+									<Name>Wien Hbf - Maribor, nivo cene 1, odrasli</Name>
+									<CellPrice id="SI:SI0:CellPrice:00000000-1177-00f3-0000-000000000406:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+										<Amount>29.90</Amount>
+										<DiscountingRuleRef ref="SI:SI0:DiscountingRule:00000000-1177-00f3-0000-000000000004:IJPP"/>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="SI:SI0:DistanceMatrixElement:00000000-1177-00f3-0000-000000000202:IJPP"/>
+									<FareQuotaFactorRef ref="SI:SI0:FareQuotaFactor:00000000-1177-00f3-0000-000000000031:IJPP"/>
+									<UserProfileRef ref="SI:SI0:UserProfile:00000000-1177-00f3-0000-000000000041:IJPP"/>
+								</Cell>
+								<Cell id="SI:SI0:Cell:00000000-1177-00f3-0000-000000000407:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+									<Name>Wien Hbf - Maribor, nivo cene 1, otroci do 15 let</Name>
+									<CellPrice id="SI:SI0:CellPrice:00000000-1177-00f3-0000-000000000407:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+										<Amount>0.00</Amount>
+										<DiscountingRuleRef ref="SI:SI0:DiscountingRule:00000000-1177-00f3-0000-000000000006:IJPP"/>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="SI:SI0:DistanceMatrixElement:00000000-1177-00f3-0000-000000000202:IJPP"/>
+									<FareQuotaFactorRef ref="SI:SI0:FareQuotaFactor:00000000-1177-00f3-0000-000000000031:IJPP"/>
+									<UserProfileRef ref="SI:SI0:UserProfile:00000000-1177-00f3-0000-000000000042:IJPP"/>
+								</Cell>
+								<Cell id="SI:SI0:Cell:00000000-1177-00f3-0000-000000000408:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+									<Name>Wien Hbf - Maribor, nivo cene 2, odrasli</Name>
+									<CellPrice id="SI:SI0:CellPrice:00000000-1177-00f3-0000-000000000408:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+										<Amount>39.90</Amount>
+										<DiscountingRuleRef ref="SI:SI0:DiscountingRule:00000000-1177-00f3-0000-000000000004:IJPP"/>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="SI:SI0:DistanceMatrixElement:00000000-1177-00f3-0000-000000000202:IJPP"/>
+									<FareQuotaFactorRef ref="SI:SI0:FareQuotaFactor:00000000-1177-00f3-0000-000000000032:IJPP"/>
+									<UserProfileRef ref="SI:SI0:UserProfile:00000000-1177-00f3-0000-000000000041:IJPP"/>
+								</Cell>
+								<Cell id="SI:SI0:Cell:00000000-1177-00f3-0000-000000000409:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+									<Name>Wien Hbf - Maribor, nivo cene 2, otroci do 15 let</Name>
+									<CellPrice id="SI:SI0:CellPrice:00000000-1177-00f3-0000-000000000409:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+										<Amount>0.00</Amount>
+										<DiscountingRuleRef ref="SI:SI0:DiscountingRule:00000000-1177-00f3-0000-000000000006:IJPP"/>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="SI:SI0:DistanceMatrixElement:00000000-1177-00f3-0000-000000000202:IJPP"/>
+									<FareQuotaFactorRef ref="SI:SI0:FareQuotaFactor:00000000-1177-00f3-0000-000000000032:IJPP"/>
+									<UserProfileRef ref="SI:SI0:UserProfile:00000000-1177-00f3-0000-000000000042:IJPP"/>
+								</Cell>
+								<Cell id="SI:SI0:Cell:00000000-1177-00f3-0000-00000000040a:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+									<Name>Wien Hbf - Maribor, nivo cene 3, odrasli</Name>
+									<CellPrice id="SI:SI0:CellPrice:00000000-1177-00f3-0000-00000000040a:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+										<Amount>49.90</Amount>
+										<DiscountingRuleRef ref="SI:SI0:DiscountingRule:00000000-1177-00f3-0000-000000000004:IJPP"/>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="SI:SI0:DistanceMatrixElement:00000000-1177-00f3-0000-000000000202:IJPP"/>
+									<FareQuotaFactorRef ref="SI:SI0:FareQuotaFactor:00000000-1177-00f3-0000-000000000033:IJPP"/>
+									<UserProfileRef ref="SI:SI0:UserProfile:00000000-1177-00f3-0000-000000000041:IJPP"/>
+								</Cell>
+								<Cell id="SI:SI0:Cell:00000000-1177-00f3-0000-00000000040b:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+									<Name>Wien Hbf - Maribor, nivo cene 3, otroci do 15 let</Name>
+									<CellPrice id="SI:SI0:CellPrice:00000000-1177-00f3-0000-00000000040b:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+										<Amount>0.00</Amount>
+										<DiscountingRuleRef ref="SI:SI0:DiscountingRule:00000000-1177-00f3-0000-000000000006:IJPP"/>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="SI:SI0:DistanceMatrixElement:00000000-1177-00f3-0000-000000000202:IJPP"/>
+									<FareQuotaFactorRef ref="SI:SI0:FareQuotaFactor:00000000-1177-00f3-0000-000000000033:IJPP"/>
+									<UserProfileRef ref="SI:SI0:UserProfile:00000000-1177-00f3-0000-000000000042:IJPP"/>
+								</Cell>
+							</cells>
+						</FareTable>
+						<!-- Flyer June 2026: level 1 4.90, levels 2 and 3 both 9.90 EUR (as printed) -->
+						<FareTable id="SI:SI0:FareTable:00000000-1177-00f3-0000-000000000051:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+							<Name>First Minute SŽ-ÖBB Maribor - Gradec: cene po nivojih</Name>
+							<pricesFor>
+								<PreassignedFareProductRef ref="SI:SI0:PreassignedFareProduct:00000000-1177-00f3-0000-000000000021:IJPP"/>
+								<SalesOfferPackageRef ref="SI:SI0:SalesOfferPackage:00000000-1177-00f3-0000-000000000070:IJPP"/>
+							</pricesFor>
+							<usedIn>
+								<TariffRef ref="SI:SI0:Tariff:00000000-1177-00f3-0000-000000000010:IJPP"/>
+							</usedIn>
+							<cells>
+								<Cell id="SI:SI0:Cell:00000000-1177-00f3-0000-000000000420:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+									<Name>Maribor - Graz Hbf, nivo cene 1, odrasli</Name>
+									<CellPrice id="SI:SI0:CellPrice:00000000-1177-00f3-0000-000000000420:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+										<Amount>4.90</Amount>
+										<DiscountingRuleRef ref="SI:SI0:DiscountingRule:00000000-1177-00f3-0000-000000000004:IJPP"/>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="SI:SI0:DistanceMatrixElement:00000000-1177-00f3-0000-000000000203:IJPP"/>
+									<FareQuotaFactorRef ref="SI:SI0:FareQuotaFactor:00000000-1177-00f3-0000-000000000031:IJPP"/>
+									<UserProfileRef ref="SI:SI0:UserProfile:00000000-1177-00f3-0000-000000000041:IJPP"/>
+								</Cell>
+								<Cell id="SI:SI0:Cell:00000000-1177-00f3-0000-000000000421:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+									<Name>Maribor - Graz Hbf, nivo cene 1, otroci do 15 let</Name>
+									<CellPrice id="SI:SI0:CellPrice:00000000-1177-00f3-0000-000000000421:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+										<Amount>0.00</Amount>
+										<DiscountingRuleRef ref="SI:SI0:DiscountingRule:00000000-1177-00f3-0000-000000000006:IJPP"/>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="SI:SI0:DistanceMatrixElement:00000000-1177-00f3-0000-000000000203:IJPP"/>
+									<FareQuotaFactorRef ref="SI:SI0:FareQuotaFactor:00000000-1177-00f3-0000-000000000031:IJPP"/>
+									<UserProfileRef ref="SI:SI0:UserProfile:00000000-1177-00f3-0000-000000000042:IJPP"/>
+								</Cell>
+								<Cell id="SI:SI0:Cell:00000000-1177-00f3-0000-000000000422:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+									<Name>Maribor - Graz Hbf, nivo cene 2, odrasli</Name>
+									<CellPrice id="SI:SI0:CellPrice:00000000-1177-00f3-0000-000000000422:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+										<Amount>9.90</Amount>
+										<DiscountingRuleRef ref="SI:SI0:DiscountingRule:00000000-1177-00f3-0000-000000000004:IJPP"/>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="SI:SI0:DistanceMatrixElement:00000000-1177-00f3-0000-000000000203:IJPP"/>
+									<FareQuotaFactorRef ref="SI:SI0:FareQuotaFactor:00000000-1177-00f3-0000-000000000032:IJPP"/>
+									<UserProfileRef ref="SI:SI0:UserProfile:00000000-1177-00f3-0000-000000000041:IJPP"/>
+								</Cell>
+								<Cell id="SI:SI0:Cell:00000000-1177-00f3-0000-000000000423:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+									<Name>Maribor - Graz Hbf, nivo cene 2, otroci do 15 let</Name>
+									<CellPrice id="SI:SI0:CellPrice:00000000-1177-00f3-0000-000000000423:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+										<Amount>0.00</Amount>
+										<DiscountingRuleRef ref="SI:SI0:DiscountingRule:00000000-1177-00f3-0000-000000000006:IJPP"/>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="SI:SI0:DistanceMatrixElement:00000000-1177-00f3-0000-000000000203:IJPP"/>
+									<FareQuotaFactorRef ref="SI:SI0:FareQuotaFactor:00000000-1177-00f3-0000-000000000032:IJPP"/>
+									<UserProfileRef ref="SI:SI0:UserProfile:00000000-1177-00f3-0000-000000000042:IJPP"/>
+								</Cell>
+								<Cell id="SI:SI0:Cell:00000000-1177-00f3-0000-000000000424:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+									<Name>Maribor - Graz Hbf, nivo cene 3, odrasli</Name>
+									<CellPrice id="SI:SI0:CellPrice:00000000-1177-00f3-0000-000000000424:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+										<Amount>9.90</Amount>
+										<DiscountingRuleRef ref="SI:SI0:DiscountingRule:00000000-1177-00f3-0000-000000000004:IJPP"/>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="SI:SI0:DistanceMatrixElement:00000000-1177-00f3-0000-000000000203:IJPP"/>
+									<FareQuotaFactorRef ref="SI:SI0:FareQuotaFactor:00000000-1177-00f3-0000-000000000033:IJPP"/>
+									<UserProfileRef ref="SI:SI0:UserProfile:00000000-1177-00f3-0000-000000000041:IJPP"/>
+								</Cell>
+								<Cell id="SI:SI0:Cell:00000000-1177-00f3-0000-000000000425:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+									<Name>Maribor - Graz Hbf, nivo cene 3, otroci do 15 let</Name>
+									<CellPrice id="SI:SI0:CellPrice:00000000-1177-00f3-0000-000000000425:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+										<Amount>0.00</Amount>
+										<DiscountingRuleRef ref="SI:SI0:DiscountingRule:00000000-1177-00f3-0000-000000000006:IJPP"/>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="SI:SI0:DistanceMatrixElement:00000000-1177-00f3-0000-000000000203:IJPP"/>
+									<FareQuotaFactorRef ref="SI:SI0:FareQuotaFactor:00000000-1177-00f3-0000-000000000033:IJPP"/>
+									<UserProfileRef ref="SI:SI0:UserProfile:00000000-1177-00f3-0000-000000000042:IJPP"/>
+								</Cell>
+								<Cell id="SI:SI0:Cell:00000000-1177-00f3-0000-000000000426:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+									<Name>Graz Hbf - Maribor, nivo cene 1, odrasli</Name>
+									<CellPrice id="SI:SI0:CellPrice:00000000-1177-00f3-0000-000000000426:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+										<Amount>4.90</Amount>
+										<DiscountingRuleRef ref="SI:SI0:DiscountingRule:00000000-1177-00f3-0000-000000000004:IJPP"/>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="SI:SI0:DistanceMatrixElement:00000000-1177-00f3-0000-000000000204:IJPP"/>
+									<FareQuotaFactorRef ref="SI:SI0:FareQuotaFactor:00000000-1177-00f3-0000-000000000031:IJPP"/>
+									<UserProfileRef ref="SI:SI0:UserProfile:00000000-1177-00f3-0000-000000000041:IJPP"/>
+								</Cell>
+								<Cell id="SI:SI0:Cell:00000000-1177-00f3-0000-000000000427:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+									<Name>Graz Hbf - Maribor, nivo cene 1, otroci do 15 let</Name>
+									<CellPrice id="SI:SI0:CellPrice:00000000-1177-00f3-0000-000000000427:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+										<Amount>0.00</Amount>
+										<DiscountingRuleRef ref="SI:SI0:DiscountingRule:00000000-1177-00f3-0000-000000000006:IJPP"/>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="SI:SI0:DistanceMatrixElement:00000000-1177-00f3-0000-000000000204:IJPP"/>
+									<FareQuotaFactorRef ref="SI:SI0:FareQuotaFactor:00000000-1177-00f3-0000-000000000031:IJPP"/>
+									<UserProfileRef ref="SI:SI0:UserProfile:00000000-1177-00f3-0000-000000000042:IJPP"/>
+								</Cell>
+								<Cell id="SI:SI0:Cell:00000000-1177-00f3-0000-000000000428:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+									<Name>Graz Hbf - Maribor, nivo cene 2, odrasli</Name>
+									<CellPrice id="SI:SI0:CellPrice:00000000-1177-00f3-0000-000000000428:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+										<Amount>9.90</Amount>
+										<DiscountingRuleRef ref="SI:SI0:DiscountingRule:00000000-1177-00f3-0000-000000000004:IJPP"/>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="SI:SI0:DistanceMatrixElement:00000000-1177-00f3-0000-000000000204:IJPP"/>
+									<FareQuotaFactorRef ref="SI:SI0:FareQuotaFactor:00000000-1177-00f3-0000-000000000032:IJPP"/>
+									<UserProfileRef ref="SI:SI0:UserProfile:00000000-1177-00f3-0000-000000000041:IJPP"/>
+								</Cell>
+								<Cell id="SI:SI0:Cell:00000000-1177-00f3-0000-000000000429:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+									<Name>Graz Hbf - Maribor, nivo cene 2, otroci do 15 let</Name>
+									<CellPrice id="SI:SI0:CellPrice:00000000-1177-00f3-0000-000000000429:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+										<Amount>0.00</Amount>
+										<DiscountingRuleRef ref="SI:SI0:DiscountingRule:00000000-1177-00f3-0000-000000000006:IJPP"/>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="SI:SI0:DistanceMatrixElement:00000000-1177-00f3-0000-000000000204:IJPP"/>
+									<FareQuotaFactorRef ref="SI:SI0:FareQuotaFactor:00000000-1177-00f3-0000-000000000032:IJPP"/>
+									<UserProfileRef ref="SI:SI0:UserProfile:00000000-1177-00f3-0000-000000000042:IJPP"/>
+								</Cell>
+								<Cell id="SI:SI0:Cell:00000000-1177-00f3-0000-00000000042a:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+									<Name>Graz Hbf - Maribor, nivo cene 3, odrasli</Name>
+									<CellPrice id="SI:SI0:CellPrice:00000000-1177-00f3-0000-00000000042a:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+										<Amount>9.90</Amount>
+										<DiscountingRuleRef ref="SI:SI0:DiscountingRule:00000000-1177-00f3-0000-000000000004:IJPP"/>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="SI:SI0:DistanceMatrixElement:00000000-1177-00f3-0000-000000000204:IJPP"/>
+									<FareQuotaFactorRef ref="SI:SI0:FareQuotaFactor:00000000-1177-00f3-0000-000000000033:IJPP"/>
+									<UserProfileRef ref="SI:SI0:UserProfile:00000000-1177-00f3-0000-000000000041:IJPP"/>
+								</Cell>
+								<Cell id="SI:SI0:Cell:00000000-1177-00f3-0000-00000000042b:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+									<Name>Graz Hbf - Maribor, nivo cene 3, otroci do 15 let</Name>
+									<CellPrice id="SI:SI0:CellPrice:00000000-1177-00f3-0000-00000000042b:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+										<Amount>0.00</Amount>
+										<DiscountingRuleRef ref="SI:SI0:DiscountingRule:00000000-1177-00f3-0000-000000000006:IJPP"/>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="SI:SI0:DistanceMatrixElement:00000000-1177-00f3-0000-000000000204:IJPP"/>
+									<FareQuotaFactorRef ref="SI:SI0:FareQuotaFactor:00000000-1177-00f3-0000-000000000033:IJPP"/>
+									<UserProfileRef ref="SI:SI0:UserProfile:00000000-1177-00f3-0000-000000000042:IJPP"/>
+								</Cell>
+							</cells>
+						</FareTable>
+						<!-- Flyer June 2026: Maribor - Dunaj 69.50, Maribor - Gradec (REGIO AS) 8.00 EUR; child prices computed (50 %) -->
+						<FareTable id="SI:SI0:FareTable:00000000-1177-00f3-0000-000000000052:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+							<Name>Redna enosmerna vozovnica: cene</Name>
+							<pricesFor>
+								<PreassignedFareProductRef ref="SI:SI0:PreassignedFareProduct:00000000-1177-00f3-0000-000000000022:IJPP"/>
+								<SalesOfferPackageRef ref="SI:SI0:SalesOfferPackage:00000000-1177-00f3-0000-000000000071:IJPP"/>
+							</pricesFor>
+							<usedIn>
+								<TariffRef ref="SI:SI0:Tariff:00000000-1177-00f3-0000-000000000010:IJPP"/>
+							</usedIn>
+							<cells>
+								<Cell id="SI:SI0:Cell:00000000-1177-00f3-0000-000000000440:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+									<Name>Maribor - Wien Hbf, odrasli</Name>
+									<CellPrice id="SI:SI0:CellPrice:00000000-1177-00f3-0000-000000000440:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+										<Amount>69.50</Amount>
+										<DiscountingRuleRef ref="SI:SI0:DiscountingRule:00000000-1177-00f3-0000-000000000004:IJPP"/>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="SI:SI0:DistanceMatrixElement:00000000-1177-00f3-0000-000000000201:IJPP"/>
+									<UserProfileRef ref="SI:SI0:UserProfile:00000000-1177-00f3-0000-000000000043:IJPP"/>
+								</Cell>
+								<Cell id="SI:SI0:Cell:00000000-1177-00f3-0000-000000000441:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+									<Name>Maribor - Wien Hbf, otroci 6 do 14 let</Name>
+									<CellPrice id="SI:SI0:CellPrice:00000000-1177-00f3-0000-000000000441:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+										<Amount>34.75</Amount>
+										<DiscountingRuleRef ref="SI:SI0:DiscountingRule:00000000-1177-00f3-0000-000000000005:IJPP"/>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="SI:SI0:DistanceMatrixElement:00000000-1177-00f3-0000-000000000201:IJPP"/>
+									<UserProfileRef ref="SI:SI0:UserProfile:00000000-1177-00f3-0000-000000000044:IJPP"/>
+								</Cell>
+								<Cell id="SI:SI0:Cell:00000000-1177-00f3-0000-000000000442:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+									<Name>Maribor - Wien Hbf, otroci do 6 let</Name>
+									<CellPrice id="SI:SI0:CellPrice:00000000-1177-00f3-0000-000000000442:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+										<Amount>0.00</Amount>
+										<DiscountingRuleRef ref="SI:SI0:DiscountingRule:00000000-1177-00f3-0000-000000000006:IJPP"/>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="SI:SI0:DistanceMatrixElement:00000000-1177-00f3-0000-000000000201:IJPP"/>
+									<UserProfileRef ref="SI:SI0:UserProfile:00000000-1177-00f3-0000-000000000045:IJPP"/>
+								</Cell>
+								<Cell id="SI:SI0:Cell:00000000-1177-00f3-0000-000000000443:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+									<Name>Wien Hbf - Maribor, odrasli</Name>
+									<CellPrice id="SI:SI0:CellPrice:00000000-1177-00f3-0000-000000000443:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+										<Amount>69.50</Amount>
+										<DiscountingRuleRef ref="SI:SI0:DiscountingRule:00000000-1177-00f3-0000-000000000004:IJPP"/>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="SI:SI0:DistanceMatrixElement:00000000-1177-00f3-0000-000000000202:IJPP"/>
+									<UserProfileRef ref="SI:SI0:UserProfile:00000000-1177-00f3-0000-000000000043:IJPP"/>
+								</Cell>
+								<Cell id="SI:SI0:Cell:00000000-1177-00f3-0000-000000000444:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+									<Name>Wien Hbf - Maribor, otroci 6 do 14 let</Name>
+									<CellPrice id="SI:SI0:CellPrice:00000000-1177-00f3-0000-000000000444:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+										<Amount>34.75</Amount>
+										<DiscountingRuleRef ref="SI:SI0:DiscountingRule:00000000-1177-00f3-0000-000000000005:IJPP"/>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="SI:SI0:DistanceMatrixElement:00000000-1177-00f3-0000-000000000202:IJPP"/>
+									<UserProfileRef ref="SI:SI0:UserProfile:00000000-1177-00f3-0000-000000000044:IJPP"/>
+								</Cell>
+								<Cell id="SI:SI0:Cell:00000000-1177-00f3-0000-000000000445:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+									<Name>Wien Hbf - Maribor, otroci do 6 let</Name>
+									<CellPrice id="SI:SI0:CellPrice:00000000-1177-00f3-0000-000000000445:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+										<Amount>0.00</Amount>
+										<DiscountingRuleRef ref="SI:SI0:DiscountingRule:00000000-1177-00f3-0000-000000000006:IJPP"/>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="SI:SI0:DistanceMatrixElement:00000000-1177-00f3-0000-000000000202:IJPP"/>
+									<UserProfileRef ref="SI:SI0:UserProfile:00000000-1177-00f3-0000-000000000045:IJPP"/>
+								</Cell>
+								<Cell id="SI:SI0:Cell:00000000-1177-00f3-0000-000000000446:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+									<Name>Maribor - Graz Hbf, odrasli</Name>
+									<CellPrice id="SI:SI0:CellPrice:00000000-1177-00f3-0000-000000000446:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+										<Amount>8.00</Amount>
+										<DiscountingRuleRef ref="SI:SI0:DiscountingRule:00000000-1177-00f3-0000-000000000004:IJPP"/>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="SI:SI0:DistanceMatrixElement:00000000-1177-00f3-0000-000000000203:IJPP"/>
+									<UserProfileRef ref="SI:SI0:UserProfile:00000000-1177-00f3-0000-000000000043:IJPP"/>
+								</Cell>
+								<Cell id="SI:SI0:Cell:00000000-1177-00f3-0000-000000000447:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+									<Name>Maribor - Graz Hbf, otroci 6 do 14 let</Name>
+									<CellPrice id="SI:SI0:CellPrice:00000000-1177-00f3-0000-000000000447:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+										<Amount>4.00</Amount>
+										<DiscountingRuleRef ref="SI:SI0:DiscountingRule:00000000-1177-00f3-0000-000000000005:IJPP"/>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="SI:SI0:DistanceMatrixElement:00000000-1177-00f3-0000-000000000203:IJPP"/>
+									<UserProfileRef ref="SI:SI0:UserProfile:00000000-1177-00f3-0000-000000000044:IJPP"/>
+								</Cell>
+								<Cell id="SI:SI0:Cell:00000000-1177-00f3-0000-000000000448:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+									<Name>Maribor - Graz Hbf, otroci do 6 let</Name>
+									<CellPrice id="SI:SI0:CellPrice:00000000-1177-00f3-0000-000000000448:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+										<Amount>0.00</Amount>
+										<DiscountingRuleRef ref="SI:SI0:DiscountingRule:00000000-1177-00f3-0000-000000000006:IJPP"/>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="SI:SI0:DistanceMatrixElement:00000000-1177-00f3-0000-000000000203:IJPP"/>
+									<UserProfileRef ref="SI:SI0:UserProfile:00000000-1177-00f3-0000-000000000045:IJPP"/>
+								</Cell>
+								<Cell id="SI:SI0:Cell:00000000-1177-00f3-0000-000000000449:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+									<Name>Graz Hbf - Maribor, odrasli</Name>
+									<CellPrice id="SI:SI0:CellPrice:00000000-1177-00f3-0000-000000000449:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+										<Amount>8.00</Amount>
+										<DiscountingRuleRef ref="SI:SI0:DiscountingRule:00000000-1177-00f3-0000-000000000004:IJPP"/>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="SI:SI0:DistanceMatrixElement:00000000-1177-00f3-0000-000000000204:IJPP"/>
+									<UserProfileRef ref="SI:SI0:UserProfile:00000000-1177-00f3-0000-000000000043:IJPP"/>
+								</Cell>
+								<Cell id="SI:SI0:Cell:00000000-1177-00f3-0000-00000000044a:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+									<Name>Graz Hbf - Maribor, otroci 6 do 14 let</Name>
+									<CellPrice id="SI:SI0:CellPrice:00000000-1177-00f3-0000-00000000044a:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+										<Amount>4.00</Amount>
+										<DiscountingRuleRef ref="SI:SI0:DiscountingRule:00000000-1177-00f3-0000-000000000005:IJPP"/>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="SI:SI0:DistanceMatrixElement:00000000-1177-00f3-0000-000000000204:IJPP"/>
+									<UserProfileRef ref="SI:SI0:UserProfile:00000000-1177-00f3-0000-000000000044:IJPP"/>
+								</Cell>
+								<Cell id="SI:SI0:Cell:00000000-1177-00f3-0000-00000000044b:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+									<Name>Graz Hbf - Maribor, otroci do 6 let</Name>
+									<CellPrice id="SI:SI0:CellPrice:00000000-1177-00f3-0000-00000000044b:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+										<Amount>0.00</Amount>
+										<DiscountingRuleRef ref="SI:SI0:DiscountingRule:00000000-1177-00f3-0000-000000000006:IJPP"/>
+									</CellPrice>
+									<DistanceMatrixElementRef version="1" ref="SI:SI0:DistanceMatrixElement:00000000-1177-00f3-0000-000000000204:IJPP"/>
+									<UserProfileRef ref="SI:SI0:UserProfile:00000000-1177-00f3-0000-000000000045:IJPP"/>
+								</Cell>
+							</cells>
+						</FareTable>
+					</fareTables>
+					<salesOfferPackages>
+						<SalesOfferPackage id="SI:SI0:SalesOfferPackage:00000000-1177-00f3-0000-000000000070:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+							<Name>First Minute SŽ-ÖBB</Name>
+							<distributionAssignments>
+								<DistributionAssignment id="SI:SI0:DistributionAssignment:00000000-1177-00f3-0000-000000000091:IJPP" version="1" order="1">
+									<Name>Prodajna mesta Slovenskih železnic (other channels to be confirmed)</Name>
+									<DistributionChannelType>atStop</DistributionChannelType>
+								</DistributionAssignment>
+							</distributionAssignments>
+							<salesOfferPackageElements>
+								<SalesOfferPackageElement id="SI:SI0:SalesOfferPackageElement:00000000-1177-00f3-0000-000000000092:IJPP" version="1" order="1">
+									<TypeOfTravelDocumentRef ref="SI:SI0:TypeOfTravelDocument:00000000-1177-00f3-0000-000000000001:IJPP"/>
+									<PreassignedFareProductRef ref="SI:SI0:PreassignedFareProduct:00000000-1177-00f3-0000-000000000020:IJPP"/>
+								</SalesOfferPackageElement>
+								<SalesOfferPackageElement id="SI:SI0:SalesOfferPackageElement:00000000-1177-00f3-0000-000000000093:IJPP" version="1" order="2">
+									<TypeOfTravelDocumentRef ref="SI:SI0:TypeOfTravelDocument:00000000-1177-00f3-0000-000000000001:IJPP"/>
+									<PreassignedFareProductRef ref="SI:SI0:PreassignedFareProduct:00000000-1177-00f3-0000-000000000021:IJPP"/>
+								</SalesOfferPackageElement>
+							</salesOfferPackageElements>
+						</SalesOfferPackage>
+						<SalesOfferPackage id="SI:SI0:SalesOfferPackage:00000000-1177-00f3-0000-000000000071:IJPP" created="2026-12-17T10:31:27.4836120Z" version="1">
+							<Name>Redna vozovnica</Name>
+							<distributionAssignments>
+								<DistributionAssignment id="SI:SI0:DistributionAssignment:00000000-1177-00f3-0000-0000000000a1:IJPP" version="1" order="1">
+									<Name>Prodajna mesta Slovenskih železnic (other channels to be confirmed)</Name>
+									<DistributionChannelType>atStop</DistributionChannelType>
+								</DistributionAssignment>
+							</distributionAssignments>
+							<salesOfferPackageElements>
+								<SalesOfferPackageElement id="SI:SI0:SalesOfferPackageElement:00000000-1177-00f3-0000-0000000000a2:IJPP" version="1" order="1">
+									<TypeOfTravelDocumentRef ref="SI:SI0:TypeOfTravelDocument:00000000-1177-00f3-0000-000000000001:IJPP"/>
+									<PreassignedFareProductRef ref="SI:SI0:PreassignedFareProduct:00000000-1177-00f3-0000-000000000022:IJPP"/>
+								</SalesOfferPackageElement>
+							</salesOfferPackageElements>
+						</SalesOfferPackage>
+					</salesOfferPackages>
+				</FareFrame>
+			</frames>
+		</CompositeFrame>
+	</dataObjects>
+</PublicationDelivery>
