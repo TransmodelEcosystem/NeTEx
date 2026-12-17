@@ -7,6 +7,15 @@ with a monthly pass for the city buses ("kombinacija parkirišča in mesečne vo
 Marprom order form).
 File: examples/standards/efip/Slovenia_Maribor_ParkAndRide.xml (branch v2.1-wip-efip).
 
+EFIP FARE PRODUCT TYPES
+=======================
+As mapped in the EFIP fare product examples (Slovenia mapping, slides of 5 November 2026), and where each type
+is in this file:
+  - paket P+R, mesečni: PP-1, SCT-2, CT-2.
+  PP-1  Period passes (adult): 1 calendar month  -> UsageValidityPeriod monthlyPass, StandardDuration P1M.
+  SCT-2 Specific ticket: Time-based               -> the same monthly validity, with unlimited use in the month.
+  CT-2  Combined ticket: Combined fare product    -> one product with two ValidableElements, parking and city bus.
+
 MODELLING
 =========
 - Kombinirana vozovnica P+R (parking + city bus) -> ONE PreassignedFareProduct with two ValidableElements:

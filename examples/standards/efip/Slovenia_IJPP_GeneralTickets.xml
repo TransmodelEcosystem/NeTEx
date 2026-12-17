@@ -12,6 +12,31 @@ Fare products of the IJPP general unified ticket (splošna enotna vozovnica) of 
   EN, and ICS), for which an additional fee must be paid."
 File: examples/standards/efip/Slovenia_IJPP_GeneralTickets.xml (branch v2.1-wip-efip).
 
+EFIP FARE PRODUCT TYPES
+=======================
+Per product, as mapped in the EFIP fare product examples (Slovenia mapping, slides of 5 November 2026), and
+where each type is in this file:
+  - mesečna imenska vozovnica: PP-1, ST-2, SCT-2, SCT-3, SCT-4, SCT-5, SCT-7, SLT-1, CT-2;
+  - vikend družinska vozovnica: SCT-1, SCT-2;
+  - dodatek za vlak višje vrste, enkratni: SLT-2, SCT-4, CT-1;
+  - mesečni dodatek za vlake višje vrste: SLT-2, SCT-2, SCT-4, CT-1;
+  - kartica IJPP: SLT-4.
+  PP-1  Period passes (adult): 1 calendar month  -> UsageValidityPeriod monthlyPass, StandardDuration P1M.
+  ST-2  Single ticket: Origin to Destination     -> DistanceMatrixElements, TariffBasis pointToPoint.
+  SCT-1 Specific ticket: Group tickets            -> GroupTicket (MaximumNumberOfPersons 5).
+  SCT-2 Specific ticket: Time-based               -> monthlyPass (monthly products), weekendPass (weekend family).
+  SCT-3 Specific ticket: Distance-based           -> distance bands, visible in the prices only (the NAP
+                                                     DistanceMatrixElements carry no Distance).
+  SCT-4 Specific ticket: Mode-dependent           -> one ValidableElement per mode (bus, rail); the supplements
+                                                     apply to higher-type trains only.
+  SCT-5 Specific ticket: Capping rules            -> CappedDiscountRight / CappingRule.
+  SCT-7 Specific ticket: Discounts                -> DiscountingRules on the UserProfiles.
+  SLT-1 Special ticket: Children                  -> UserProfiles child 6-15 and child under 6.
+  SLT-2 Special ticket: Supplement Product        -> the two SupplementProducts.
+  SLT-4 Special ticket: Single fare media         -> the SalesOfferPackage on the IJPP chip card (smartCard).
+  CT-1  Combined ticket: Rules to combine         -> the supplements valid only with a base ticket (FareProductRef).
+  CT-2  Combined ticket: Combined fare product    -> one product valid by bus and by rail.
+
 MODELLING
 =========
 - Relacija (origin and destination) -> the REAL published DistanceMatrixElements Ljubljana <-> Maribor (rail

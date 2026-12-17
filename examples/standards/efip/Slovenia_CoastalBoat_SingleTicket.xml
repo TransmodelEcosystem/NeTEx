@@ -8,6 +8,19 @@ NeTEx (validated against the v2.1-wip-efip XSD), following the profile of Sloven
   Tickets are bought on board; there is no smart card or online sale.
 File: examples/standards/efip/Slovenia_CoastalBoat_SingleTicket.xml (branch v2.1-wip-efip).
 
+EFIP FARE PRODUCT TYPES
+=======================
+Per product, as mapped in the EFIP fare product examples (Slovenia mapping, slides of 5 November 2026), and
+where each type is in this file:
+  - enkratna vozovnica za ladjo: ST-2, SCT-7, SLT-1;
+  - prevoz kolesa: SLT-2, CT-1.
+  ST-2  Single ticket: Origin to Destination     -> DistanceMatrixElements pier to pier, TariffBasis pointToPoint.
+  SCT-7 Specific ticket: Discounts                -> DiscountingRules 0% / 50% on the UserProfiles.
+  SLT-1 Special ticket: Children                  -> UserProfile child under 14.
+  SLT-2 Special ticket: Supplement Product        -> the bicycle SupplementProduct (LuggageAllowance).
+  CT-1  Combined ticket: Rules to combine         -> the bicycle supplement valid only with the single ticket
+                                                     (FareProductRef).
+
 MODELLING
 =========
 - Relacija med pomoloma (pier to pier) -> one DistanceMatrixElement per relation and direction between the four
