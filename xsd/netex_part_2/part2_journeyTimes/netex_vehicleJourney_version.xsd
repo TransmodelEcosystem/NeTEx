@@ -273,6 +273,9 @@ Rail transport, Roads and Road transport
 			<xsd:element name="PublicCode" type="PublicCodeStructure" minOccurs="0">
 				<xsd:annotation>
 					<xsd:documentation>Public code for JOURNEY.</xsd:documentation>
+					<xsd:documentation>This may include a short and easy to remember identifier for this specific JOURNEY and is distinct from the LINE name.</xsd:documentation>
+					<xsd:documentation>In some locations this plays a central part for digital signage and ticketing.</xsd:documentation>
+					<xsd:documentation>Uniqueness is not guaranteed.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 		</xsd:sequence>
