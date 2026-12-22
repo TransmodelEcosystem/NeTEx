@@ -474,7 +474,7 @@ A range of journey patterns is determined through a stop list and order defined 
 	</xsd:simpleType>
 	<xsd:simpleType name="DestinationDisplayContextEnumeration">
 		<xsd:annotation>
-			<xsd:documentation>Allowed values forr Destination Display Context. +v1.1.</xsd:documentation>
+			<xsd:documentation>Allowed values for DestinationDisplayContext. +v1.1.</xsd:documentation>
 		</xsd:annotation>
 		<xsd:restriction base="xsd:string">
 			<xsd:enumeration value="any"/>
@@ -506,7 +506,7 @@ A range of journey patterns is determined through a stop list and order defined 
 			<xsd:restriction base="TypeOfValueRefStructure">
 				<xsd:attribute name="ref" type="TypeOfLineIdType" use="required">
 					<xsd:annotation>
-						<xsd:documentation>Reference to a TYPE OF LINe.</xsd:documentation>
+						<xsd:documentation>Reference to a TYPE OF LINE.</xsd:documentation>
 					</xsd:annotation>
 				</xsd:attribute>
 				<xsd:attribute name="nameOfRefClass" type="NameOfClassTypeOfLineRefStructureType" default="TypeOfLine">

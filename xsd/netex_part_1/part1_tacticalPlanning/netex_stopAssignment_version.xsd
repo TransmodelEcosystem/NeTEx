@@ -70,7 +70,7 @@ Rail transport, Roads and Road transport
 		</xsd:appinfo>
 		<xsd:documentation>STOP ASSIGNMENT types for NeTEx.</xsd:documentation>
 	</xsd:annotation>
-	<!-- ===ENTIITY IN VERSION IN FRAME====(Used in SERVICE FRAME)=================================================== -->
+	<!-- ===ENTITY IN VERSION IN FRAME====(Used in SERVICE FRAME)=================================================== -->
 	<xsd:group name="StopAssignmentInFrameGroup">
 		<xsd:annotation>
 			<xsd:documentation>STOP ASSIGNMENT related elements in frame.</xsd:documentation>
@@ -224,7 +224,7 @@ Rail transport, Roads and Road transport
 	</xsd:complexType>
 	<xsd:group name="PassengerStopAssignmentGroup">
 		<xsd:annotation>
-			<xsd:documentation>Elements for a PASSENGER STOP ASSIGNMENT. Either StopPlace(Ref) or Quay(Ref) must at least be present. Best practice is to always have at least the StopPlace(Ref). It is also prefered that the Ref are used and the Quay/StopPlace are defined on their own in the appropriate Frame.</xsd:documentation>
+			<xsd:documentation>Elements for a PASSENGER STOP ASSIGNMENT. Either StopPlace(Ref) or Quay(Ref) must at least be present. Best practice is to always have at least the StopPlace(Ref). It is also preferred that the Ref are used and the Quay/StopPlace are defined on their own in the appropriate Frame.</xsd:documentation>
 		</xsd:annotation>
 		<xsd:sequence>
 			<xsd:choice minOccurs="0">
@@ -289,7 +289,7 @@ Rail transport, Roads and Road transport
 	</xsd:complexType>
 	<xsd:element name="PassengerBoardingPositionAssignment" substitutionGroup="StopAssignment">
 		<xsd:annotation>
-			<xsd:documentation>The default allocation of a SCHEDULED STOP POINT to a specific STOP PLACE, and also possibly a QUAY and BOARDING POSITION. NB Rebmed from TRAIN STOP ASSIGNMENT in v2.</xsd:documentation>
+			<xsd:documentation>The default allocation of a SCHEDULED STOP POINT to a specific STOP PLACE, and also possibly a QUAY and BOARDING POSITION. NB Renamed from TRAIN STOP ASSIGNMENT in v2.</xsd:documentation>
 		</xsd:annotation>
 		<xsd:complexType>
 			<xsd:complexContent>
@@ -353,7 +353,7 @@ Rail transport, Roads and Road transport
 			</xsd:element>
 			<xsd:element name="IsAllowed" type="xsd:boolean" default="true" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Whether assigment permits or forbids any use of TRAIN COMPONENT at specifed stop. Default is true. +V2.0</xsd:documentation>
+					<xsd:documentation>Whether assignment permits or forbids any use of TRAIN COMPONENT at specified stop. Default is true. +V2.0</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element name="EntranceToVehicle" type="MultilingualString" minOccurs="0">
