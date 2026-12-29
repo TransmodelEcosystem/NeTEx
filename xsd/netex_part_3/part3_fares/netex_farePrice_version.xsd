@@ -141,7 +141,7 @@ Rail transport, Roads and Road transport
 			</xsd:element>
 			<xsd:element name="infoLinks" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Hyperlinks associated with GPRICEABLE OBLECT. Can be used to associated pfs, web pages etc, conditions of use etc.</xsd:documentation>
+					<xsd:documentation>Hyperlinks associated with PRICEABLE OBJECT. Can be used to associate pdfs, web pages etc, conditions of use etc.</xsd:documentation>
 				</xsd:annotation>
 				<xsd:complexType>
 					<xsd:complexContent>
@@ -165,7 +165,7 @@ Rail transport, Roads and Road transport
 	</xsd:group>
 	<xsd:group name="PriceableObjectPricingGroup">
 		<xsd:annotation>
-			<xsd:documentation>Pricing Elements for GROUP OF SALES OFFER PACKAGEs.</xsd:documentation>
+			<xsd:documentation>Pricing Elements for PRICEABLE OBJECTs.</xsd:documentation>
 		</xsd:annotation>
 		<xsd:sequence>
 			<xsd:element ref="PricingServiceRef" minOccurs="0"/>
@@ -174,17 +174,17 @@ Rail transport, Roads and Road transport
 	</xsd:group>
 	<xsd:group name="PriceableObjectPricesGroup">
 		<xsd:annotation>
-			<xsd:documentation>Price Elements for GROUP OF SALES OFFER PACKAGEs.</xsd:documentation>
+			<xsd:documentation>Price Elements for PRICEABLE OBJECT.</xsd:documentation>
 		</xsd:annotation>
 		<xsd:sequence>
 			<xsd:element name="priceGroups" type="priceGroups_RelStructure" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>PRICE GROUPSs making up FARE PRODUCT.</xsd:documentation>
+					<xsd:documentation>PRICE GROUPs associated with PRICEABLE OBJECT.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element name="fareTables" type="fareTables_RelStructure" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>Other FARE TABLESs for DISTANCE MATRIX ELEMENT.</xsd:documentation>
+					<xsd:documentation>FARE TABLEs associated with PRICEABLE OBJECT.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 		</xsd:sequence>
@@ -196,7 +196,7 @@ Rail transport, Roads and Road transport
 	</xsd:element>
 	<xsd:complexType name="fareTables_RelStructure">
 		<xsd:annotation>
-			<xsd:documentation>Type for a list of FAREFARE TABLE PRICE GROUP.s.</xsd:documentation>
+			<xsd:documentation>Type for a list of FARE TABLEs.</xsd:documentation>
 		</xsd:annotation>
 		<xsd:complexContent>
 			<xsd:extension base="strictContainmentAggregationStructure">
@@ -318,7 +318,7 @@ Rail transport, Roads and Road transport
 		<xsd:sequence>
 			<xsd:element name="Amount" type="CurrencyAmountType" minOccurs="0">
 				<xsd:annotation>
-					<xsd:documentation>PRICE amount. in specified currency.</xsd:documentation>
+					<xsd:documentation>PRICE amount in specified currency.</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
 			<xsd:element name="Currency" type="CurrencyType" minOccurs="0">
@@ -460,7 +460,7 @@ The RULE STEP RESULT  Adjustment Amount is  the difference between the original 
 	</xsd:complexType>
 	<xsd:complexType name="priceGroups_RelStructure">
 		<xsd:annotation>
-			<xsd:documentation>Type for a list of FARE PRICEs.</xsd:documentation>
+			<xsd:documentation>Type for a list of PRICE GROUPs.</xsd:documentation>
 		</xsd:annotation>
 		<xsd:complexContent>
 			<xsd:extension base="strictContainmentAggregationStructure">

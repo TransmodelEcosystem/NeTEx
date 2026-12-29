@@ -77,7 +77,7 @@ Rail transport, Roads and Road transport
 	<!-- ====  PURCHASE  WINDOW================================================ -->
 	<xsd:element name="PurchaseWindow" substitutionGroup="UsageParameter_Dummy">
 		<xsd:annotation>
-			<xsd:documentation>The number and characteristics of persons entitled to use the public transport service instead of the original customer.</xsd:documentation>
+			<xsd:documentation>Period in which the FARE PRODUCT must be purchased.</xsd:documentation>
 		</xsd:annotation>
 		<xsd:complexType>
 			<xsd:complexContent>
@@ -166,7 +166,7 @@ Rail transport, Roads and Road transport
 	<!-- ====BOOKING POLICY=================================================== -->
 	<xsd:element name="BookingPolicy" abstract="true" substitutionGroup="UsageParameter_Dummy">
 		<xsd:annotation>
-			<xsd:documentation>The number and characteristics of persons entitled to use the public transport service instead of the original customer. +v1.2.2</xsd:documentation>
+			<xsd:documentation>Common conditions for booking or cancelling an access right. +v1.2.2</xsd:documentation>
 		</xsd:annotation>
 		<xsd:complexType>
 			<xsd:complexContent>
@@ -220,7 +220,7 @@ Rail transport, Roads and Road transport
 	<!-- ====RESERVING=================================================== -->
 	<xsd:element name="Reserving" substitutionGroup="UsageParameter_Dummy">
 		<xsd:annotation>
-			<xsd:documentation>The number and characteristics of persons entitled to use the public transport service instead of the original customer.</xsd:documentation>
+			<xsd:documentation>Whether the access right requires reservation and any limitations on making and changing reservations.</xsd:documentation>
 		</xsd:annotation>
 		<xsd:complexType>
 			<xsd:complexContent>
@@ -347,7 +347,7 @@ Rail transport, Roads and Road transport
 	<!-- ====RESERVING=================================================== -->
 	<xsd:element name="Cancelling" substitutionGroup="UsageParameter_Dummy">
 		<xsd:annotation>
-			<xsd:documentation>The number and characteristics of persons entitled to use the public transport service instead of the original customer.</xsd:documentation>
+			<xsd:documentation>Conditions for cancelling of a booked access right.</xsd:documentation>
 		</xsd:annotation>
 		<xsd:complexType>
 			<xsd:complexContent>

@@ -299,7 +299,7 @@ Rail transport, Roads and Road transport
 	<!-- ====EXCHANGING=================================================== -->
 	<xsd:element name="Exchanging" substitutionGroup="UsageParameter_Dummy">
 		<xsd:annotation>
-			<xsd:documentation>The number and characteristics of persons entitled to use the public transport service instead of the original customer.</xsd:documentation>
+			<xsd:documentation>Whether and how an access right may be exchanged for another access right (for example, changing the date of a ticket).</xsd:documentation>
 		</xsd:annotation>
 		<xsd:complexType>
 			<xsd:complexContent>
